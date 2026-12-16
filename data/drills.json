@@ -1,0 +1,651 @@
+{
+  "title": "Signal drill bank",
+  "version": 1,
+  "created": "2026-12-16",
+  "areas": {
+    "people": "Reading people and body language",
+    "charts": "Price-action charts (indicator-free forex/futures)",
+    "chess": "Chess and puzzles",
+    "numbers": "Numbers and data",
+    "systems": "How systems and events repeat"
+  },
+  "levels": {
+    "1": "clear, textbook examples",
+    "2": "mixed types, some look-alikes",
+    "3": "noisy, partial or ambiguous, including trick or 'nothing here' cases"
+  },
+  "rules": [
+    "People drills are guesses to check, never lie detection.",
+    "Chart drills are practice, not trade advice.",
+    "Nothing gets bought without Cyrus's OK."
+  ],
+  "counts": {
+    "people": 8,
+    "charts": 9,
+    "chess": 10,
+    "numbers": 9,
+    "systems": 8
+  },
+  "drills": [
+    {
+      "id": "PPL-01",
+      "area": "people",
+      "level": 1,
+      "format": "short_answer",
+      "prompt": "Before you read someone, what's the first thing to notice? Name it in one or two words, and say why it matters.",
+      "answer": "Their baseline: how they normally look, sound and move when relaxed.",
+      "explanation": "A cue only means something as a change from that person's own normal. The same crossed arms might be comfort for one person and a cold room for another, so without a baseline you're comparing them with a stereotype, not with themselves.",
+      "source": "Soma science notes for Read the Room (/workspace/soma/science-notes-for-read-the-room.md): 'Baseline first · clusters of 3+ · context'.",
+      "note": "People drills are guesses to check, never lie detection.",
+      "drill_type": "P1 Baseline snapshot"
+    },
+    {
+      "id": "PPL-02",
+      "area": "people",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "In a 2006 review of 206 studies, how often did people with no special training correctly judge whether someone was lying or telling the truth?",
+      "choices": [
+        "A) About 75%",
+        "B) About 54%",
+        "C) About 90%",
+        "D) About 35%"
+      ],
+      "answer": "B",
+      "explanation": "Bond & DePaulo (2006) found average accuracy of about 54%, only a little better than a coin flip. That's why Signal treats body-language reads as guesses to check with a kind question, not as lie detection.",
+      "source": "Bond & DePaulo (2006), Accuracy of deception judgments, Personality and Social Psychology Review 10, 214–234. https://pubmed.ncbi.nlm.nih.gov/16859438/",
+      "note": "People drills are guesses to check, never lie detection.",
+      "drill_type": "P3 Cluster or single cue?"
+    },
+    {
+      "id": "PPL-03",
+      "area": "people",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "Which of these is the most reliable way to judge whether someone is lying?",
+      "choices": [
+        "A) Watching for gaze aversion (looking away)",
+        "B) Watching for fidgeting or touching the face",
+        "C) Listening to the content: asking for detail and checking it against known facts",
+        "D) Watching for arms crossing"
+      ],
+      "answer": "C",
+      "explanation": "Research finds no single behaviour reliably reveals lying, and popular cues like gaze aversion are weak. Asking for detail and checking it against known facts (a verbal, content-based approach) gives more to go on than watching the body, though it still isn't certain. Even then, treat it as a question to check, not a verdict.",
+      "source": "Bond & DePaulo (2006) https://pubmed.ncbi.nlm.nih.gov/16859438/ ; DePaulo et al. (2003), Cues to deception, Psychological Bulletin 129, 74–118, https://doi.org/10.1037/0033-2909.129.1.74 ; Hartwig & Bond (2011), Why do lie-catchers fail?, Psychological Bulletin, https://doi.org/10.1037/a0023589",
+      "note": "People drills are guesses to check, never lie detection. Hartwig & Bond found people's lie judgements rely on cues that are only weakly linked to deception.",
+      "drill_type": "P3 Cluster or single cue?"
+    },
+    {
+      "id": "PPL-04",
+      "area": "people",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "You're chatting with a new contact at an event. Which set of observations is the strongest sign they are engaged in the conversation?",
+      "choices": [
+        "A) Body and feet turned towards you, they build on what you said, and they ask a follow-up question",
+        "B) They crossed their arms once",
+        "C) They looked at their phone for a second",
+        "D) They smiled when you arrived"
+      ],
+      "answer": "A",
+      "explanation": "Engagement is best read from a cluster of cues that point the same way, not one cue. Turning the body and feet towards you, keeping the thread going and asking follow-ups all suggest interest; any single cue could have another cause.",
+      "source": "Read the Room / Soma guidance: clusters of 3+ cues, context (coach's guidance, not a tested law).",
+      "note": "People drills are guesses to check, never lie detection.",
+      "drill_type": "P3 Cluster or single cue?"
+    },
+    {
+      "id": "PPL-05",
+      "area": "people",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "A colleague who was chatty all morning goes quiet and gives short answers right after their manager mentions redundancies. They also lean back and stop making eye contact. What's the best next step?",
+      "choices": [
+        "A) Decide they are hiding something",
+        "B) Notice the shift, hold a few possible reasons, and later ask a kind, open question such as 'How are you feeling about the news?'",
+        "C) Ignore it, because body language means nothing",
+        "D) Tell others they seem guilty"
+      ],
+      "answer": "B",
+      "explanation": "This is a cluster of changes from their own baseline, tied to a clear moment, so it's worth noticing. But a change shows something shifted, not why: worry, thinking, tiredness or disagreement could all fit. A gentle, open check-in lets them tell you, instead of you deciding for them.",
+      "note": "People drills are guesses to check, never lie detection.",
+      "drill_type": "P2 Spot the shift"
+    },
+    {
+      "id": "PPL-06",
+      "area": "people",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "Someone you're talking to crosses their arms. Give two possible reasons other than 'defensive', and say what else you'd look for.",
+      "answer": "Any two non-emotional or ordinary reasons, e.g. they're cold, the arms are comfortable or resting, habit, holding a drink or bag awkwardly, or listening closely. Look for a cluster of changes from their baseline, the context, and timing.",
+      "explanation": "One cue has many possible causes, so a single gesture can't carry a fixed meaning. Checking the baseline, looking for several cues that agree, and considering the setting stops you over-reading.",
+      "source": "Read the Room caveat: 'Baseline first · clusters of 3+ · context' (Soma notes).",
+      "note": "People drills are guesses to check, never lie detection.",
+      "drill_type": "P3 Cluster or single cue?"
+    },
+    {
+      "id": "PPL-07",
+      "area": "people",
+      "level": 3,
+      "format": "multiple_choice",
+      "prompt": "During a video call, the other person's answers get shorter and they look away from the camera more often after you ask about budget. Which reading is the most careful?",
+      "choices": [
+        "A) They're lying about the budget",
+        "B) They're bored of you",
+        "C) They're definitely uncomfortable, so drop the topic",
+        "D) Something may have changed, but there are several possible reasons (notes, thinking, connection lag); ask a simple clarifying question"
+      ],
+      "answer": "D",
+      "explanation": "On video, looking away can simply mean reading notes or a second screen, and short answers can mean they're thinking or unsure. The change is worth noticing, but the setting adds extra explanations, so the careful move is to ask, not conclude.",
+      "note": "People drills are guesses to check, never lie detection.",
+      "drill_type": "P2 Spot the shift"
+    },
+    {
+      "id": "PPL-08",
+      "area": "people",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "You notice someone at a networking event standing alone near the edge, checking their phone, and glancing towards groups. Write one warm, low-pressure opener, and say what you noticed versus what you assumed.",
+      "answer": "Example opener: 'Hi, I'm Cyrus. How are you finding the event so far?' Noticed: standing alone at the edge, checking phone, glancing at groups. Assumed (a guess): they might welcome someone to talk to, or they might just be waiting for someone or taking a break.",
+      "explanation": "Separating what you saw from what you assumed keeps the read a hypothesis. A light, open question gives the other person an easy way in or out, which fits leading with warmth and a calm single ask.",
+      "source": "Cyrus's 'Who I'm Becoming' principles (warmth, curiosity, calm single asks).",
+      "note": "People drills are guesses to check, never lie detection.",
+      "drill_type": "P5 Networking debrief"
+    },
+    {
+      "id": "CHT-01",
+      "area": "charts",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "NQ 15-minute candles, Fri 20 Nov 2026, 12:45–13:30 UK time. Price had been falling into candle 4. What is candle 4?\n\n 1  O 26095.75  H 26167.25  L 26088.75  C 26116.50\n 2  O 26119.00  H 26136.00  L 26084.25  C 26095.25\n 3  O 26097.00  H 26144.25  L 26066.50  C 26085.75\n 4  O 26085.00  H 26087.50  L 26000.00  C 26060.75\n\nCandle 4: opened 26085.00, high 26087.50, low 26000.00, closed 26060.75.",
+      "choices": [
+        "A) Hammer",
+        "B) Shooting star",
+        "C) Doji",
+        "D) Bearish engulfing"
+      ],
+      "answer": "A",
+      "explanation": "A hammer has a small body near the top of the candle, little or no upper wick, and a long lower wick, and it is read as a possible bullish sign after a decline. Here the body is about 24 points, the lower wick about 61 and the upper wick only 2.5, after a slide from around 26300.",
+      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
+      "note": "Chart drills are practice, not trade advice.",
+      "drill_type": "C4 Pattern trainer reps"
+    },
+    {
+      "id": "CHT-02",
+      "area": "charts",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "NQ 15-minute, Mon 23 Nov 2026, 20:30–21:00 UK time. Price had climbed into candle 2. What is candle 2?\n\n 1  O 26892.75  H 26948.00  L 26854.50  C 26915.00\n 2  O 26915.75  H 26921.00  L 26754.00  C 26818.25\n 3  O 26813.75  H 26870.50  L 26793.00  C 26801.00",
+      "choices": [
+        "A) Shooting star",
+        "B) No: it has a long lower wick and a long dark body, so it's neither a hammer nor a shooting star",
+        "C) Doji",
+        "D) Bullish engulfing"
+      ],
+      "answer": "B",
+      "explanation": "A shooting star has a small body near the low, a long upper wick and little or no lower wick, and after a rise it is read as a possible bearish sign. Candle 2 opened 26915.75 and closed 26818.25, with an upper wick of only about 5 points but a lower wick of about 64. Its body is also long (about 98 points), so it isn't a hammer either, which needs a small body near the top. Candle 3 then closed lower again.",
+      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
+      "note": "Chart drills are practice, not trade advice. Trick item: the long wick is below, not above.",
+      "drill_type": "C4 Pattern trainer reps"
+    },
+    {
+      "id": "CHT-03",
+      "area": "charts",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "Two NQ 15-minute candles, Fri 20 Nov 2026, 18:30 and 18:45 UK time:\n\n 1  O 25562.25  H 25671.50  L 25515.75  C 25541.00\n 2  O 25541.00  H 25762.50  L 25507.00  C 25621.00\n\nWhat two-candle pattern is this?",
+      "choices": [
+        "A) Bullish engulfing",
+        "B) Bearish engulfing",
+        "C) Inside bar",
+        "D) Doji"
+      ],
+      "answer": "A",
+      "explanation": "A bullish engulfing pattern is a down candle followed by an up candle whose body covers the previous candle's body. Candle 1 fell from 25562.25 to 25541.00; candle 2 opened lower at 25541.00 and closed higher at 25621.00, so its body engulfs the first.",
+      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
+      "note": "Chart drills are practice, not trade advice.",
+      "drill_type": "C4 Pattern trainer reps"
+    },
+    {
+      "id": "CHT-04",
+      "area": "charts",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "NQ 15-minute, Fri 20 Nov 2026, 11:00–13:45 UK time:\n\n 1  O 26294.00  H 26307.00  L 26231.25  C 26240.25\n 2  O 26238.50  H 26246.75  L 26171.75  C 26225.50\n 3  O 26221.75  H 26225.50  L 26170.50  C 26182.00\n 4  O 26182.50  H 26223.25  L 26170.00  C 26197.50\n 5  O 26199.25  H 26221.25  L 26100.25  C 26167.50\n 6  O 26166.75  H 26175.00  L 26114.00  C 26139.50\n 7  O 26139.75  H 26166.75  L 26076.75  C 26096.50\n 8  O 26095.75  H 26167.25  L 26088.75  C 26116.50\n 9  O 26119.00  H 26136.00  L 26084.25  C 26095.25\n10  O 26097.00  H 26144.25  L 26066.50  C 26085.75\n11  O 26085.00  H 26087.50  L 26000.00  C 26060.75\n12  O 26058.75  H 26196.00  L 26049.50  C 26188.50\n\nUsing swing highs and lows, what structure is this up to candle 11, and what changes at candle 12?",
+      "choices": [
+        "A) Uptrend throughout",
+        "B) Downtrend (lower highs and lower lows) until candle 11; candle 12 breaks above the last lower high",
+        "C) Range throughout",
+        "D) Uptrend that reverses at candle 12"
+      ],
+      "answer": "B",
+      "explanation": "A downtrend is a series of lower highs and lower lows: the swing highs step down (about 26307, 26223, 26167) and the lows step down (about 26170, 26100, 26000). Candle 12 is a strong up candle that closes at 26188.50, above the previous swing high near 26167, which is the first sign the downtrend structure may be changing.",
+      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv",
+      "note": "Chart drills are practice, not trade advice.",
+      "drill_type": "C1 Name the structure"
+    },
+    {
+      "id": "CHT-05",
+      "area": "charts",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "NQ 15-minute, Mon 23 Nov 2026, 04:00–06:45 UK time:\n\n 1  O 25840.00  H 25901.00  L 25833.25  C 25890.25\n 2  O 25889.00  H 25899.00  L 25858.00  C 25875.50\n 3  O 25874.75  H 25874.75  L 25825.25  C 25840.00\n 4  O 25837.75  H 25879.50  L 25836.00  C 25854.25\n 5  O 25840.25  H 25873.50  L 25826.00  C 25844.50\n 6  O 25841.25  H 25937.25  L 25838.25  C 25908.25\n 7  O 25907.25  H 25931.00  L 25847.00  C 25908.75\n 8  O 25910.25  H 25923.50  L 25872.25  C 25913.75\n 9  O 25911.25  H 25941.50  L 25874.75  C 25883.50\n10  O 25879.50  H 25889.75  L 25833.00  C 25853.25\n11  O 25855.00  H 25861.00  L 25805.50  C 25850.50\n12  O 25852.00  H 25867.50  L 25814.25  C 25840.75\n\nWhat structure is this?",
+      "choices": [
+        "A) Uptrend",
+        "B) Downtrend",
+        "C) Range (sideways)",
+        "D) Breakout to new highs"
+      ],
+      "answer": "C",
+      "explanation": "A range (rectangle) has roughly level highs and level lows that price keeps bouncing between. Here highs sit around 25900–25940 and lows around 25805–25835, with no clear series of higher or lower swings.",
+      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Rectangle definition: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/rectangle",
+      "note": "Chart drills are practice, not trade advice.",
+      "drill_type": "C1 Name the structure"
+    },
+    {
+      "id": "CHT-06",
+      "area": "charts",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "Price rises, pulls back, rises again to about the same high, pulls back, and then falls below the low between the two highs. Which pattern is this, and what confirms it?",
+      "choices": [
+        "A) Double top, confirmed by a break below the low between the peaks",
+        "B) Double bottom, confirmed by a break above the peaks",
+        "C) Ascending triangle",
+        "D) Bull flag"
+      ],
+      "answer": "A",
+      "explanation": "A double top is two roughly equal peaks with a moderate trough between them. It is only confirmed when price closes below the support at that trough (the 'neckline'); until then it's just two highs.",
+      "source": "StockCharts ChartSchool, Double Top Reversal: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/double-top-reversal",
+      "note": "Chart drills are practice, not trade advice.",
+      "drill_type": "C1 Name the structure"
+    },
+    {
+      "id": "CHT-07",
+      "area": "charts",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "Price keeps testing the same flat resistance level, while each pullback low is higher than the last, so the lows form a rising line. What pattern is this, and which way does it usually break?",
+      "choices": [
+        "A) Descending triangle, usually bearish",
+        "B) Ascending triangle, usually bullish",
+        "C) Symmetrical triangle, no bias",
+        "D) Head and shoulders top"
+      ],
+      "answer": "B",
+      "explanation": "An ascending triangle has a flat top and rising lows, showing buyers stepping in earlier each time. It is usually a bullish continuation pattern, though it can sometimes reverse a downtrend, and it isn't confirmed until price breaks out.",
+      "source": "StockCharts ChartSchool, Ascending Triangle: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/ascending-triangle",
+      "note": "Chart drills are practice, not trade advice.",
+      "drill_type": "C1 Name the structure"
+    },
+    {
+      "id": "CHT-08",
+      "area": "charts",
+      "level": 3,
+      "format": "multiple_choice",
+      "prompt": "After a strong rise, price drifts sideways in a small, slightly downward-sloping channel for a few candles, then breaks upward. What is this pause most likely called, and what would make you doubt it?",
+      "choices": [
+        "A) Bull flag; doubt it if the pullback is deep or long, or breaks down",
+        "B) Head and shoulders top; expect a fall",
+        "C) Double bottom; expect a rise from lows",
+        "D) Falling wedge at the end of a downtrend"
+      ],
+      "answer": "A",
+      "explanation": "A bull flag is a short consolidation that slopes against the previous sharp move and usually resolves in the direction of that move. If the pause grows long, deep (giving back most of the rise) or breaks downward instead, it stops looking like a flag and may be a reversal or range.",
+      "source": "StockCharts ChartSchool, Flag, Pennant: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/flag-pennant",
+      "note": "Chart drills are practice, not trade advice.",
+      "drill_type": "C2 What happens next?"
+    },
+    {
+      "id": "CHT-09",
+      "area": "charts",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "NQ 15-minute, Tue 24 Nov 2026, 14:30–15:15 UK time:\n\n 1  O 26364.25  H 26417.25  L 26192.00  C 26369.50\n 2  O 26370.00  H 26501.75  L 26335.00  C 26446.50\n 3  O 26443.50  H 26509.75  L 26255.25  C 26391.75\n 4  O 26393.50  H 26410.25  L 26110.00  C 26167.50\n\nEarlier swing highs were near 26472 (11:45–12:00). Candle 3 pushed above them to 26509.75. Where did it close, and what does that say about the breakout? What did candle 4 do?",
+      "answer": "Candle 3 closed at 26391.75, back below the earlier highs near 26472, so the push above was rejected (a failed breakout / liquidity sweep in price-action terms). Candle 4 then fell sharply, closing at 26167.50, below candle 1's low.",
+      "explanation": "A breakout that pokes above an obvious high but closes back below it shows the move couldn't hold, often because orders resting above the high were filled and sellers took over. The next candle confirmed the rejection here, but one example doesn't make a rule.",
+      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. 'Liquidity sweep' / failed break wording follows Cyrus's course notes (FBOS) in /home/box/shared/trading/course/MASTER_RULEBOOK.md.",
+      "note": "Chart drills are practice, not trade advice.",
+      "drill_type": "C2 What happens next?"
+    },
+    {
+      "id": "CHS-01",
+      "area": "chess",
+      "level": 1,
+      "format": "short_answer",
+      "prompt": "White to move.\n\n8 r n . q k . . r\n7 p p p . . p p .\n6 . b . . . n . p\n5 . . . . N . . .\n4 . . . P . . . B\n3 . Q N . . . . .\n2 P P . . b P P P\n1 R . . . K . . R\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: rn1qk2r/ppp2pp1/1b3n1p/4N3/3P3B/1QN5/PP2bPPP/R3K2R w KQkq - 0 13\n\nWhite has mate in one. Which move?",
+      "answer": "Qxf7#",
+      "explanation": "The queen on b3 takes the pawn on f7 and gives check. The f7-pawn was only defended by the black king, and the knight on e5 protects f7, so the king can't capture the queen; it also can't escape. This is the classic weak f7/f2 point, attacked by queen and bishop together.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle kvnyI: https://lichess.org/training/kvnyI",
+      "drill_type": "K4 Mate or not?"
+    },
+    {
+      "id": "CHS-02",
+      "area": "chess",
+      "level": 1,
+      "format": "short_answer",
+      "prompt": "White to move.\n\n8 r n . q k b . r\n7 p p . . p p p p\n6 . . p . . n . .\n5 . . . p . b . .\n4 . . . P . B . .\n3 . . . B P . . .\n2 P P P . . P P P\n1 R N . Q K . N R\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: rn1qkb1r/pp2pppp/2p2n2/3p1b2/3P1B2/3BP3/PPP2PPP/RN1QK1NR w KQkq - 0 5\n\nWhite can win material in one move. Which move?",
+      "answer": "Bxf5",
+      "explanation": "Black's bishop on f5 is attacked by White's bishop on d3 and isn't defended by any piece. Taking an undefended piece is the simplest pattern to train first: always scan for loose pieces before looking for clever tactics.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle c8OsF: https://lichess.org/training/c8OsF",
+      "drill_type": "K1 Five Lichess puzzles"
+    },
+    {
+      "id": "CHS-03",
+      "area": "chess",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "White to move.\n\n8 r n . . k b . r\n7 p p . . . p p p\n6 . . . . . B . .\n5 . . p . p . . .\n4 . . . . . . Q .\n3 . . P P . . . N\n2 P . . . . P P P\n1 q N . . K B . R\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: rn2kb1r/pp3ppp/5B2/2p1p3/6Q1/2PP3N/P4PPP/qN2KB1R w Kkq - 0 12\n\nBlack's queen has just taken on a1. White has mate in one. Which move?",
+      "answer": "Qc8#",
+      "explanation": "The queen goes to c8, right next to the black king on e8. The queen covers d7, d8 and e7, and Black's own pieces block the other escape squares, so the king is trapped on the back rank by its own army.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle 6T345: https://lichess.org/training/6T345",
+      "drill_type": "K4 Mate or not?"
+    },
+    {
+      "id": "CHS-04",
+      "area": "chess",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "White to move.\n\n8 . . . Q . . . .\n7 p . . . . k p p\n6 . . . p . . . .\n5 . . . P . . . .\n4 . . . . . q . .\n3 . . . . . N . b\n2 P P . . . r P .\n1 . . . . . . R K\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: 3Q4/p4kpp/3p4/3P4/5q2/5N1b/PP3rP1/6RK w - - 2 27\n\nWhite to move and win material with a knight fork. What is the first move, and what does White win?",
+      "answer": "Ng5+ , then after ...Kg6 White plays Nxh3, winning the bishop.",
+      "explanation": "A fork is one piece attacking two targets at once. Ng5+ checks the king on f7 and also attacks the bishop on h3; Black must deal with the check first (...Kg6), and then Nxh3 collects the bishop.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle pq4Sr: https://lichess.org/training/pq4Sr",
+      "drill_type": "K2 Theme sort"
+    },
+    {
+      "id": "CHS-05",
+      "area": "chess",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "White to move.\n\n8 . . . . Q . . .\n7 . . . . . n k .\n6 p . . . p . . p\n5 . p . p . n . .\n4 . P . . . N . .\n3 . . . . . P q .\n2 . . . . . . . .\n1 . . . . . K . .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: 4Q3/5nk1/p3p2p/1p1p1n2/1P3N2/5Pq1/8/5K2 w - - 8 50\n\nBlack's queen on g3 is attacking. Find White's best move: a knight check that wins the queen.",
+      "answer": "Nh5+ , then after ...Kg6 White plays Nxg3.",
+      "explanation": "The knight on f4 jumps to h5, checking the king on g7 and attacking the queen on g3 at the same time. When the king steps to g6, Nxg3 wins the queen; every other White move loses badly, according to the engine.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle 84iBD: https://lichess.org/training/84iBD",
+      "drill_type": "K2 Theme sort"
+    },
+    {
+      "id": "CHS-06",
+      "area": "chess",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "Black to move.\n\n8 r . b q k . . r\n7 p p . . p p . .\n6 . . . p . . . p\n5 . . p . b . p .\n4 . . B . P . . .\n3 . . N P . . . .\n2 P P P Q . P P P\n1 . . K R . . . R\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: r1bqk2r/pp2pp2/3p3p/2p1b1p1/2B1P3/2NP4/PPPQ1PPP/2KR3R b kq - 1 13\n\nBlack to move. Find the move that wins White's queen.",
+      "answer": "Bf4",
+      "explanation": "The bishop moves from e5 to f4, attacking the queen on d2 along the diagonal f4–e3–d2–c1, with White's king on c1 behind it. The queen is pinned to its king, and the only piece defending f4 is the queen itself, so if Qxf4 the queen is lost anyway. That's the power of a pin: the pinned piece can't freely do its job.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle JPZ7P: https://lichess.org/training/JPZ7P",
+      "drill_type": "K2 Theme sort"
+    },
+    {
+      "id": "CHS-07",
+      "area": "chess",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "White to move.\n\n8 r . . . . b . r\n7 p . . . k p p p\n6 . . . q . n . .\n5 . B . . p Q . .\n4 . . . . P . . .\n3 . P . P . . . .\n2 . B . K . P P P\n1 R . . . . . . .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: r4b1r/p3kppp/3q1n2/1B2pQ2/4P3/1P1P4/1B1K1PPP/R7 w - - 1 18\n\nWhite to move. Find the quiet bishop move that wins Black's queen.",
+      "answer": "Ba3",
+      "explanation": "The bishop on b2 moves to a3 and pins Black's queen on d6 to the king on e7 along the diagonal a3–b4–c5–d6–e7. Because the queen can't step off the line without exposing its king, it is lost. Look for lines where a queen or rook stands in front of its king.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle rtmVq: https://lichess.org/training/rtmVq",
+      "drill_type": "K2 Theme sort"
+    },
+    {
+      "id": "CHS-08",
+      "area": "chess",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "White to move.\n\n8 r . . . . r k .\n7 . b . n . p p p\n6 . p . . p . . .\n5 p . . q . . . .\n4 . . . P . . . .\n3 . . . B P P N .\n2 . . . . Q . P P\n1 R R . . . . K .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: r4rk1/1b1n1ppp/1p2p3/p2q4/3P4/3BPPN1/4Q1PP/RR4K1 w - - 1 23\n\nWhite to move. Find the move that attacks Black's queen and wins the bishop behind it.",
+      "answer": "Be4 , then ...Qd6 Bxb7.",
+      "explanation": "A skewer attacks a valuable piece that stands in front of a less valuable one on the same line. Be4 attacks the queen on d5; when the queen moves (for example ...Qd6), Bxb7 takes the bishop that was behind it.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle O12WD: https://lichess.org/training/O12WD",
+      "drill_type": "K2 Theme sort"
+    },
+    {
+      "id": "CHS-09",
+      "area": "chess",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "Black to move.\n\n8 . . . r . . . k\n7 . . . . . . p p\n6 . p . . . . . .\n5 p . p . P . . .\n4 . . q n . P . .\n3 . . . . . . P .\n2 P B . R . Q . P\n1 . . . . . . K .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: 3r3k/6pp/1p6/p1p1P3/2qn1P2/6P1/PB1R1Q1P/6K1 b - - 1 40\n\nBlack to move. Find the knight move that wins material through a discovered attack.",
+      "answer": "Nf3+ , then after Qxf3 Black plays Rxd2.",
+      "explanation": "The knight on d4 jumps to f3 with check, and moving it opens the d-file so Black's rook on d8 attacks White's rook on d2. White must answer the check (Qxf3), and then Rxd2 wins the rook. A discovered attack uses one piece moving away to unleash another.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle 8MIc5: https://lichess.org/training/8MIc5",
+      "drill_type": "K2 Theme sort"
+    },
+    {
+      "id": "CHS-10",
+      "area": "chess",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "White to move.\n\n8 . . . b . . . k\n7 . . . . q P . p\n6 p p . . Q . . .\n5 . . p . . . . .\n4 . . P . . P . .\n3 . P . . . . P .\n2 P . . . . . . K\n1 . . . . . . . .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: 3b3k/4qP1p/pp2Q3/2p5/2P2P2/1P4P1/P6K/8 w - - 1 35\n\nWhite to move. Find the mate in two (hint: a queen sacrifice).",
+      "answer": "Qe5+ , then after ...Qxe5 White plays f8=Q#.",
+      "explanation": "White offers the queen with check on e5 to drag Black's queen away from defending f8. After ...Qxe5, the pawn on f7 promotes to a queen with checkmate. This is deflection: forcing a defender away from its duty.",
+      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle 6pZby: https://lichess.org/training/6pZby",
+      "drill_type": "K4 Mate or not?"
+    },
+    {
+      "id": "NUM-01",
+      "area": "numbers",
+      "level": 1,
+      "format": "short_answer",
+      "prompt": "What comes next, and what's the rule? 2, 3, 5, 9, 17, ?",
+      "answer": "33. Rule: double the number and subtract 1 (17 × 2 − 1 = 33). The gaps also double each time: +1, +2, +4, +8, so next +16.",
+      "explanation": "Looking at the differences between terms often reveals the rule faster than looking at the terms. Always state the rule as well as the number, because more than one rule can fit a short sequence.",
+      "drill_type": "N1 What comes next?"
+    },
+    {
+      "id": "NUM-02",
+      "area": "numbers",
+      "level": 1,
+      "format": "short_answer",
+      "prompt": "Odd one out, and why? 4, 9, 16, 25, 30",
+      "answer": "30. The others are perfect squares: 2², 3², 4², 5².",
+      "explanation": "When items look like a sequence, test a shared property (squares, primes, multiples) rather than the size of the steps. Other answers can be defended if well explained, e.g. 30 is the only multiple of 3.",
+      "drill_type": "N2 Odd one out"
+    },
+    {
+      "id": "NUM-03",
+      "area": "numbers",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "A price rises from £100 to £150, then falls 50% from £150. What is the final price?",
+      "choices": [
+        "A) £100",
+        "B) £75",
+        "C) £125",
+        "D) £50"
+      ],
+      "answer": "B",
+      "explanation": "A 50% rise and a 50% fall don't cancel, because the fall is taken from the bigger number. 50% of £150 is £75, so the price ends at £75, lower than where it started.",
+      "drill_type": "N1 What comes next?"
+    },
+    {
+      "id": "NUM-04",
+      "area": "numbers",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "UK inflation was 2.0% in one year and 3.0% the next. Inflation rose by…",
+      "choices": [
+        "A) 1%, and that's the same as 1 percentage point",
+        "B) 1 percentage point (a 50% relative increase)",
+        "C) 50 percentage points",
+        "D) 3 percentage points"
+      ],
+      "answer": "B",
+      "explanation": "The difference between two percentages is measured in percentage points: 3.0 − 2.0 = 1.0 percentage point. As a relative change, 3.0% is 50% higher than 2.0%, so both can be said, but they mean different things and news reports often mix them up.",
+      "source": "ONS CPI annual rate series: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23 (e.g. 2024 annual average 2.5%, 2025 3.4%).",
+      "drill_type": "N5 Chart lie-detector"
+    },
+    {
+      "id": "NUM-05",
+      "area": "numbers",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "UK CPI inflation, annual averages (ONS): 2019: 1.8% · 2020: 0.9% · 2021: 2.6% · 2022: 9.1% · 2023: 7.3% · 2024: 2.5% · 2025: 3.4%. Describe the pattern in one or two sentences. Did prices fall in 2023?",
+      "answer": "Inflation was low until 2021, jumped sharply in 2022, then fell back in 2023 and 2024, with a small rise in 2025. No: in 2023 prices still rose, just more slowly (7.3% instead of 9.1%).",
+      "explanation": "Falling inflation (disinflation) means prices are rising more slowly, not that prices are going down. Spotting the difference between a level, a rate and a change in the rate is a core numbers pattern.",
+      "source": "ONS CPI annual rate, series D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+      "drill_type": "N3 Trend or noise?"
+    },
+    {
+      "id": "NUM-06",
+      "area": "numbers",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "A bar chart compares two products' satisfaction scores: 81% and 84%. The vertical axis starts at 80%, so one bar looks about four times taller than the other. What's going on?",
+      "choices": [
+        "A) Nothing; the bars show the true proportions",
+        "B) The axis doesn't start at zero, which exaggerates the difference",
+        "C) The chart must be using fake data",
+        "D) Bar charts can't show percentages"
+      ],
+      "answer": "B",
+      "explanation": "Starting the axis above zero magnifies small differences, so the picture looks dramatic while the real gap is only 3 percentage points. Always check where the axis starts before trusting the visual impression.",
+      "drill_type": "N5 Chart lie-detector"
+    },
+    {
+      "id": "NUM-07",
+      "area": "numbers",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "Hospital A: routine cases 900 of 1,000 succeed (90%); serious cases 280 of 400 succeed (70%). Hospital B: routine cases 190 of 200 succeed (95%); serious cases 600 of 800 succeed (75%). Which hospital has the better success rate in each type of case, and which has the better overall rate?",
+      "answer": "Hospital B is better in both routine cases (95% vs 90%) and serious cases (75% vs 70%), but Hospital A has the better overall rate: 1,180/1,400 ≈ 84% vs 790/1,000 = 79%.",
+      "explanation": "This is Simpson's paradox: the combined result reverses because the two hospitals treat very different mixes of cases, and A handles mostly easier routine cases. Always check whether groups being compared are alike before trusting a total.",
+      "source": "Simpson's paradox overview: https://en.wikipedia.org/wiki/Simpson%27s_paradox (figures here are illustrative, not real hospital data).",
+      "drill_type": "N3 Trend or noise?"
+    },
+    {
+      "id": "NUM-08",
+      "area": "numbers",
+      "level": 3,
+      "format": "multiple_choice",
+      "prompt": "Over several years, sales of ice cream and the number of sunburn cases both rise and fall together. What's the best conclusion?",
+      "choices": [
+        "A) Ice cream causes sunburn",
+        "B) Sunburn causes ice cream sales",
+        "C) A third factor, like sunny weather, may drive both",
+        "D) The data must be wrong"
+      ],
+      "answer": "C",
+      "explanation": "Two series moving together can share a common cause, here sunny weather, without one causing the other. Correlation alone never proves causation; look for confounders and test the idea.",
+      "source": "Spurious correlations examples: https://www.tylervigen.com/spurious-correlations",
+      "drill_type": "N3 Trend or noise?"
+    },
+    {
+      "id": "NUM-09",
+      "area": "numbers",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "Daily coffees sold at a stall: 48, 52, 50, 47, 51, 95, 49, 53. Which value is the outlier, and give two different possible explanations.",
+      "answer": "95. Possible explanations: a real event (a nearby festival or office order) or a data error (e.g. a double entry or typo).",
+      "explanation": "An outlier is a value far from the usual spread; here the others cluster between 47 and 53. Before explaining it, check whether it's real, because the cause decides whether to act on it or correct it.",
+      "drill_type": "N4 Spot the outlier"
+    },
+    {
+      "id": "SYS-01",
+      "area": "systems",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "A café becomes popular → queues get longer → some customers stop coming. What kind of feedback loop is this?",
+      "choices": [
+        "A) Reinforcing loop",
+        "B) Balancing loop",
+        "C) No loop, one-way cause",
+        "D) Random noise"
+      ],
+      "answer": "B",
+      "explanation": "A balancing loop pushes back against change and keeps things in check: more popularity leads to queues, which reduces popularity. A reinforcing loop would amplify the change instead, like word of mouth bringing even more customers.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
+      "drill_type": "S1 Find the loop"
+    },
+    {
+      "id": "SYS-02",
+      "area": "systems",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "More people deposit savings in a bank → the bank pays more interest → more people want to save there. And the reverse: rumours of trouble → people withdraw → others panic and withdraw too. What kind of loop is this?",
+      "choices": [
+        "A) Reinforcing loop",
+        "B) Balancing loop",
+        "C) A delay with no feedback",
+        "D) A fixed limit"
+      ],
+      "answer": "A",
+      "explanation": "A reinforcing loop amplifies change in the same direction, which can drive growth (compound interest) or collapse (a bank run). Spotting which way a loop pushes tells you whether a system will settle or run away.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/ ; Bedrock framework (/workspace/bedrock/framework.md), Layer A question 5.",
+      "drill_type": "S1 Find the loop"
+    },
+    {
+      "id": "SYS-03",
+      "area": "systems",
+      "level": 2,
+      "format": "multiple_choice",
+      "prompt": "You turn on a hot shower, it feels cold, so you turn it hotter; moments later it becomes too hot. Which systems idea explains the overshoot?",
+      "choices": [
+        "A) Reinforcing loop only",
+        "B) No feedback",
+        "C) A delay in the feedback",
+        "D) Random noise"
+      ],
+      "answer": "C",
+      "explanation": "A delay between an action and its effect means you keep adjusting before the earlier change has arrived, so you overshoot. Delays are common in heating, stock ordering, and economies, and they cause oscillations.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
+      "drill_type": "S1 Find the loop"
+    },
+    {
+      "id": "SYS-04",
+      "area": "systems",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "Match the pattern: (1) a thermostat keeps a room near 20°C; (2) compound interest makes savings grow faster as they grow; (3) a crowd claps, more people join in, and the applause swells. Which are balancing and which are reinforcing?",
+      "answer": "(1) Balancing. (2) Reinforcing. (3) Reinforcing.",
+      "explanation": "Balancing loops counteract change to hold a target, like a thermostat. Reinforcing loops feed on themselves, making growth or decline speed up. The same two loop types appear across money, biology and crowds.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
+      "drill_type": "S2 Same pattern, different field"
+    },
+    {
+      "id": "SYS-05",
+      "area": "systems",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "UK CPI inflation, annual averages (ONS): 2019: 1.8% · 2020: 0.9% · 2021: 2.6% · 2022: 9.1% · 2023: 7.3% · 2024: 2.5% · 2025: 3.4%. The Bank of England's inflation target is 2%. Describe the cycle in this series, and name two possible explanations for the 2022 jump without picking one.",
+      "answer": "Low and stable inflation, then a sharp rise peaking in 2022, then a fall back towards (but still above) target by 2024–2025. Possible explanations include energy and commodity price shocks, supply-chain disruption after the pandemic, strong demand, or currency moves. A good answer lists more than one and says what evidence would tell them apart.",
+      "explanation": "Economic cycles often show a build-up, a peak and a slow return. Listing competing explanations before choosing one protects against picking the story you already believe.",
+      "source": "ONS CPI annual rate D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23 ; Bank of England 2% target: https://www.bankofengland.co.uk/monetary-policy/inflation",
+      "drill_type": "S3 Competing explanations"
+    },
+    {
+      "id": "SYS-06",
+      "area": "systems",
+      "level": 3,
+      "format": "multiple_choice",
+      "prompt": "A shop's sales fall this month. Possible explanations: seasonal dip, a new competitor, or a recent price rise. Which question best helps you tell them apart?",
+      "choices": [
+        "A) Which explanation sounds most likely to me?",
+        "B) Did sales also fall in the same month last year, and what happened to competitors' prices and footfall?",
+        "C) How can I show the price rise was the cause?",
+        "D) Are sales usually good?"
+      ],
+      "answer": "B",
+      "explanation": "Testing competing explanations means looking for evidence that would differ between them, and for evidence against your favourite. Comparing with the same month last year checks seasonality; competitor and price data check the others.",
+      "source": "CIA, A Tradecraft Primer: Structured Analytic Techniques (analysis of competing hypotheses): https://www.cia.gov/resources/csi/books-monographs/a-tradecraft-primer/",
+      "drill_type": "S3 Competing explanations"
+    },
+    {
+      "id": "SYS-07",
+      "area": "systems",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "A town builds a new road to ease traffic. At first traffic flows better, but over a few years more people choose to drive and new housing appears along the road, and congestion returns. What pattern is this, and what kind of loop is at work?",
+      "answer": "It's an unintended consequence (sometimes called induced demand): the fix eases the problem briefly, then a reinforcing response (more driving, more development) fills the new capacity, while the balancing effect of congestion weakens. A good answer names the delay too.",
+      "explanation": "In systems, fixes can be absorbed by feedback loops, so the original problem returns or moves elsewhere. Looking for who responds to a change, and how long they take, helps predict this.",
+      "source": "Systems idea of policy resistance / fixes that fail: Donella Meadows, https://donellameadows.org/systems-thinking-resources/ (example described generically).",
+      "drill_type": "S6 Before and after"
+    },
+    {
+      "id": "SYS-08",
+      "area": "systems",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "Pick a pattern you've seen in one area (for example, a 'false break' on a chart, or a queue that grows then shrinks) and name a similar pattern in a completely different area. Then say one way the comparison might be stretched.",
+      "answer": "Open answer. Example: a false breakout on a chart (price pokes past a level, then reverses) resembles a rumour that spreads fast then fades when facts arrive. Stretched if you assume both reverse for the same reason, or at the same speed.",
+      "explanation": "Transferring patterns across fields is powerful, but analogies can mislead when the underlying causes differ. Always name the limit of the comparison.",
+      "source": "Signal drills.md S2 · Same pattern, different field.",
+      "drill_type": "S2 Same pattern, different field"
+    }
+  ]
+}

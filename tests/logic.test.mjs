@@ -1,0 +1,230 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+import { fenFromPrompt, parseFen } from "../js/board.js";
+import {
+  PEOPLE_RULE,
+  CHART_RULE,
+  accuracy,
+  addDays,
+  applyLevel,
+  daysBetween,
+  emptyProgress,
+  nextLevel,
+  streak,
+  validateImport,
+} from "../js/progress.js";
+import { buildBaseline, buildMissQueue, choiceIsAnswer, drillTypeCode, dueDrillIds, pickNext } from "../js/select.js";
+import { SCHEDULE, scheduleDay } from "../js/schedule.js";
+
+const bank = JSON.parse(readFileSync(new URL("../data/drills.json", import.meta.url)));
+const schema = JSON.parse(readFileSync(new URL("../data/progress.json", import.meta.url)));
+
+function rep(partial) {
+  return {
+    date: "2026-12-16",
+    drill_id: "X",
+    area: "people",
+    level: 1,
+    correct: true,
+    cues_named: true,
+    ...partial,
+  };
+}
+
+function reps(count, partial) {
+  return Array.from({ length: count }, () => rep(partial));
+}
+
+test("bank is the 44-drill source", () => {
+  assert.equal(bank.drills.length, 44);
+  assert.deepEqual(bank.counts, { people: 8, charts: 9, chess: 10, numbers: 9, systems: 8 });
+  assert.equal(bank.rules[0], PEOPLE_RULE);
+  assert.equal(bank.rules[1], CHART_RULE);
+  assert.equal(schema.entries.length, 0);
+  assert.match(schema.level_rules.level_up, /at least 80%/);
+  assert.match(schema.level_rules.level_down, /fewer than 50%/);
+});
+
+test("every drill can be answered as written", () => {
+  for (const drill of bank.drills) {
+    assert.ok(drill.prompt.trim());
+    assert.ok(String(drill.answer).trim());
+    assert.ok(drill.explanation.trim());
+    assert.ok([1, 2, 3].includes(drill.level));
+    if (drill.format === "multiple_choice") {
+      const hits = drill.choices.filter((choice) => choiceIsAnswer(choice, drill.answer));
+      assert.equal(hits.length, 1, drill.id);
+    } else {
+      assert.equal(drill.format, "short_answer", drill.id);
+    }
+  }
+});
+
+test("chess positions parse and the text board stays in the prompt", () => {
+  const chess = bank.drills.filter((drill) => drill.area === "chess");
+  assert.equal(chess.length, 10);
+  for (const drill of chess) {
+    assert.match(drill.prompt, /FEN:/);
+    assert.match(drill.prompt, /UPPERCASE = White/);
+    const fen = fenFromPrompt(drill.prompt);
+    const parsed = parseFen(fen);
+    assert.ok(parsed, drill.id);
+    assert.equal(parsed.grid.length, 8);
+    assert.ok(parsed.grid.every((row) => row.length === 8));
+    assert.ok(parsed.turn === "w" || parsed.turn === "b");
+  }
+});
+
+test("level moves only on a full window of 10", () => {
+  assert.equal(nextLevel(reps(9, { correct: true, cues_named: true }), "people", 1).level, 1);
+  const up = nextLevel(reps(8, { correct: true, cues_named: true }).concat(reps(2, { correct: false, cues_named: true })), "people", 1);
+  assert.equal(up.level, 2);
+  assert.equal(up.reason, "up");
+  const needCues = nextLevel(reps(8, { correct: true, cues_named: false }).concat(reps(2, { correct: false, cues_named: false })), "people", 1);
+  assert.equal(needCues.level, 1);
+  assert.equal(needCues.reason, "need-cues");
+  const fiveCues = nextLevel(
+    reps(5, { correct: true, cues_named: true }).concat(reps(3, { correct: true, cues_named: false }), reps(2, { correct: false, cues_named: false })),
+    "people",
+    1,
+  );
+  assert.equal(fiveCues.correct, 8);
+  assert.equal(fiveCues.cues, 5);
+  assert.equal(fiveCues.reason, "need-cues");
+  const half = nextLevel(reps(5, { area: "chess", level: 2, correct: true }).concat(reps(5, { area: "chess", level: 2, correct: false, cues_named: false })), "chess", 2);
+  assert.equal(half.level, 2);
+  assert.equal(half.reason, "stay");
+  const down = nextLevel(reps(4, { area: "numbers", level: 2, correct: true, cues_named: true }).concat(reps(6, { area: "numbers", level: 2, correct: false, cues_named: false })), "numbers", 2);
+  assert.equal(down.level, 1);
+  assert.equal(down.reason, "down");
+  const floor = nextLevel(reps(10, { area: "systems", correct: false, cues_named: false }), "systems", 1);
+  assert.equal(floor.level, 1);
+  const wrongReason = nextLevel(
+    reps(8, { correct: true, cues_named: true }).concat(reps(2, { correct: "right_answer_wrong_reason", cues_named: true })),
+    "people",
+    1,
+  );
+  assert.equal(wrongReason.level, 2);
+  const notEnough = nextLevel(
+    reps(7, { correct: true, cues_named: true }).concat(reps(3, { correct: "right_answer_wrong_reason", cues_named: true })),
+    "people",
+    1,
+  );
+  assert.equal(notEnough.correct, 7);
+  assert.equal(notEnough.level, 1);
+});
+
+test("only the last 10 at the current level count", () => {
+  const progress = emptyProgress();
+  for (const entry of reps(10, { correct: false, cues_named: false, level: 1 })) {
+    progress.entries.push(entry);
+    applyLevel(progress, "people");
+  }
+  assert.equal(progress.current_level.people, 1);
+  for (const entry of reps(8, { correct: true, cues_named: true, level: 1 }).concat(reps(2, { correct: false, cues_named: true, level: 1 }))) {
+    progress.entries.push(entry);
+    applyLevel(progress, "people");
+  }
+  assert.equal(progress.current_level.people, 2);
+  for (let i = 0; i < 9; i += 1) {
+    progress.entries.push(rep({ area: "people", level: 2, correct: true, cues_named: true }));
+    applyLevel(progress, "people");
+  }
+  assert.equal(progress.current_level.people, 2);
+});
+
+test("streak uses London dates and does not shame a one-day gap until it breaks", () => {
+  assert.equal(streak([], "2026-12-16"), 0);
+  assert.equal(streak([rep({ date: "2026-12-16" })], "2026-12-16"), 1);
+  assert.equal(streak([rep({ date: "2026-12-15" }), rep({ date: "2026-12-16" })], "2026-12-16"), 2);
+  assert.equal(streak([rep({ date: "2026-12-16" })], "2026-12-17"), 1);
+  assert.equal(streak([rep({ date: "2026-12-16" })], "2026-12-18"), 0);
+  assert.equal(daysBetween("2026-12-16", "2026-12-19"), 3);
+  assert.equal(addDays("2026-12-16", 7), "2026-12-23");
+});
+
+test("misses return after about 1, 3 and 7 days", () => {
+  const entries = [rep({ date: "2026-12-01", drill_id: "CHS-01", area: "chess", correct: false })];
+  assert.deepEqual(dueDrillIds(entries, "2026-12-01"), []);
+  assert.deepEqual(dueDrillIds(entries, "2026-12-02"), ["CHS-01"]);
+  entries.push(rep({ date: "2026-12-02", drill_id: "CHS-01", area: "chess", correct: true }));
+  assert.deepEqual(dueDrillIds(entries, "2026-12-02"), []);
+  assert.deepEqual(dueDrillIds(entries, "2026-12-04"), ["CHS-01"]);
+  entries.push(rep({ date: "2026-12-04", drill_id: "CHS-01", area: "chess", correct: true }));
+  assert.deepEqual(dueDrillIds(entries, "2026-12-07"), []);
+  assert.deepEqual(dueDrillIds(entries, "2026-12-08"), ["CHS-01"]);
+});
+
+test("baseline is 2 drills in each area and picks stay in area", () => {
+  const queue = buildBaseline(bank.drills, () => 0);
+  assert.equal(queue.length, 10);
+  for (const area of ["people", "charts", "chess", "numbers", "systems"]) {
+    assert.equal(queue.filter((drill) => drill.area === area).length, 2);
+  }
+  const levels = { people: 1, charts: 1, chess: 1, numbers: 1, systems: 1 };
+  const drill = pickNext({
+    drills: bank.drills,
+    entries: [],
+    levels,
+    spec: { kind: "area", area: "charts" },
+    today: "2026-12-16",
+    rng: () => 0,
+  });
+  assert.equal(drill.area, "charts");
+  assert.equal(drill.level, 1);
+  const misses = buildMissQueue(bank.drills, [
+    rep({ drill_id: "NUM-01", area: "numbers", correct: false }),
+    rep({ drill_id: "PPL-01", area: "people", correct: false }),
+  ], 5);
+  assert.deepEqual(misses.map((drill) => drill.id), ["PPL-01", "NUM-01"]);
+});
+
+test("the 30-day labels match the plan table", () => {
+  assert.equal(SCHEDULE.length, 30);
+  assert.equal(scheduleDay(1).drill, "K1 Five Lichess puzzles (easy)");
+  assert.equal(scheduleDay(7).drill, "see below");
+  assert.equal(scheduleDay(11).drill, "redo 5 misses from week 1 (spacing)");
+  assert.equal(scheduleDay(14).drill, "");
+  assert.equal(scheduleDay(15).drill, "C2 Replay + K4 Mate or not? (short versions)");
+  assert.equal(scheduleDay(21).drill, "");
+  assert.equal(scheduleDay(28).drill, 'P2 at L3 ("no real change" cases)');
+  assert.equal(scheduleDay(30).drill, "repeat the baseline drills and compare");
+  assert.equal(drillTypeCode(bank.drills.find((drill) => drill.id === "CHS-02")), "K1");
+});
+
+test("rendered pages keep anchors, hedges and citations", () => {
+  const pages = JSON.parse(readFileSync(new URL("../data/pages.json", import.meta.url)));
+  for (const id of [
+    "p4-muted-clip",
+    "c5-real-or-random",
+    "p6-room-read-in-30-seconds",
+    "s7-forecast-and-score",
+    "c6-miss-journal-review",
+    "k5-woodpecker-loop",
+  ]) {
+    assert.match(pages.drills.html, new RegExp(`id="${id}"`));
+  }
+  assert.match(pages.science.html, /about 54%/);
+  assert.match(pages.science.html, /Say it better/);
+  assert.match(pages.science.html, /Subjective experience is not a reliable indicator of judgment accuracy/);
+  assert.match(pages.plan.html, /at least 80%/);
+  assert.match(pages.plan.html, /under 50%/);
+  assert.match(pages.courses.html, /£13,675/);
+  assert.match(pages.courses.html, /Nothing here should be bought without Cyrus's OK/);
+  assert.match(pages.repos.html, /19\.1k/);
+  assert.match(pages.social.html, /None is used as a source for hard figures/);
+  assert.match(pages.about.html, /Never use them to judge lying|Never use drills to judge whether someone is lying|reads are hypotheses/);
+});
+
+test("import keeps the schema and rejects a bent result", () => {
+  const imported = validateImport({
+    entries: [rep({ correct: "right_answer_wrong_reason", cues_named: false, note: "called range" })],
+    plan_started: "2026-12-16",
+  });
+  assert.equal(imported.entries[0].correct, "right_answer_wrong_reason");
+  assert.equal(imported.plan_started, "2026-12-16");
+  assert.equal(accuracy(imported.entries, "people").correct, 0);
+  assert.throws(() => validateImport({ entries: [rep({ area: "trading" })] }), /unknown area/);
+});

@@ -1,0 +1,31 @@
+{
+  "title": "Signal progress tracker",
+  "created": "2026-12-16",
+  "timezone": "Europe/London",
+  "notes": "One entry per drill item answered. Empty until Cyrus does his first drill. People drills are guesses to check, never lie detection. Chart drills are practice, not trade advice.",
+  "entry_schema": {
+    "date": "YYYY-MM-DD (UK date)",
+    "drill_id": "e.g. CHT-01, from drills/drills.json",
+    "area": "people | charts | chess | numbers | systems",
+    "level": "1 | 2 | 3 (difficulty of the drill)",
+    "correct": "true | false | 'right_answer_wrong_reason'",
+    "response_time_seconds": "number, optional",
+    "cues_named": "true | false (could he say what he saw?), optional",
+    "note": "short free text, optional"
+  },
+  "current_level": {
+    "people": 1,
+    "charts": 1,
+    "chess": 1,
+    "numbers": 1,
+    "systems": 1
+  },
+  "level_rules": {
+    "level_up": "In an area, move up one level when at least 80% of the last 10 answers AT THE CURRENT LEVEL are correct, AND he named the cues on most of them (right answer, wrong reason counts as not correct for this check).",
+    "level_down": "Move down one level if fewer than 50% of the last 10 answers at the current level are correct.",
+    "caution": "Judge over rolling windows, never single days. Compare speed only at the same level. Levels run 1 to 3.",
+    "spacing": "Bring missed drills back after about 1, 3 and 7 days (see plan.md).",
+    "interleaving": "Mix areas and drill types within a session rather than blocking one type."
+  },
+  "entries": []
+}
