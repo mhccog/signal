@@ -25,6 +25,26 @@ PAGES = [
 ]
 
 EXTENSIONS = ["tables", "fenced_code", "sane_lists", "toc"]
+LIST_LINE = re.compile(r"^\s*(?:[-*+] |\d+\. )")
+
+
+def loosen_blocks(text: str) -> str:
+    """Keep source wording, but give Markdown the blank lines it needs for lists and quote lines."""
+    lines = text.splitlines()
+    out: list[str] = []
+    for index, line in enumerate(lines):
+        if LIST_LINE.match(line) and out and out[-1].strip() and not LIST_LINE.match(out[-1]) and not out[-1].lstrip().startswith(">"):
+            out.append("")
+        if (
+            line.startswith(">")
+            and line.strip() != ">"
+            and out
+            and out[-1].startswith(">")
+            and out[-1].strip() != ">"
+        ):
+            out.append(">")
+        out.append(line)
+    return "\n".join(out) + "\n"
 
 
 def render_markdown(text: str) -> str:
@@ -39,11 +59,19 @@ def render_markdown(text: str) -> str:
         inner_html = markdown.markdown(inner, extensions=["tables", "fenced_code", "sane_lists"])
         return "\n\n<details>" + summary + "\n" + inner_html + "\n</details>\n\n"
 
-    prepared = re.sub(r"<details>.*?</details>", details_repl, text, flags=re.S)
+    prepared = loosen_blocks(text)
+    prepared = re.sub(r"<details>.*?</details>", details_repl, prepared, flags=re.S)
     rendered = markdown.markdown(prepared, extensions=EXTENSIONS)
 
     def quote_repl(match: re.Match) -> str:
         inner = match.group(1)
+        if "What this means" in inner and "Say it better" in inner:
+            parts = re.split(r"(?=<p><strong>Say it better</strong>)", inner, maxsplit=1)
+            if len(parts) == 2:
+                return (
+                    f'<blockquote class="means">{parts[0]}</blockquote>\n'
+                    f'<blockquote class="say">{parts[1]}</blockquote>'
+                )
         if "Say it better" in inner:
             kind = "say"
         elif "What this means" in inner:
@@ -93,6 +121,11 @@ def check_fidelity(source: str, rendered: str, name: str) -> None:
     )
     if missing_numbers:
         raise SystemExit(f"{name}: missing numbers: {missing_numbers}")
+
+    source_items = len(re.findall(r"(?m)^\s*(?:[-*+] |\d+\. )", source))
+    rendered_items = rendered.count("<li>")
+    if rendered_items < source_items:
+        raise SystemExit(f"{name}: lists collapsed ({rendered_items} items, source has {source_items})")
 
 
 def main() -> None:
