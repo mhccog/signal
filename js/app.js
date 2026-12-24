@@ -35,6 +35,29 @@ const ICONS = {
   more: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg>',
 };
 
+const AREA_ICONS = {
+  people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5S14 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2 .3 3.6 1.6 4.2 4.4"/></svg>',
+  charts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M8 9V7"/><path d="M12 16v-7"/><path d="M12 7V5"/><path d="M16 14v-3"/><path d="M16 9V6"/></svg>',
+  chess: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h8"/><path d="M9 20v-2.2c0-1 .6-1.6 1.4-2.1L12 14.6l1.6 1.1c.8.5 1.4 1.1 1.4 2.1V20"/><path d="M10 12.4c-1.6-.4-2.6-1.7-2.6-3.3 0-2.4 2-4.1 4.6-4.1 1.4 0 2.4.4 3.2 1.2L17 8.2l-1.4.4.6 1.6-2 .4.4 1.8H10z"/></svg>',
+  numbers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V9"/><path d="M10 19V5"/><path d="M15 19v-7"/><path d="M20 19V8"/><path d="M4 19h17"/></svg>',
+  systems: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.2"/><circle cx="17.5" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8.4 8.4 10.6 15"/><path d="M15.6 8.4 13.4 15"/><path d="M8.7 7h6.6"/></svg>',
+  mixed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 5.2a6.8 6.8 0 0 1 0 13.6"/><path d="M12 2.4a9.6 9.6 0 0 1 0 19.2"/></svg>',
+};
+
+const HERO_MOTIF = `<svg class="hero-motif" viewBox="0 0 220 180" aria-hidden="true">
+  <circle class="ring" cx="128" cy="78" r="28"/>
+  <circle class="ring" cx="128" cy="78" r="48"/>
+  <circle class="ring" cx="128" cy="78" r="68"/>
+  <circle class="dot" cx="128" cy="78" r="4.2"/>
+  <circle class="dot" cx="168" cy="52" r="3.2"/>
+  <circle class="dot" cx="92" cy="118" r="3.4"/>
+  <circle class="dot" cx="176" cy="108" r="2.8"/>
+  <circle class="dot" cx="78" cy="54" r="2.6"/>
+  <path d="M128 78 L168 52 M128 78 L92 118 M128 78 L176 108 M128 78 L78 54" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".45"/>
+</svg>`;
+
+let readProgressBound = false;
+
 function percent(rate) {
   if (rate == null) return "–";
   return `${Math.round(rate * 100)}%`;
@@ -67,6 +90,7 @@ function tabName(name) {
 
 function renderTabs(name) {
   const tabs = document.getElementById("tabs");
+  const topNav = document.getElementById("top-nav");
   const items = [
     ["home", "#/", "Home", ICONS.home],
     ["play", "#/play", "Drill", ICONS.play],
@@ -75,6 +99,7 @@ function renderTabs(name) {
     ["more", "#/more", "More", ICONS.more],
   ];
   tabs.replaceChildren();
+  if (topNav) topNav.replaceChildren();
   const active = tabName(name);
   for (const [id, hash, label, icon] of items) {
     const button = el("button", {
@@ -86,6 +111,49 @@ function renderTabs(name) {
     button.innerHTML = icon;
     button.append(el("span", { text: label }));
     tabs.append(button);
+    if (topNav) {
+      topNav.append(el("button", {
+        class: id === active ? "on" : "",
+        type: "button",
+        text: label,
+        "aria-current": id === active ? "page" : null,
+        onClick: () => go(hash),
+      }));
+    }
+  }
+}
+
+function iconTile(kind) {
+  const tile = el("span", { class: "qi", "aria-hidden": "true" });
+  tile.innerHTML = AREA_ICONS[kind] || AREA_ICONS.mixed;
+  return tile;
+}
+
+function setReadProgress(on) {
+  const bar = document.getElementById("progress-top");
+  if (!bar) return;
+  bar.hidden = !on;
+  const fill = bar.querySelector("i");
+  if (!on) {
+    if (fill) fill.style.width = "0";
+    return;
+  }
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    if (fill) fill.style.width = `${pct}%`;
+  };
+  update();
+  if (!readProgressBound) {
+    readProgressBound = true;
+    window.addEventListener("scroll", () => {
+      const node = document.getElementById("progress-top");
+      if (!node || node.hidden) return;
+      const inner = node.querySelector("i");
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      if (inner) inner.style.width = `${pct}%`;
+    }, { passive: true });
   }
 }
 
@@ -100,6 +168,7 @@ function areaCard(area, wide = false) {
     type: "button",
     onClick: () => go(`#/play/${area}`),
   }, [
+    iconTile(area),
     el("strong", { text: AREA_TITLE[area] }),
     el("span", { text: bank.areas[area] }),
     el("span", { text: detail }),
@@ -111,19 +180,27 @@ function viewHome() {
   const dayNum = calendarDay(progress.plan_started, today);
   const run = streak(progress.entries, today);
   const root = el("div", { class: "view stack" });
-  const hero = el("section", { class: "card" }, [
-    el("p", { class: "kicker", text: "Signal" }),
+  const hero = el("section", { class: "hero" });
+  hero.append(el("div", { class: "hero-wash" }));
+  const motif = el("div");
+  motif.innerHTML = HERO_MOTIF;
+  hero.append(motif.firstElementChild);
+  const copy = el("div", { class: "hero-copy" }, [
+    el("p", { class: "kicker", text: "Pattern coach" }),
     el("h1", { class: "display", text: "See the pattern." }),
     el("p", { class: "lede", text: "Five minutes. Look, call, reveal. Train your eye to tell a real pattern from noise." }),
   ]);
-  if (run > 0) hero.append(el("p", {}, [el("span", { class: "pill", text: `${run}-day streak` })]));
-  hero.append(el("button", {
-    class: "btn btn-primary",
-    type: "button",
-    text: "Start a drill",
-    onClick: () => go("#/play"),
-  }));
-  hero.append(el("p", { class: "muted", text: "Progress stays on this phone." }));
+  if (run > 0) copy.append(el("p", {}, [el("span", { class: "pill", text: `${run}-day streak` })]));
+  copy.append(el("div", { class: "hero-actions" }, [
+    el("button", {
+      class: "btn btn-primary",
+      type: "button",
+      text: "Start a drill",
+      onClick: () => go("#/play"),
+    }),
+    el("p", { class: "muted", text: "Progress stays on this phone." }),
+  ]));
+  hero.append(copy);
   root.append(hero);
 
   if (!progress.plan_started) {
@@ -184,6 +261,7 @@ function viewHome() {
     type: "button",
     onClick: () => go("#/play/mixed"),
   }, [
+    iconTile("mixed"),
     el("strong", { text: "Mixed" }),
     el("span", { text: "Interleaved. A different kind of pattern each rep." }),
   ]));
@@ -234,7 +312,7 @@ function playSpec(rest) {
 
 function viewPicker() {
   const root = el("div", { class: "view stack" });
-  root.append(el("section", {}, [
+  root.append(el("section", { class: "page-head" }, [
     el("p", { class: "kicker", text: "Drill" }),
     el("h1", { class: "display", text: "Pick an area." }),
     el("p", { class: "lede", text: "Mixed interleaves the five areas. Each area stays at your current level." }),
@@ -245,6 +323,7 @@ function viewPicker() {
     type: "button",
     onClick: () => go("#/play/mixed"),
   }, [
+    iconTile("mixed"),
     el("strong", { text: "Mixed" }),
     el("span", { text: "Interleaved reps." }),
   ]));
@@ -329,16 +408,21 @@ function viewPlan() {
   const focus = pickedDay || (dayNum >= 1 && dayNum <= 30 ? dayNum : 1);
   const item = scheduleDay(focus);
   const root = el("div", { class: "view stack" });
-  root.append(el("section", {}, [
+  root.append(el("section", { class: "page-head" }, [
     el("p", { class: "kicker", text: "30-day plan" }),
     el("h1", { class: "display", text: "Five minutes a day." }),
   ]));
-  const strip = el("div", { class: "day-strip" });
+  const strip = el("div", { class: "day-grid" });
   for (const day of SCHEDULE) {
+    const classes = ["day-chip"];
+    if (day.day === focus) classes.push("on");
+    else if (dayNum >= 1 && dayNum <= 30 && day.day === dayNum) classes.push("today");
     strip.append(el("button", {
-      class: day.day === focus ? "day-chip on" : "day-chip",
+      class: classes.join(" "),
       type: "button",
       text: String(day.day),
+      "aria-label": `Day ${day.day}`,
+      "aria-pressed": day.day === focus ? "true" : "false",
       onClick: () => {
         pickedDay = day.day;
         render();
@@ -372,7 +456,7 @@ function viewProgress(rest) {
   const week = weekStartMonday(today);
   const weekEntries = progress.entries.filter((entry) => entry.date >= week && entry.date <= today);
   const days = new Set(weekEntries.map((entry) => entry.date));
-  root.append(el("section", {}, [
+  root.append(el("section", { class: "page-head" }, [
     el("p", { class: "kicker", text: "Progress" }),
     el("h1", { class: "display", text: run ? `${run}-day streak` : "No streak yet" }),
     el("p", { class: "lede", text: "Scores stay on this device. Nothing is uploaded." }),
@@ -613,7 +697,7 @@ function viewMore() {
     ["About", "#/doc/about", "What Signal is."],
   ];
   const root = el("div", { class: "view stack" });
-  root.append(el("section", {}, [
+  root.append(el("section", { class: "page-head" }, [
     el("p", { class: "kicker", text: "Library" }),
     el("h1", { class: "display", text: "Read it, then drill it." }),
   ]));
@@ -623,7 +707,7 @@ function viewMore() {
         el("strong", { text: label }),
         el("span", { class: "muted", text: detail }),
       ]),
-      el("span", { text: "›" }),
+      el("span", { class: "chev", text: "›" }),
     ]);
     root.append(button);
   }
@@ -668,6 +752,9 @@ function render() {
   else if (current.name === "doc") view = viewDoc(current.rest);
   else view = viewHome();
   app.replaceChildren(view);
+  if (current.name !== "play") {
+    setReadProgress(current.name === "doc" || current.name === "plan");
+  }
   if (!current.rest.length || current.name === "home") window.scrollTo(0, 0);
 }
 

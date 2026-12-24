@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#f4f5f7">
+  <meta name="theme-color" content="#F5F5F7">
   <meta name="description" content="Signal, Cyrus's pattern-spotting coach. Five-minute drills for people, charts, chess, numbers and systems.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -17,6 +17,22 @@
   <link rel="apple-touch-icon" href="./icons/icon-180.png">
 </head>
 <body>
+  <div class="progress-top" id="progress-top" hidden aria-hidden="true"><i></i></div>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#/" id="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="2.2"/>
+            <path d="M12 5.2a6.8 6.8 0 0 1 0 13.6"/>
+            <path d="M12 2.4a9.6 9.6 0 0 1 0 19.2"/>
+          </svg>
+        </span>
+        Signal
+      </a>
+      <nav class="top-nav" id="top-nav" aria-label="Primary"></nav>
+    </div>
+  </header>
   <div id="app"></div>
   <nav class="tabbar" aria-label="Primary">
     <div class="tabbar-inner" id="tabs"></div>
