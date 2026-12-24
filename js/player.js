@@ -44,6 +44,26 @@ function honestyNode(drill) {
   return null;
 }
 
+function setDrillProgress(ratio) {
+  const bar = document.getElementById("progress-top");
+  if (!bar) return;
+  const fill = bar.querySelector("i");
+  const pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
+  bar.hidden = false;
+  if (fill) fill.style.width = `${pct}%`;
+}
+
+function sessionRatio(session, spec) {
+  if (spec.kind === "queue" && spec.queue && spec.queue.length) {
+    const done = session.phase === "end" ? spec.queue.length : session.index + (session.phase === "feedback" ? 0.55 : 0.15);
+    return done / spec.queue.length;
+  }
+  const target = 8;
+  const current = session.answered + (session.phase === "answer" || session.phase === "feedback" ? 0.45 : 0);
+  if (session.phase === "end") return 1;
+  return Math.min(1, current / target);
+}
+
 export function mountPlayer(root, ctx) {
   const { drills, progress, spec, levelsMeta, onDone } = ctx;
   const session = {
@@ -390,6 +410,7 @@ export function mountPlayer(root, ctx) {
   function render() {
     stopClock();
     root.replaceChildren();
+    setDrillProgress(sessionRatio(session, spec));
     if (session.levelNote && session.phase !== "answer") {
       root.append(el("p", { class: "level-note", text: session.levelNote }));
     } else if (session.levelNote && session.phase === "answer") {
@@ -444,6 +465,9 @@ export function mountPlayer(root, ctx) {
     const drill = session.drill;
     const fen = fenFromPrompt(drill.prompt);
     const shell = el("article", { class: "drill" });
+    const meter = el("div", { class: "drill-progress", "aria-hidden": "true" });
+    meter.append(el("i", { style: `width:${Math.round(sessionRatio(session, spec) * 100)}%` }));
+    shell.append(meter);
     shell.append(header());
     const honest = honestyNode(drill);
     if (honest) shell.append(honest);
@@ -472,5 +496,11 @@ export function mountPlayer(root, ctx) {
   return () => {
     stopClock();
     root.replaceChildren();
+    const bar = document.getElementById("progress-top");
+    if (bar) {
+      bar.hidden = true;
+      const fill = bar.querySelector("i");
+      if (fill) fill.style.width = "0";
+    }
   };
 }

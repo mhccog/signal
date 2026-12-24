@@ -1,5 +1,5 @@
 /* Bump CACHE on every deploy so the next visit refreshes offline files. */
-const CACHE = "signal-v2";
+const CACHE = "signal-v3";
 
 const ASSETS = [
   "./",
