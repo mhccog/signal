@@ -536,14 +536,21 @@ textarea, input[type="text"] {
 .visual .cap {
   margin: 6px 2px 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
+}
+.visual svg text { font-size: 12px; }
+.visual .cue-ring {
+  fill: none;
+  stroke: none;
+  opacity: 0;
 }
 .visual.reveal .cue {
   filter: drop-shadow(0 0 0.5px #1F5A9A);
   animation: cuepop .45s var(--ease);
 }
 .visual.reveal .cue-ring {
+  opacity: 1;
   stroke: #1F5A9A;
   stroke-width: 2.4;
   fill: rgba(31, 90, 154, 0.10);
