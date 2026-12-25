@@ -4,10 +4,11 @@
   "created": "2026-12-16",
   "areas": {
     "people": "Reading people and body language",
-    "charts": "Price-action charts (indicator-free forex/futures)",
     "chess": "Chess and puzzles",
     "numbers": "Numbers and data",
-    "systems": "How systems and events repeat"
+    "systems": "How systems and events repeat",
+    "everyday": "Everyday patterns (incentives, framing, decisions and daily life)",
+    "signals": "Out-of-the-ordinary signals (what most people walk past)"
   },
   "levels": {
     "1": "clear, textbook examples",
@@ -16,15 +17,15 @@
   },
   "rules": [
     "People drills are guesses to check, never lie detection.",
-    "Chart drills are practice, not trade advice.",
     "Nothing gets bought without Cyrus's OK."
   ],
   "counts": {
     "people": 8,
-    "charts": 9,
     "chess": 10,
     "numbers": 9,
-    "systems": 8
+    "systems": 8,
+    "everyday": 8,
+    "signals": 8
   },
   "drills": [
     {
@@ -150,162 +151,6 @@
       "source": "Cyrus's 'Who I'm Becoming' principles (warmth, curiosity, calm single asks).",
       "note": "People drills are guesses to check, never lie detection.",
       "drill_type": "P5 Networking debrief"
-    },
-    {
-      "id": "CHT-01",
-      "area": "charts",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "NQ 15-minute candles, Fri 20 Nov 2026, 12:45–13:30 UK time. Price had been falling into candle 4. What is candle 4?\n\n 1  O 26095.75  H 26167.25  L 26088.75  C 26116.50\n 2  O 26119.00  H 26136.00  L 26084.25  C 26095.25\n 3  O 26097.00  H 26144.25  L 26066.50  C 26085.75\n 4  O 26085.00  H 26087.50  L 26000.00  C 26060.75\n\nCandle 4: opened 26085.00, high 26087.50, low 26000.00, closed 26060.75.",
-      "choices": [
-        "A) Hammer",
-        "B) Shooting star",
-        "C) Doji",
-        "D) Bearish engulfing"
-      ],
-      "answer": "A",
-      "explanation": "A hammer has a small body near the top of the candle, little or no upper wick, and a long lower wick, and it is read as a possible bullish sign after a decline. Here the body is about 24 points, the lower wick about 61 and the upper wick only 2.5, after a slide from around 26300.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C4 Pattern trainer reps"
-    },
-    {
-      "id": "CHT-02",
-      "area": "charts",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "NQ 15-minute, Mon 23 Nov 2026, 20:30–21:00 UK time. Price had climbed into candle 2. What is candle 2?\n\n 1  O 26892.75  H 26948.00  L 26854.50  C 26915.00\n 2  O 26915.75  H 26921.00  L 26754.00  C 26818.25\n 3  O 26813.75  H 26870.50  L 26793.00  C 26801.00",
-      "choices": [
-        "A) Shooting star",
-        "B) No: it has a long lower wick and a long dark body, so it's neither a hammer nor a shooting star",
-        "C) Doji",
-        "D) Bullish engulfing"
-      ],
-      "answer": "B",
-      "explanation": "A shooting star has a small body near the low, a long upper wick and little or no lower wick, and after a rise it is read as a possible bearish sign. Candle 2 opened 26915.75 and closed 26818.25, with an upper wick of only about 5 points but a lower wick of about 64. Its body is also long (about 98 points), so it isn't a hammer either, which needs a small body near the top. Candle 3 then closed lower again.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
-      "note": "Chart drills are practice, not trade advice. Trick item: the long wick is below, not above.",
-      "drill_type": "C4 Pattern trainer reps"
-    },
-    {
-      "id": "CHT-03",
-      "area": "charts",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "Two NQ 15-minute candles, Fri 20 Nov 2026, 18:30 and 18:45 UK time:\n\n 1  O 25562.25  H 25671.50  L 25515.75  C 25541.00\n 2  O 25541.00  H 25762.50  L 25507.00  C 25621.00\n\nWhat two-candle pattern is this?",
-      "choices": [
-        "A) Bullish engulfing",
-        "B) Bearish engulfing",
-        "C) Inside bar",
-        "D) Doji"
-      ],
-      "answer": "A",
-      "explanation": "A bullish engulfing pattern is a down candle followed by an up candle whose body covers the previous candle's body. Candle 1 fell from 25562.25 to 25541.00; candle 2 opened lower at 25541.00 and closed higher at 25621.00, so its body engulfs the first.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C4 Pattern trainer reps"
-    },
-    {
-      "id": "CHT-04",
-      "area": "charts",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "NQ 15-minute, Fri 20 Nov 2026, 11:00–13:45 UK time:\n\n 1  O 26294.00  H 26307.00  L 26231.25  C 26240.25\n 2  O 26238.50  H 26246.75  L 26171.75  C 26225.50\n 3  O 26221.75  H 26225.50  L 26170.50  C 26182.00\n 4  O 26182.50  H 26223.25  L 26170.00  C 26197.50\n 5  O 26199.25  H 26221.25  L 26100.25  C 26167.50\n 6  O 26166.75  H 26175.00  L 26114.00  C 26139.50\n 7  O 26139.75  H 26166.75  L 26076.75  C 26096.50\n 8  O 26095.75  H 26167.25  L 26088.75  C 26116.50\n 9  O 26119.00  H 26136.00  L 26084.25  C 26095.25\n10  O 26097.00  H 26144.25  L 26066.50  C 26085.75\n11  O 26085.00  H 26087.50  L 26000.00  C 26060.75\n12  O 26058.75  H 26196.00  L 26049.50  C 26188.50\n\nUsing swing highs and lows, what structure is this up to candle 11, and what changes at candle 12?",
-      "choices": [
-        "A) Uptrend throughout",
-        "B) Downtrend (lower highs and lower lows) until candle 11; candle 12 breaks above the last lower high",
-        "C) Range throughout",
-        "D) Uptrend that reverses at candle 12"
-      ],
-      "answer": "B",
-      "explanation": "A downtrend is a series of lower highs and lower lows: the swing highs step down (about 26307, 26223, 26167) and the lows step down (about 26170, 26100, 26000). Candle 12 is a strong up candle that closes at 26188.50, above the previous swing high near 26167, which is the first sign the downtrend structure may be changing.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C1 Name the structure"
-    },
-    {
-      "id": "CHT-05",
-      "area": "charts",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "NQ 15-minute, Mon 23 Nov 2026, 04:00–06:45 UK time:\n\n 1  O 25840.00  H 25901.00  L 25833.25  C 25890.25\n 2  O 25889.00  H 25899.00  L 25858.00  C 25875.50\n 3  O 25874.75  H 25874.75  L 25825.25  C 25840.00\n 4  O 25837.75  H 25879.50  L 25836.00  C 25854.25\n 5  O 25840.25  H 25873.50  L 25826.00  C 25844.50\n 6  O 25841.25  H 25937.25  L 25838.25  C 25908.25\n 7  O 25907.25  H 25931.00  L 25847.00  C 25908.75\n 8  O 25910.25  H 25923.50  L 25872.25  C 25913.75\n 9  O 25911.25  H 25941.50  L 25874.75  C 25883.50\n10  O 25879.50  H 25889.75  L 25833.00  C 25853.25\n11  O 25855.00  H 25861.00  L 25805.50  C 25850.50\n12  O 25852.00  H 25867.50  L 25814.25  C 25840.75\n\nWhat structure is this?",
-      "choices": [
-        "A) Uptrend",
-        "B) Downtrend",
-        "C) Range (sideways)",
-        "D) Breakout to new highs"
-      ],
-      "answer": "C",
-      "explanation": "A range (rectangle) has roughly level highs and level lows that price keeps bouncing between. Here highs sit around 25900–25940 and lows around 25805–25835, with no clear series of higher or lower swings.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Rectangle definition: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/rectangle",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C1 Name the structure"
-    },
-    {
-      "id": "CHT-06",
-      "area": "charts",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "Price rises, pulls back, rises again to about the same high, pulls back, and then falls below the low between the two highs. Which pattern is this, and what confirms it?",
-      "choices": [
-        "A) Double top, confirmed by a break below the low between the peaks",
-        "B) Double bottom, confirmed by a break above the peaks",
-        "C) Ascending triangle",
-        "D) Bull flag"
-      ],
-      "answer": "A",
-      "explanation": "A double top is two roughly equal peaks with a moderate trough between them. It is only confirmed when price closes below the support at that trough (the 'neckline'); until then it's just two highs.",
-      "source": "StockCharts ChartSchool, Double Top Reversal: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/double-top-reversal",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C1 Name the structure"
-    },
-    {
-      "id": "CHT-07",
-      "area": "charts",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "Price keeps testing the same flat resistance level, while each pullback low is higher than the last, so the lows form a rising line. What pattern is this, and which way does it usually break?",
-      "choices": [
-        "A) Descending triangle, usually bearish",
-        "B) Ascending triangle, usually bullish",
-        "C) Symmetrical triangle, no bias",
-        "D) Head and shoulders top"
-      ],
-      "answer": "B",
-      "explanation": "An ascending triangle has a flat top and rising lows, showing buyers stepping in earlier each time. It is usually a bullish continuation pattern, though it can sometimes reverse a downtrend, and it isn't confirmed until price breaks out.",
-      "source": "StockCharts ChartSchool, Ascending Triangle: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/ascending-triangle",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C1 Name the structure"
-    },
-    {
-      "id": "CHT-08",
-      "area": "charts",
-      "level": 3,
-      "format": "multiple_choice",
-      "prompt": "After a strong rise, price drifts sideways in a small, slightly downward-sloping channel for a few candles, then breaks upward. What is this pause most likely called, and what would make you doubt it?",
-      "choices": [
-        "A) Bull flag; doubt it if the pullback is deep or long, or breaks down",
-        "B) Head and shoulders top; expect a fall",
-        "C) Double bottom; expect a rise from lows",
-        "D) Falling wedge at the end of a downtrend"
-      ],
-      "answer": "A",
-      "explanation": "A bull flag is a short consolidation that slopes against the previous sharp move and usually resolves in the direction of that move. If the pause grows long, deep (giving back most of the rise) or breaks downward instead, it stops looking like a flag and may be a reversal or range.",
-      "source": "StockCharts ChartSchool, Flag, Pennant: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/flag-pennant",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C2 What happens next?"
-    },
-    {
-      "id": "CHT-09",
-      "area": "charts",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "NQ 15-minute, Tue 24 Nov 2026, 14:30–15:15 UK time:\n\n 1  O 26364.25  H 26417.25  L 26192.00  C 26369.50\n 2  O 26370.00  H 26501.75  L 26335.00  C 26446.50\n 3  O 26443.50  H 26509.75  L 26255.25  C 26391.75\n 4  O 26393.50  H 26410.25  L 26110.00  C 26167.50\n\nEarlier swing highs were near 26472 (11:45–12:00). Candle 3 pushed above them to 26509.75. Where did it close, and what does that say about the breakout? What did candle 4 do?",
-      "answer": "Candle 3 closed at 26391.75, back below the earlier highs near 26472, so the push above was rejected (a failed breakout / liquidity sweep in price-action terms). Candle 4 then fell sharply, closing at 26167.50, below candle 1's low.",
-      "explanation": "A breakout that pokes above an obvious high but closes back below it shows the move couldn't hold, often because orders resting above the high were filled and sellers took over. The next candle confirmed the rejection here, but one example doesn't make a rule.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. 'Liquidity sweep' / failed break wording follows Cyrus's course notes (FBOS) in /home/box/shared/trading/course/MASTER_RULEBOOK.md.",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C2 What happens next?"
     },
     {
       "id": "CHS-01",
@@ -646,6 +491,236 @@
       "explanation": "Transferring patterns across fields is powerful, but analogies can mislead when the underlying causes differ. Always name the limit of the comparison.",
       "source": "Signal drills.md S2 · Same pattern, different field.",
       "drill_type": "S2 Same pattern, different field"
+    },
+    {
+      "id": "EVD-01",
+      "area": "everyday",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "A mechanic says your car needs a new part straight away. He's paid a bonus for every extra repair he sells. What should you check first?",
+      "choices": [
+        "A) Whether he seems friendly and confident",
+        "B) Who gains if you say yes, and whether a second opinion agrees",
+        "C) Whether the garage has good online reviews",
+        "D) Nothing. A professional wouldn't overstate a problem"
+      ],
+      "answer": "B",
+      "explanation": "Follow the reward. What someone gains from your choice (**incentive**) often shapes the advice they give. Charlie Munger put it as \"Show me the incentive and I will show you the outcome.\" An incentive doesn't prove he's wrong. It tells you to check, so ask for the old part back or get a second opinion.",
+      "source": "Charlie Munger, \"Show me the incentive and I will show you the outcome,\" quoted in Poor Charlie's Almanack (via Munger Archive: https://mungerarchive.com/quotes/). Scenario is illustrative.",
+      "note": "An incentive is a reason to check, not proof of bad intent.",
+      "drill_type": "E1 Hidden incentives"
+    },
+    {
+      "id": "EVD-02",
+      "area": "everyday",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "You paid £60 for a course you now find dull and out of date. A friend says, \"Finish it, or the £60 is wasted.\" What's the clearest way to decide?",
+      "choices": [
+        "A) Finish it, because you've already paid",
+        "B) Ask whether the remaining hours are worth it from today, ignoring the £60",
+        "C) Finish it, because quitting looks bad",
+        "D) Buy the advanced course too, to get more from what you spent"
+      ],
+      "answer": "B",
+      "explanation": "The £60 is gone whether you finish or not. Money or time already spent and unrecoverable (**sunk cost**) shouldn't decide the next step. Ask only what the remaining hours cost you and give you from today. Arkes and Blumer (1985) found sunk costs pull people into continuing.",
+      "source": "Arkes, H. R. & Blumer, C. (1985). The psychology of sunk cost. Organizational Behavior and Human Decision Processes. https://doi.org/10.1016/0749-5978(85)90049-4 . Scenario is illustrative.",
+      "drill_type": "E5 Sunk-cost traps"
+    },
+    {
+      "id": "EVD-03",
+      "area": "everyday",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "The same yoghurt is labelled two ways.\nLabel 1: \"90% fat free\"\nLabel 2: \"Contains 10% fat\"\n\nThe facts are identical. Why might Label 1 appeal more?",
+      "choices": [
+        "A) Label 1 means less fat than Label 2",
+        "B) Label 1 frames the same fact as a gain, and wording changes how a choice feels (framing)",
+        "C) Label 2 is a misprint",
+        "D) Shoppers always read labels carefully and compare"
+      ],
+      "answer": "B",
+      "explanation": "Same fact, different feel. How a choice is worded (**framing**) can shift decisions even when the facts don't change. Tversky and Kahneman (1981) showed this with the \"Asian disease\" problem: people chose differently when outcomes were worded as lives saved versus deaths. A close cousin is anchoring, where a first number, like a crossed-out \"was\" price, pulls your judgement. Restate any offer in the opposite frame before you decide.",
+      "source": "Tversky, A. & Kahneman, D. (1981). The framing of decisions and the psychology of choice. Science 211(4481), 453–458. https://doi.org/10.1126/science.7455683 . Anchoring: Tversky & Kahneman (1974), Science 185(4157), 1124–1131. Scenario is illustrative.",
+      "drill_type": "E3 Anchoring and framing"
+    },
+    {
+      "id": "EVD-04",
+      "area": "everyday",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "Made-up figures for practice: a town has 1,000 new small businesses. 10 are truly exceptional. A local guide marks exceptional businesses \"top pick\", and it gets 8 of those 10 right. But it also wrongly marks 99 ordinary businesses as \"top pick\".\n\nA business is marked \"top pick\". Roughly, what's the chance it's truly exceptional? And what's the trap?",
+      "answer": "About 8 in 107, roughly 7%. The trap is judging by how reliable the guide sounds and ignoring how rare exceptional businesses are (base-rate neglect).",
+      "explanation": "Start from how common the thing is (**base rate**). About 8 exceptional businesses get marked, plus 99 ordinary ones, so about 8 of 107 \"top picks\" are exceptional. A label can be right most of the time on exceptional cases and still be wrong most of the time when it appears. Kahneman and Tversky (1973) showed people often underweight base rates.",
+      "source": "Kahneman, D. & Tversky, A. (1973). On the psychology of prediction. Psychological Review 80(4), 237–251. https://doi.org/10.1037/h0034747 . All figures are made up for practice.",
+      "note": "Illustrative made-up figures.",
+      "drill_type": "E4 Base rates and everyday stats"
+    },
+    {
+      "id": "EVD-05",
+      "area": "everyday",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "You ask a shop owner: \"Are you thinking of selling the business in the next few years?\"\nShe replies: \"Ha, everyone's asking me things today. Have you seen the new bakery down the road?\"\n\nWhat did you notice, and what's one fair way to follow up?",
+      "answer": "She didn't answer the question; she changed the subject. One possibility is that the topic is sensitive, but she may just be busy or distracted. A fair follow-up: \"No pressure at all. I was only curious how long you've been here.\"",
+      "explanation": "The meaning under what someone says or skips (**subtext**) often sits in the question they avoid. An avoided question is a cue to note, not a verdict. It could mean discomfort, privacy, or simply distraction. Notice it, don't push, and offer an easy way back in.",
+      "source": "Illustrative scenario. Reads are hypotheses to check, in line with the baseline, cluster and context approach used by Read the Room.",
+      "note": "A guess to check, never mind-reading.",
+      "drill_type": "E2 Subtext and avoided questions"
+    },
+    {
+      "id": "EVD-06",
+      "area": "everyday",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "At a busy independent café, you watch for ten minutes. Three customers ask for oat milk and are told \"sorry, we don't do it.\" Two people leave because the card machine is down. One regular asks, \"Do you still do the lunch deal?\" and is told it ended.\n\nWhat's the pattern, and why is it worth noticing?",
+      "answer": "Repeated small hassles (friction points) show needs the café isn't meeting: oat milk, card payment, and a known lunch deal. Each one is a clue to an unmet need, worth checking before assuming it's an opportunity.",
+      "explanation": "Where people struggle or give up, there's often a need nobody is serving (**friction point**). One complaint is noise. The same hassle repeating is a pattern. Ask the owner or customers whether it really bothers them before treating it as a business idea.",
+      "source": "Illustrative scenario. No external figures used.",
+      "drill_type": "E6 Friction points and unmet needs"
+    },
+    {
+      "id": "EVD-07",
+      "area": "everyday",
+      "level": 3,
+      "format": "multiple_choice",
+      "prompt": "You're selling a bike. A buyer messages: \"I can collect today, cash, but only if you take £40 off. I've got another one to see at 6.\" It's 4pm, and two other buyers asked sensible questions yesterday. What's most worth noticing?",
+      "choices": [
+        "A) He's keen, so he's probably the best buyer",
+        "B) The deadline and rival buyer create time pressure, which may be real or a tactic, so slow down and compare",
+        "C) Cash today means you should accept straight away",
+        "D) Nothing. Speed always means a serious buyer"
+      ],
+      "answer": "B",
+      "explanation": "Urgency can be real, but it can also be used to stop you thinking (**time pressure**). A deadline plus a rival option pushes you to decide before comparing. Ask for the offer in writing, check it against yesterday's buyers, and see if the deadline moves. Treat the pressure as a cue to slow down, not proof of a trick.",
+      "source": "Illustrative scenario. No external figures used.",
+      "drill_type": "E7 Timing and pressure tells"
+    },
+    {
+      "id": "EVD-08",
+      "area": "everyday",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "A café has its best week ever after the owner posts one new photo online. She decides the photo caused it and plans everything around photos. The next two weeks are good, but back near the usual level.\n\nWhat's a likely explanation that doesn't involve the photo? What would you check?",
+      "answer": "An extreme week is often followed by more ordinary ones (regression to the mean), whatever you do next. Check several weeks before and after, and whether anything else changed, like weather, a local event or a holiday.",
+      "explanation": "After an unusually high or low result, the next one tends to be closer to average (**regression to the mean**). Kahneman described flight instructors who thought praise backfired and criticism worked, when extreme performances were simply drifting back towards normal. One great week after a change doesn't prove the change worked.",
+      "source": "Kahneman, D. (2011). Thinking, Fast and Slow. Regression to the mean and the flight-instructor story (see https://en.wikipedia.org/wiki/Regression_toward_the_mean). Scenario and figures are illustrative.",
+      "drill_type": "E8 Regression to the mean"
+    },
+    {
+      "id": "SIG-01",
+      "area": "signals",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "In the Sherlock Holmes story \"Silver Blaze\", a guard dog didn't bark when the horse was taken at night. Why did Holmes find that curious?",
+      "choices": [
+        "A) The dog was ill",
+        "B) A silent dog suggested the horse was taken by someone the dog knew",
+        "C) Dogs never bark at night",
+        "D) It proved the stable boy did it"
+      ],
+      "answer": "B",
+      "explanation": "Sometimes what's missing is the clue. The absence of something you'd expect (**negative evidence**) can tell you as much as what's there. Holmes took the silence to mean the dog knew the intruder. In real life, ask \"what would I expect to see here, and is it missing?\" Then treat the answer as a hypothesis to check.",
+      "source": "Arthur Conan Doyle, \"The Adventure of Silver Blaze\" (1892): \"The dog did nothing in the night-time.\" \"That was the curious incident.\" https://en.wikipedia.org/wiki/The_Adventure_of_Silver_Blaze",
+      "drill_type": "G1 The dog that didn't bark"
+    },
+    {
+      "id": "SIG-02",
+      "area": "signals",
+      "level": 1,
+      "format": "multiple_choice",
+      "prompt": "In World War II, the military studied bullet damage on bombers that came back, to decide where to add armour. The statistician Abraham Wald's insight was about which planes?",
+      "choices": [
+        "A) The planes that came back with the most damage",
+        "B) The planes that were shot down and never came back, so their damage couldn't be seen",
+        "C) Only new planes straight from the factory",
+        "D) Planes that were never sent on missions"
+      ],
+      "answer": "B",
+      "explanation": "Look at who's missing from the picture. Judging only by those that made it through (**survivorship bias**) hides the failures you can't see. Wald worked on estimating how vulnerable parts of a plane were from the damage on planes that returned. The popular lesson: damage missing from returning planes may be where the lost planes were hit. Ask \"who isn't in this data?\"",
+      "source": "Wald, A. (1943). A Method of Estimating Plane Vulnerability Based on Damage of Survivors. Statistical Research Group, Columbia University. CNA reprint CRC 432 (1980): https://www.cna.org/analyses/1980/a-method-of-estimating-plane-vulnerability ; https://en.wikipedia.org/wiki/Survivorship_bias",
+      "drill_type": "G2 Survivorship bias"
+    },
+    {
+      "id": "SIG-03",
+      "area": "signals",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "A man tells you, \"That's my car, I've had it for years.\" A minute later he flicks cigarette ash onto the passenger seat. The car is spotless inside, with a dealer tag still hanging from the mirror.\n\nWhich details don't line up, and what's one innocent explanation?",
+      "answer": "He says the car is his and years old, yet it looks showroom-new, with a dealer tag, and he drops ash on the seat without a thought. Innocent explanation: he just had it valeted, or the dealer tag is a service reminder. Ask casually rather than assume.",
+      "explanation": "Two ordinary facts that clash (**contradiction**) are worth a second look. Gary Klein describes a young police officer who saw his partner flick ash onto the seat of a brand new car and realised it was stolen. A mismatch is a prompt to ask, not proof of anything.",
+      "source": "Klein, G. (2015). Seeing What Others Don't: The Remarkable Ways We Gain Insights. PublicAffairs. Scenario is illustrative.",
+      "note": "A guess to check, never an accusation.",
+      "drill_type": "G3 Detail mismatches"
+    },
+    {
+      "id": "SIG-04",
+      "area": "signals",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "On a street you've walked for months, you notice three small changes over six weeks:\n- a long-standing shoe repair shop now has a \"stock clearance\" sign\n- the unit next door has a \"lease for sale\" board\n- a new coffee van has started parking outside on weekdays\n\nWhat's the possible pattern, and what would you check next?",
+      "answer": "Possible early signs of a shift (weak signals): a business winding down, a unit changing hands, and new trade moving in. Check by asking the shop owner or neighbours what's changing, and watch whether more units change over the next month.",
+      "explanation": "Small, early hints of change (**weak signals**) show up before the change is obvious. Igor Ansoff (1975) wrote about responding to weak signals to manage strategic surprise. Three hints pointing the same way are more interesting than one, but they can still be coincidence. Check before you conclude.",
+      "source": "Ansoff, H. I. (1975). Managing strategic surprise by response to weak signals. California Management Review 18(2). https://doi.org/10.2307/41164635 . Scenario is illustrative.",
+      "drill_type": "G4 Weak early signals"
+    },
+    {
+      "id": "SIG-05",
+      "area": "signals",
+      "level": 2,
+      "format": "short_answer",
+      "prompt": "You meet two people in the same town, a week apart.\n- A 68-year-old picture framer says: \"My customers have been with me for decades. My children aren't interested in taking over.\"\n- A 30-year-old framer says: \"I'm skilled, but I can't find steady clients or a workshop I can afford.\"\n\nWhat's the pattern, and what could you do with it?",
+      "answer": "Two separate people hold opposite halves of the same problem: one has loyal clients and a workshop but no successor, the other has skill but no clients or workshop. The gap between them (a structural hole) is a bridge a connector could offer to build, by asking each if they'd like an introduction.",
+      "explanation": "Look for two sides that each have what the other lacks (**structural hole**). Ronald Burt describes a structural hole as a gap between people with complementary information or resources. This is the heart of connecting people who don't know they need each other. Offer the introduction; don't assume either side wants it.",
+      "source": "Burt, R. S. Structural holes: a gap between two individuals who have complementary sources of information (see https://en.wikipedia.org/wiki/Structural_holes). Scenario is illustrative and reflects Cyrus's retiring-founder idea.",
+      "drill_type": "G5 Connector and bridge patterns"
+    },
+    {
+      "id": "SIG-06",
+      "area": "signals",
+      "level": 3,
+      "format": "multiple_choice",
+      "prompt": "A local bookshop owner offers you a free Saturday table to display old maps you own, and says you can keep whatever you sell. Your only cost is a day of your time. Which description fits best?",
+      "choices": [
+        "A) High risk, because anything free is suspicious",
+        "B) Small, limited downside with a larger possible upside (asymmetry)",
+        "C) No risk and guaranteed profit",
+        "D) A sunk cost, because the maps are already bought"
+      ],
+      "answer": "B",
+      "explanation": "Compare the most you can lose with the most you could gain (**asymmetry**). Here the downside is capped at a day of your time, while the upside includes sales, contacts and learning what sells. That doesn't make it a sure win. Check the details, like who handles payment and whether there's a hidden fee.",
+      "source": "Illustrative scenario. No external figures used.",
+      "drill_type": "G6 Asymmetric risk and upside"
+    },
+    {
+      "id": "SIG-07",
+      "area": "signals",
+      "level": 3,
+      "format": "short_answer",
+      "prompt": "\"90% of people who followed this market trader's morning routine now run profitable stalls.\"\n\nWhat's missing from this claim, and what would you want to know?",
+      "answer": "The people who followed the same routine and failed or quit (survivorship bias). You'd want to know how many started, how many are still trading, and whether stalls without that routine did just as well.",
+      "explanation": "Success stories only show the survivors. Looking only at those who made it (**survivorship bias**) can make a routine look like the cause of success. Wald's work on bombers that returned is the classic case of the missing data mattering. Ask \"where are the ones who didn't make it?\"",
+      "source": "Wald, A. (1943), Statistical Research Group, Columbia University; CNA reprint: https://www.cna.org/analyses/1980/a-method-of-estimating-plane-vulnerability ; https://en.wikipedia.org/wiki/Survivorship_bias . The claim quoted is made up for practice.",
+      "note": "Illustrative made-up claim.",
+      "drill_type": "G2 Survivorship bias"
+    },
+    {
+      "id": "SIG-08",
+      "area": "signals",
+      "level": 3,
+      "format": "multiple_choice",
+      "prompt": "Every December for five years, a family-run bakery has put a handwritten \"Christmas orders\" list in the window by 1 December. This year, on 3 December, there's no list. Which is the best first response?",
+      "choices": [
+        "A) Conclude the bakery is closing down",
+        "B) Note the missing list as a question, then look for other changes before deciding what it means",
+        "C) Ignore it, because missing things never mean anything",
+        "D) Conclude the owner is unwell"
+      ],
+      "answer": "B",
+      "explanation": "A missing expected sign is worth noticing, but it isn't an answer. Richards Heuer wrote that analysts seldom take the absence of evidence into account, and should ask what relevant evidence is lacking. The list could be online now, delayed, or a sign of change. Look for a cluster of other changes, like shorter hours or a sale sign, before you read much into it.",
+      "source": "Heuer, R. J. Psychology of Intelligence Analysis, Chapter 10, \"Biases in Evaluation of Evidence\", section \"Absence of Evidence\": https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/ . Scenario is illustrative.",
+      "note": "Level 3: the right call is to notice and check, not to jump to a story.",
+      "drill_type": "G1 The dog that didn't bark"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Signal · Drill library
 
-*First draft 16 Dec 2026. Short, phone-friendly drills, about 5 minutes each, across five areas: **people, charts, chess and puzzles, numbers and data, systems and events**.*
+*First draft 16 Dec 2026. Short, phone-friendly drills, about 5 minutes each, across six live areas: **people, chess and puzzles, numbers and data, systems and events, everyday patterns, hidden signals**. Chart drills were removed from the live bank.*
 
 ## How every drill works (the same loop)
 
@@ -74,9 +74,11 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 
 ---
 
-## Area 2 · Charts (indicator-free price action, forex and futures)
+## Area 2 · Charts (removed from the live bank)
 
-**The point:** practice reading structure, not predicting money. Judge yourself on process and many reps.
+**The point:** chart drills are no longer in the live Signal bank. The notes below stay as the old library record.
+
+*Practice only, not trade advice. Trading method belongs to Cyrus's Trading bot.*
 
 *Practice only, not trade advice. Trading method belongs to Cyrus's Trading bot. Judge reads by process and many reps, because markets are noisy and feedback can mislead (`science.md` §5).*
 
@@ -244,8 +246,78 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 
 ---
 
+## Area 6 · Everyday patterns (incentives, framing, decisions and daily life)
+
+**The point:** notice the hidden pattern in ordinary choices: who gains, what the wording does, and whether a result is just a return to normal.
+
+### E1 · Hidden incentives
+- **Format:** a short everyday scene. Cyrus names who gains if he says yes, and what to check.
+- **Example:** a mechanic on a repair bonus says a part must be replaced today.
+- **Feedback:** an incentive is a reason to check, not proof of bad intent.
+
+### E2 · Subtext and avoided questions
+- **Format:** a question and a reply that slides away from it. Cyrus says what he noticed and one fair follow-up.
+- **Feedback:** an avoided question is a cue to note, not a verdict.
+
+### E3 · Anchoring and framing
+- **Format:** the same fact, worded two ways. Cyrus says why one version feels different.
+- **Example:** "90% fat free" vs "contains 10% fat".
+- **Feedback:** restating the offer in the opposite frame is the check.
+
+### E4 · Base rates and everyday stats
+- **Format:** a rare true case plus a noisy label. Cyrus estimates the chance the label is right.
+- **Feedback:** start from how common the thing is, not from how reliable the label sounds.
+
+### E5 · Sunk-cost traps
+- **Format:** money or time already spent, plus pressure to continue. Cyrus decides from today only.
+- **Feedback:** unrecoverable cost should not decide the next step.
+
+### E6 · Friction points and unmet needs
+- **Format:** a short watch of repeated small hassles. Cyrus names the pattern and why it is worth checking.
+- **Feedback:** one complaint is noise; the same hassle repeating is a pattern.
+
+### E7 · Timing and pressure tells
+- **Format:** a deadline plus a rival option. Cyrus says what is most worth noticing.
+- **Feedback:** treat pressure as a cue to slow down, not proof of a trick.
+
+### E8 · Regression to the mean
+- **Format:** an extreme result after a change, then a return toward the usual level.
+- **Feedback:** check several weeks before and after before crediting the change.
+
+---
+
+## Area 7 · Hidden signals (what most people walk past)
+
+**The point:** notice what is missing, who is absent from the picture, and small early hints, then check before you conclude.
+
+### G1 · The dog that didn't bark
+- **Format:** something expected is absent. Cyrus says why that is curious, then what to check.
+- **Feedback:** a missing expected sign is a question, not an answer.
+
+### G2 · Survivorship bias
+- **Format:** a success story or a sample of those who made it back. Cyrus names who is missing.
+- **Feedback:** ask "who isn't in this data?"
+
+### G3 · Detail mismatches
+- **Format:** two ordinary facts that clash. Cyrus names the mismatch and one innocent explanation.
+- **Feedback:** a mismatch is a prompt to ask, not proof of anything.
+
+### G4 · Weak early signals
+- **Format:** three small changes over a few weeks. Cyrus names the possible pattern and the next check.
+- **Feedback:** three hints pointing the same way are more interesting than one, and can still be coincidence.
+
+### G5 · Connector and bridge patterns
+- **Format:** two people who each have what the other lacks. Cyrus names the gap and a fair next step.
+- **Feedback:** offer the introduction; don't assume either side wants it.
+
+### G6 · Asymmetric risk and upside
+- **Format:** a small capped downside with a larger possible upside. Cyrus names the shape of the bet.
+- **Feedback:** limited downside is not a sure win; check the details.
+
+---
+
 ## Weekly mix (for Signal)
-- Rotate areas so each week touches all five, but weight toward Cyrus's picks.
+- Rotate areas so each week touches all seven, but weight toward Cyrus's picks.
 - Mix drill types within a session (interleaving), and bring back misses after 1, 3, 7 days (spacing). See `plan.md`.
 
 ## Words to own
@@ -256,3 +328,8 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 - **Outlier:** a value far from the rest. *Say it:* "That week's an outlier; let's check why before we count it."
 - **Signpost:** an early sign that shows which way something is going. *Say it:* "A signpost would be stock levels falling."
 - **Key assumption:** something your view depends on being true. *Say it:* "My key assumption is that demand holds; if not, I'm wrong."
+- **Incentive:** what someone gains from your choice. *Say it:* "Who gains if I say yes?"
+- **Sunk cost:** money or time already spent and unrecoverable. *Say it:* "That cost is gone either way; decide from today."
+- **Base rate:** how common the thing is before you look at the label. *Say it:* "Start from how rare this is."
+- **Survivorship bias:** judging only by those who made it through. *Say it:* "Who isn't in this data?"
+- **Weak signal:** a small early hint of change. *Say it:* "That's a weak signal; check before I conclude."

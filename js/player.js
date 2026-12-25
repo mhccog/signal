@@ -1,5 +1,6 @@
 import { fenFromPrompt, parseFen, pieceGlyph } from "./board.js";
 import { el, copyBlock } from "./dom.js";
+import { visualFor } from "./visuals.js";
 import {
   AREA_TITLE,
   CHART_RULE,
@@ -35,6 +36,32 @@ function renderBoard(fen) {
   board.append(el("div", { class: "rank-label" }));
   FILES.forEach((file) => board.append(el("div", { class: "file-label", text: file })));
   wrap.append(board);
+  return wrap;
+}
+
+function visualNode(drill, reveal) {
+  const visual = visualFor(drill);
+  if (!visual) return null;
+  const wrap = el("div", { class: reveal ? "visual reveal" : "visual" });
+  wrap.innerHTML = visual.svg;
+  wrap.append(el("p", { class: "cap", text: reveal ? "Cue highlighted. Now check your call." : visual.caption }));
+  return wrap;
+}
+
+function paceNode(session) {
+  const target = 25;
+  const spent = session.elapsed != null
+    ? session.elapsed
+    : Math.max(0, (performance.now() - session.t0) / 1000);
+  const ratio = Math.min(1, spent / target);
+  const wrap = el("div", { class: ratio >= 1 ? "pace hot" : "pace" });
+  wrap.append(el("div", { class: "pace-row" }, [
+    el("span", { text: "Visual Eye pace" }),
+    el("span", { "data-pace": "1", text: `${Math.round(spent)}s / ${target}s` }),
+  ]));
+  const bar = el("div", { class: "bar" });
+  bar.append(el("i", { style: `width:${Math.round(ratio * 100)}%` }));
+  wrap.append(bar);
   return wrap;
 }
 
@@ -103,7 +130,12 @@ export function mountPlayer(root, ctx) {
     clock = setInterval(() => {
       const node = root.querySelector("[data-timer]");
       if (!node || session.elapsed != null) return;
-      node.textContent = `${Math.round((performance.now() - session.t0) / 1000)}s`;
+      const seconds = Math.round((performance.now() - session.t0) / 1000);
+      node.textContent = `${seconds}s`;
+      const pace = root.querySelector("[data-pace]");
+      if (pace) pace.textContent = `${seconds}s / 25s`;
+      const fill = root.querySelector(".pace .bar i");
+      if (fill) fill.style.width = `${Math.min(100, Math.round((seconds / 25) * 100))}%`;
     }, 250);
   }
 
@@ -158,7 +190,12 @@ export function mountPlayer(root, ctx) {
     session.areas.push(session.drill.area);
     if (spec.kind === "queue") session.index += 1;
     const single = spec.single || spec.kind === "item";
-    if (!single && !session.illusionShown && session.answered === 5) {
+    if (spec.eye && session.answered >= 5) {
+      session.phase = "end";
+      render();
+      return;
+    }
+    if (!single && !spec.eye && !session.illusionShown && session.answered === 5) {
       session.illusionShown = true;
       session.phase = "illusion";
       render();
@@ -224,7 +261,9 @@ export function mountPlayer(root, ctx) {
     const levelName = levelsMeta?.[String(drill.level)] || "";
     const count = spec.kind === "queue" && spec.queue
       ? `${session.index + 1} of ${spec.queue.length}`
-      : `Rep ${session.answered + (session.phase === "answer" || session.phase === "feedback" ? 1 : 0)}`;
+      : spec.eye
+        ? `${session.index + 1} of ${spec.queue.length}`
+        : `Rep ${session.answered + (session.phase === "answer" || session.phase === "feedback" ? 1 : 0)}`;
     const top = el("div", { class: "drill-head" });
     top.append(el("div", { class: "meta" }, [
       el("div", { class: "meta-main" }, [
@@ -450,9 +489,11 @@ export function mountPlayer(root, ctx) {
       const total = session.results.length;
       const title = spec.kind === "queue" && spec.baseline
         ? "Baseline done. This is the starting line, not a grade."
-        : total
-          ? `${right} of ${total} right.`
-          : "Nothing left in this set.";
+        : spec.eye && total
+          ? `Visual Eye done. ${right} of ${total} right.`
+          : total
+            ? `${right} of ${total} right.`
+            : "Nothing left in this set.";
       root.append(el("section", { class: "card" }, [
         el("p", { class: "kicker", text: "Done" }),
         el("h2", { class: "card-title", text: title }),
@@ -469,13 +510,16 @@ export function mountPlayer(root, ctx) {
     meter.append(el("i", { style: `width:${Math.round(sessionRatio(session, spec) * 100)}%` }));
     shell.append(meter);
     shell.append(header());
+    if (spec.eye) shell.append(paceNode(session));
     const honest = honestyNode(drill);
     if (honest) shell.append(honest);
     if (fen) {
       const board = renderBoard(fen);
       if (board) shell.append(board);
     }
-    shell.append(copyBlock(drill.area === "chess" || drill.area === "charts" ? "prompt mono" : "prompt", drill.prompt));
+    const visual = visualNode(drill, session.phase !== "answer");
+    if (visual) shell.append(visual);
+    shell.append(copyBlock(drill.area === "chess" ? "prompt mono" : "prompt", drill.prompt));
     if (session.phase === "answer") {
       for (const node of answerBody()) shell.append(node);
     } else {

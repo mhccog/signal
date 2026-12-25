@@ -1,5 +1,5 @@
 /* Bump CACHE on every deploy so the next visit refreshes offline files. */
-const CACHE = "signal-v3";
+const CACHE = "signal-v4";
 
 const ASSETS = [
   "./",
@@ -12,6 +12,7 @@ const ASSETS = [
   "./js/progress.js",
   "./js/schedule.js",
   "./js/select.js",
+  "./js/visuals.js",
   "./data/drills.json",
   "./data/pages.json",
   "./data/progress.json",

@@ -1,4 +1,4 @@
-import { addDays } from "./progress.js";
+import { AREAS, addDays } from "./progress.js";
 
 export function drillTypeCode(drill) {
   const match = String(drill.drill_type || "").match(/^([A-Z]+\d+)/);
@@ -41,7 +41,7 @@ function unusedOrAll(pool, excludeIds) {
 }
 
 export function buildBaseline(drills, rng = Math.random) {
-  const order = ["people", "charts", "chess", "numbers", "systems"];
+  const order = AREAS;
   const used = new Set();
   const queue = [];
   for (let round = 0; round < 2; round += 1) {
@@ -53,6 +53,27 @@ export function buildBaseline(drills, rng = Math.random) {
       used.add(drill.id);
       queue.push(drill);
     }
+  }
+  return queue;
+}
+
+export function buildEyeQueue(drills, levels, rng = Math.random) {
+  const visualAreas = AREAS.filter((area) => area !== "chess");
+  const used = new Set();
+  const queue = [];
+  const order = visualAreas.slice();
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  for (const area of order) {
+    if (queue.length >= 5) break;
+    let pool = drills.filter((drill) => drill.area === area && drill.level === (levels[area] || 1) && !used.has(drill.id));
+    if (!pool.length) pool = drills.filter((drill) => drill.area === area && !used.has(drill.id));
+    const drill = choose(pool, rng);
+    if (!drill) continue;
+    used.add(drill.id);
+    queue.push(drill);
   }
   return queue;
 }
@@ -93,7 +114,7 @@ export function pickNext({
       const otherArea = dueDrills.filter((drill) => drill.area !== lastArea);
       return choose(otherArea.length ? otherArea : dueDrills, rng);
     }
-    const areas = ["people", "charts", "chess", "numbers", "systems"];
+    const areas = AREAS;
     const counts = Object.fromEntries(areas.map((area) => [area, 0]));
     sessionAreas.forEach((area) => {
       if (counts[area] != null) counts[area] += 1;
