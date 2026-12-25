@@ -1,4 +1,4 @@
-export const AREAS = ["people", "charts", "chess", "numbers", "systems"];
+export const AREAS = ["people", "charts", "chess", "numbers", "systems", "everyday", "signals"];
 
 export const AREA_TITLE = {
   people: "People",
@@ -6,6 +6,8 @@ export const AREA_TITLE = {
   chess: "Chess and puzzles",
   numbers: "Numbers and data",
   systems: "Systems and events",
+  everyday: "Everyday patterns",
+  signals: "Hidden signals",
 };
 
 export const STORAGE_KEY = "signal.progress.v1";
@@ -36,7 +38,7 @@ export function daysBetween(earlier, later) {
 export function emptyProgress() {
   return {
     plan_started: null,
-    current_level: { people: 1, charts: 1, chess: 1, numbers: 1, systems: 1 },
+    current_level: { people: 1, charts: 1, chess: 1, numbers: 1, systems: 1, everyday: 1, signals: 1 },
     entries: [],
     chunk_list: "",
     more_area: null,
@@ -187,7 +189,11 @@ export function loadProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyProgress();
-    return validateImport(JSON.parse(raw));
+    const progress = validateImport(JSON.parse(raw));
+    for (const area of AREAS) {
+      if (![1, 2, 3].includes(progress.current_level[area])) progress.current_level[area] = 1;
+    }
+    return progress;
   } catch {
     return emptyProgress();
   }

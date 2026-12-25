@@ -41,6 +41,8 @@ const AREA_ICONS = {
   chess: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h8"/><path d="M9 20v-2.2c0-1 .6-1.6 1.4-2.1L12 14.6l1.6 1.1c.8.5 1.4 1.1 1.4 2.1V20"/><path d="M10 12.4c-1.6-.4-2.6-1.7-2.6-3.3 0-2.4 2-4.1 4.6-4.1 1.4 0 2.4.4 3.2 1.2L17 8.2l-1.4.4.6 1.6-2 .4.4 1.8H10z"/></svg>',
   numbers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V9"/><path d="M10 19V5"/><path d="M15 19v-7"/><path d="M20 19V8"/><path d="M4 19h17"/></svg>',
   systems: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.2"/><circle cx="17.5" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8.4 8.4 10.6 15"/><path d="M15.6 8.4 13.4 15"/><path d="M8.7 7h6.6"/></svg>',
+  everyday: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6.05 6.05l1.27 1.27M16.68 16.68l1.27 1.27M17.95 6.05l-1.27 1.27M7.32 16.68l-1.27 1.27"/></svg>',
+  signals: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12s3.4-6.2 9.2-6.2S21.2 12 21.2 12s-3.4 6.2-9.2 6.2S2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.4"/></svg>',
   mixed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 5.2a6.8 6.8 0 0 1 0 13.6"/><path d="M12 2.4a9.6 9.6 0 0 1 0 19.2"/></svg>',
 };
 
@@ -159,7 +161,7 @@ function setReadProgress(on) {
 
 function areaCard(area, wide = false) {
   const stats = accuracy(progress.entries, area, 20);
-  const level = progress.current_level[area];
+  const level = progress.current_level[area] || 1;
   const detail = stats.total
     ? `Level ${level} · ${percent(stats.rate)} of last ${stats.total}`
     : `Level ${level} · no reps yet`;
@@ -173,6 +175,13 @@ function areaCard(area, wide = false) {
     el("span", { text: bank.areas[area] }),
     el("span", { text: detail }),
   ]);
+}
+
+function appendAreaCards(grid) {
+  AREAS.forEach((area, index) => {
+    const lastOdd = AREAS.length % 2 === 1 && index === AREAS.length - 1;
+    grid.append(areaCard(area, lastOdd));
+  });
 }
 
 function viewHome() {
@@ -209,7 +218,7 @@ function viewHome() {
         el("strong", { text: "The point:" }),
         " pick your order, then it's five minutes a day. Two minutes to set up.",
       ]),
-      el("p", { text: "Default: people → charts → chess and puzzles → numbers and data → systems and events." }),
+      el("p", { text: "Default: people → charts → chess and puzzles → numbers and data → systems and events → everyday patterns → hidden signals." }),
       el("div", { class: "stack-btns" }, [
         el("button", {
           class: "btn btn-primary",
@@ -265,7 +274,7 @@ function viewHome() {
     el("strong", { text: "Mixed" }),
     el("span", { text: "Interleaved. A different kind of pattern each rep." }),
   ]));
-  for (const area of AREAS) grid.append(areaCard(area));
+  appendAreaCards(grid);
   root.append(grid);
   return root;
 }
@@ -315,7 +324,7 @@ function viewPicker() {
   root.append(el("section", { class: "page-head" }, [
     el("p", { class: "kicker", text: "Drill" }),
     el("h1", { class: "display", text: "Pick an area." }),
-    el("p", { class: "lede", text: "Mixed interleaves the five areas. Each area stays at your current level." }),
+    el("p", { class: "lede", text: "Mixed interleaves the seven areas. Each area stays at your current level." }),
   ]));
   const grid = el("div", { class: "area-grid" });
   grid.append(el("button", {
@@ -327,7 +336,7 @@ function viewPicker() {
     el("strong", { text: "Mixed" }),
     el("span", { text: "Interleaved reps." }),
   ]));
-  for (const area of AREAS) grid.append(areaCard(area));
+  appendAreaCards(grid);
   root.append(grid);
   root.append(el("section", { class: "card stack" }, [
     el("p", { class: "honesty", text: PEOPLE_RULE }),
@@ -693,7 +702,7 @@ function viewMore() {
     ["Courses", "#/doc/courses", "What to start with. Nothing gets bought without Cyrus's OK."],
     ["Repos", "#/doc/repos", "Open-source building blocks."],
     ["Social", "#/doc/social", "Community colour, not proof."],
-    ["Drill types", "#/doc/drills", "The five areas and the loop."],
+    ["Drill types", "#/doc/drills", "The seven areas and the loop."],
     ["About", "#/doc/about", "What Signal is."],
   ];
   const root = el("div", { class: "view stack" });

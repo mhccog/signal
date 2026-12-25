@@ -6,7 +6,7 @@
   "entry_schema": {
     "date": "YYYY-MM-DD (UK date)",
     "drill_id": "e.g. CHT-01, from drills/drills.json",
-    "area": "people | charts | chess | numbers | systems",
+    "area": "people | charts | chess | numbers | systems | everyday | signals",
     "level": "1 | 2 | 3 (difficulty of the drill)",
     "correct": "true | false | 'right_answer_wrong_reason'",
     "response_time_seconds": "number, optional",
@@ -18,7 +18,9 @@
     "charts": 1,
     "chess": 1,
     "numbers": 1,
-    "systems": 1
+    "systems": 1,
+    "everyday": 1,
+    "signals": 1
   },
   "level_rules": {
     "level_up": "In an area, move up one level when at least 80% of the last 10 answers AT THE CURRENT LEVEL are correct, AND he named the cues on most of them (right answer, wrong reason counts as not correct for this check).",

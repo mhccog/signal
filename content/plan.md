@@ -5,8 +5,8 @@
 ## Before day 1 (2 minutes)
 
 **The point:** pick your order, then it's five minutes a day. Two minutes to set up.
-- Cyrus picks his **focus order**. Default: people → charts → chess and puzzles → numbers and data → systems and events.
-- Signal takes a **baseline**: 2 quick drills in each area (10 mini-calls). Record accuracy; this is the starting line, not a grade.
+- Cyrus picks his **focus order**. Default: people → charts → chess and puzzles → numbers and data → systems and events → everyday patterns → hidden signals.
+- Signal takes a **baseline**: 2 quick drills in each area (14 mini-calls). Record accuracy; this is the starting line, not a grade.
 - Optional: open the three starters in `courses.md` (Lichess Puzzles, Candlestick Pattern Trainer, CIA *Psychology of Intelligence Analysis*).
 
 ## The daily routine (about 5 minutes)
@@ -149,9 +149,11 @@ Drills copy the recipe behind Kellman's perceptual-learning modules: many short 
 | Charts | Trading bot (`/home/box/shared/trading/`) | The Trading bot owns method and rules (e.g. its course rulebook). Signal only drills recognising structure and candles. Practice, not trade advice. |
 | Systems and events | Bedrock (`/workspace/bedrock/`) | Bedrock explains how things work (its framework and domains map); Signal drills spotting repeating patterns such as feedback loops and cycles. |
 | Chess and puzzles, numbers and data | none specific | Standalone training grounds with clear right answers. |
+| Everyday patterns | none specific | Drills incentives, sunk costs, framing, base rates, avoided questions, friction, pressure and regression to the mean. |
+| Hidden signals | none specific | Drills missing expected signs, survivorship bias, detail mismatches, weak early signals, connector gaps and asymmetric bets. |
 
 ### Drill bank and tracker (new files)
-- `drills/drills.json` and `drills/README.md`: 44 ready-to-send drill items (8 people, 9 charts, 10 chess, 9 numbers, 8 systems) with answers and explanations. Each item names the `drills.md` drill type it belongs to.
+- `drills/drills.json` and `drills/README.md`: 60 ready-to-send drill items (8 people, 9 charts, 10 chess, 9 numbers, 8 systems, 8 everyday patterns, 8 hidden signals) with answers and explanations. Each item names the `drills.md` drill type it belongs to.
 - `progress.json`: empty tracker (date, drill_id, area, level, correct, response_time_seconds, cues_named, note) plus level rules. `progress.csv` is the same log as a table, with a header row only.
 
 ### Levelling rule used by the tracker
