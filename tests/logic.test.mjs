@@ -2,12 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { fenFromPrompt, parseFen } from "../js/board.js";
+import { boardSvg, fenFromPrompt, parseFen, visibleChessPrompt } from "../js/board.js";
 import {
   AREAS,
   AREA_TITLE,
   PEOPLE_RULE,
-  CHART_RULE,
   accuracy,
   addDays,
   applyLevel,
@@ -39,13 +38,13 @@ function reps(count, partial) {
   return Array.from({ length: count }, () => rep(partial));
 }
 
-test("bank is the 60-drill source", () => {
-  assert.equal(bank.drills.length, 60);
-  assert.deepEqual(AREAS, ["people", "charts", "chess", "numbers", "systems", "everyday", "signals"]);
+test("bank is the 51-drill source", () => {
+  assert.equal(bank.drills.length, 51);
+  assert.deepEqual(AREAS, ["people", "chess", "numbers", "systems", "everyday", "signals"]);
   assert.deepEqual(Object.keys(bank.areas), AREAS);
+  assert.equal(bank.areas.charts, undefined);
   assert.deepEqual(bank.counts, {
     people: 8,
-    charts: 9,
     chess: 10,
     numbers: 9,
     systems: 8,
@@ -54,18 +53,21 @@ test("bank is the 60-drill source", () => {
   });
   assert.equal(AREA_TITLE.everyday, "Everyday patterns");
   assert.equal(AREA_TITLE.signals, "Hidden signals");
+  assert.equal(AREA_TITLE.charts, undefined);
   assert.equal(bank.rules[0], PEOPLE_RULE);
-  assert.equal(bank.rules[1], CHART_RULE);
   assert.equal(schema.entries.length, 0);
   assert.match(schema.entry_schema.area, /everyday/);
   assert.match(schema.entry_schema.area, /signals/);
+  assert.doesNotMatch(schema.entry_schema.area, /people \| charts/);
   assert.equal(schema.current_level.everyday, 1);
   assert.equal(schema.current_level.signals, 1);
+  assert.equal(schema.current_level.charts, undefined);
   assert.deepEqual(emptyProgress().current_level, schema.current_level);
   assert.match(schema.level_rules.level_up, /at least 80%/);
   assert.match(schema.level_rules.level_down, /fewer than 50%/);
   const ids = bank.drills.map((drill) => drill.id);
-  assert.equal(new Set(ids).size, 60);
+  assert.equal(new Set(ids).size, 51);
+  assert.equal(bank.drills.filter((drill) => drill.area === "charts" || drill.id.startsWith("CHT-")).length, 0);
   for (const area of AREAS) {
     const drills = bank.drills.filter((drill) => drill.area === area);
     assert.equal(drills.length, bank.counts[area], area);
@@ -94,19 +96,38 @@ test("every drill can be answered as written", () => {
   }
 });
 
-test("chess positions parse and the text board stays in the prompt", () => {
+test("chess positions parse and render as an SVG board", () => {
   const chess = bank.drills.filter((drill) => drill.area === "chess");
   assert.equal(chess.length, 10);
   for (const drill of chess) {
     assert.match(drill.prompt, /FEN:/);
-    assert.match(drill.prompt, /UPPERCASE = White/);
     const fen = fenFromPrompt(drill.prompt);
     const parsed = parseFen(fen);
     assert.ok(parsed, drill.id);
     assert.equal(parsed.grid.length, 8);
     assert.ok(parsed.grid.every((row) => row.length === 8));
     assert.ok(parsed.turn === "w" || parsed.turn === "b");
+    const visible = visibleChessPrompt(drill.prompt);
+    assert.doesNotMatch(visible, /FEN:/);
+    assert.doesNotMatch(visible, /UPPERCASE = White/);
+    assert.doesNotMatch(visible, /^[1-8](?:\s+[pnbrqkPNBRQK.]){8}$/m);
+    assert.ok(visible.trim(), drill.id);
+    const svg = boardSvg(fen);
+    assert.match(svg, /<svg class="chess-svg"/);
+    assert.equal((svg.match(/class="sq /g) || []).length, 64);
+    assert.match(svg, /class="coord rank"/);
+    assert.match(svg, /class="coord file"/);
+    assert.match(svg, />a</);
+    assert.match(svg, />h</);
+    assert.match(svg, />1</);
+    assert.match(svg, />8</);
+    const pieceCount = parsed.grid.flat().filter(Boolean).length;
+    assert.equal((svg.match(/class="pc /g) || []).length, pieceCount, drill.id);
   }
+  const blackFen = fenFromPrompt(chess.find((drill) => / b /.test(fenFromPrompt(drill.prompt) || "")).prompt);
+  const flipped = boardSvg(blackFen);
+  assert.match(flipped, /text-anchor="middle">h</);
+  assert.ok(flipped.indexOf(">h<") < flipped.indexOf(">a<"));
 });
 
 test("level moves only on a full window of 10", () => {
@@ -191,7 +212,7 @@ test("misses return after about 1, 3 and 7 days", () => {
 
 test("baseline is 2 drills in each area and picks stay in area", () => {
   const queue = buildBaseline(bank.drills, () => 0);
-  assert.equal(queue.length, 14);
+  assert.equal(queue.length, 12);
   for (const area of AREAS) {
     assert.equal(queue.filter((drill) => drill.area === area).length, 2);
   }
@@ -200,11 +221,11 @@ test("baseline is 2 drills in each area and picks stay in area", () => {
     drills: bank.drills,
     entries: [],
     levels,
-    spec: { kind: "area", area: "charts" },
+    spec: { kind: "area", area: "chess" },
     today: "2026-12-16",
     rng: () => 0,
   });
-  assert.equal(drill.area, "charts");
+  assert.equal(drill.area, "chess");
   assert.equal(drill.level, 1);
   const everyday = pickNext({
     drills: bank.drills,
@@ -245,6 +266,7 @@ test("baseline is 2 drills in each area and picks stay in area", () => {
     lastArea = mixed.area;
   }
   for (const area of AREAS) assert.ok(mixedSeen.has(area), `mixed should reach ${area}`);
+  assert.equal(mixedSeen.has("charts"), false);
   const misses = buildMissQueue(bank.drills, [
     rep({ drill_id: "NUM-01", area: "numbers", correct: false }),
     rep({ drill_id: "PPL-01", area: "people", correct: false }),
@@ -260,7 +282,13 @@ test("the 30-day labels match the plan table", () => {
   assert.equal(scheduleDay(7).drill, "see below");
   assert.equal(scheduleDay(11).drill, "redo 5 misses from week 1 (spacing)");
   assert.equal(scheduleDay(14).drill, "");
-  assert.equal(scheduleDay(15).drill, "C2 Replay + K4 Mate or not? (short versions)");
+  assert.equal(scheduleDay(3).area, "Everyday patterns");
+  assert.equal(scheduleDay(9).area, "Hidden signals");
+  assert.equal(scheduleDay(15).drill, "Interleaved reps across the six areas");
+  assert.equal(scheduleDay(15).kind, "mixed");
+  assert.equal(scheduleDay(17).area, "Everyday patterns");
+  assert.equal(scheduleDay(23).area, "Hidden signals");
+  assert.equal(scheduleDay(29).area, "Everyday patterns");
   assert.equal(scheduleDay(21).drill, "");
   assert.equal(scheduleDay(28).drill, 'P2 at L3 ("no real change" cases)');
   assert.equal(scheduleDay(30).drill, "repeat the baseline drills and compare");
@@ -309,15 +337,23 @@ test("import keeps the schema and rejects a bent result", () => {
   assert.equal(withNewAreas.current_level.people, 2);
   assert.equal(withNewAreas.current_level.everyday, 2);
   assert.equal(withNewAreas.current_level.signals, 3);
-  assert.equal(withNewAreas.current_level.charts, 1);
+  assert.equal(withNewAreas.current_level.charts, undefined);
   assert.equal(accuracy(withNewAreas.entries, "everyday").correct, 1);
   assert.equal(accuracy(withNewAreas.entries, "signals").correct, 0);
   const legacy = validateImport({
-    entries: [rep({ correct: true })],
-    current_level: { people: 2, charts: 1, chess: 1, numbers: 1, systems: 1 },
+    entries: [
+      rep({ correct: true }),
+      rep({ drill_id: "CHT-01", area: "charts", correct: false, cues_named: true }),
+    ],
+    current_level: { people: 2, charts: 2, chess: 1, numbers: 1, systems: 1 },
+    more_area: "charts",
   });
   assert.equal(legacy.current_level.people, 2);
   assert.equal(legacy.current_level.everyday, 1);
   assert.equal(legacy.current_level.signals, 1);
+  assert.equal(legacy.current_level.charts, undefined);
+  assert.equal(legacy.entries[1].area, "charts");
+  assert.equal(legacy.entries[1].drill_id, "CHT-01");
+  assert.equal(legacy.more_area, null);
   assert.throws(() => validateImport({ entries: [rep({ area: "trading" })] }), /unknown area/);
 });

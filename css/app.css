@@ -485,45 +485,27 @@ textarea, input[type="text"] {
   font-weight: 650;
 }
 
-.board-wrap { margin: 8px 0 4px; }
-.board-turn { margin: 0 0 8px; font-size: 14px; color: var(--muted); text-align: center; }
-.board {
-  display: grid;
-  grid-template-columns: 18px repeat(8, 1fr);
-  gap: 0;
-  width: min(100%, 320px);
+.board-wrap { margin: 8px 0 10px; }
+.board-turn { display: flex; margin: 0 auto 10px; }
+.chess-board {
+  width: min(100%, 336px);
   margin: 0 auto;
   user-select: none;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--line);
 }
-.sq, .rank-label, .file-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
-  font-size: 1.15rem;
-  line-height: 1;
+.chess-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
-.rank-label, .file-label {
-  aspect-ratio: auto;
-  font-family: var(--mono);
+.chess-svg .coord {
+  fill: #6E6E73;
+  font-family: var(--font);
   font-size: 11px;
-  color: var(--muted);
+  font-weight: 650;
 }
-.sq.light { background: #F4F7FA; }
-.sq.dark { background: #D5E4F0; }
-.sq.white-piece {
-  color: #fffdf8;
-  text-shadow:
-    0 0 1px #1c1c1e,
-    -1px 0 0 #1c1c1e,
-    1px 0 0 #1c1c1e,
-    0 -1px 0 #1c1c1e,
-    0 1px 0 #1c1c1e;
-}
-.file-label { aspect-ratio: 1; }
+.chess-svg .pc.w .eye { fill: #1c2430; }
+.chess-svg .pc.b .eye { fill: #f4f7fb; }
 
 .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .stat strong { display: block; font-size: 22px; letter-spacing: -0.03em; }

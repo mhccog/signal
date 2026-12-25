@@ -4,7 +4,6 @@
   "created": "2026-12-16",
   "areas": {
     "people": "Reading people and body language",
-    "charts": "Price-action charts (indicator-free forex/futures)",
     "chess": "Chess and puzzles",
     "numbers": "Numbers and data",
     "systems": "How systems and events repeat",
@@ -18,12 +17,10 @@
   },
   "rules": [
     "People drills are guesses to check, never lie detection.",
-    "Chart drills are practice, not trade advice.",
     "Nothing gets bought without Cyrus's OK."
   ],
   "counts": {
     "people": 8,
-    "charts": 9,
     "chess": 10,
     "numbers": 9,
     "systems": 8,
@@ -154,162 +151,6 @@
       "source": "Cyrus's 'Who I'm Becoming' principles (warmth, curiosity, calm single asks).",
       "note": "People drills are guesses to check, never lie detection.",
       "drill_type": "P5 Networking debrief"
-    },
-    {
-      "id": "CHT-01",
-      "area": "charts",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "NQ 15-minute candles, Fri 20 Nov 2026, 12:45–13:30 UK time. Price had been falling into candle 4. What is candle 4?\n\n 1  O 26095.75  H 26167.25  L 26088.75  C 26116.50\n 2  O 26119.00  H 26136.00  L 26084.25  C 26095.25\n 3  O 26097.00  H 26144.25  L 26066.50  C 26085.75\n 4  O 26085.00  H 26087.50  L 26000.00  C 26060.75\n\nCandle 4: opened 26085.00, high 26087.50, low 26000.00, closed 26060.75.",
-      "choices": [
-        "A) Hammer",
-        "B) Shooting star",
-        "C) Doji",
-        "D) Bearish engulfing"
-      ],
-      "answer": "A",
-      "explanation": "A hammer has a small body near the top of the candle, little or no upper wick, and a long lower wick, and it is read as a possible bullish sign after a decline. Here the body is about 24 points, the lower wick about 61 and the upper wick only 2.5, after a slide from around 26300.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C4 Pattern trainer reps"
-    },
-    {
-      "id": "CHT-02",
-      "area": "charts",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "NQ 15-minute, Mon 23 Nov 2026, 20:30–21:00 UK time. Price had climbed into candle 2. What is candle 2?\n\n 1  O 26892.75  H 26948.00  L 26854.50  C 26915.00\n 2  O 26915.75  H 26921.00  L 26754.00  C 26818.25\n 3  O 26813.75  H 26870.50  L 26793.00  C 26801.00",
-      "choices": [
-        "A) Shooting star",
-        "B) No: it has a long lower wick and a long dark body, so it's neither a hammer nor a shooting star",
-        "C) Doji",
-        "D) Bullish engulfing"
-      ],
-      "answer": "B",
-      "explanation": "A shooting star has a small body near the low, a long upper wick and little or no lower wick, and after a rise it is read as a possible bearish sign. Candle 2 opened 26915.75 and closed 26818.25, with an upper wick of only about 5 points but a lower wick of about 64. Its body is also long (about 98 points), so it isn't a hammer either, which needs a small body near the top. Candle 3 then closed lower again.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
-      "note": "Chart drills are practice, not trade advice. Trick item: the long wick is below, not above.",
-      "drill_type": "C4 Pattern trainer reps"
-    },
-    {
-      "id": "CHT-03",
-      "area": "charts",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "Two NQ 15-minute candles, Fri 20 Nov 2026, 18:30 and 18:45 UK time:\n\n 1  O 25562.25  H 25671.50  L 25515.75  C 25541.00\n 2  O 25541.00  H 25762.50  L 25507.00  C 25621.00\n\nWhat two-candle pattern is this?",
-      "choices": [
-        "A) Bullish engulfing",
-        "B) Bearish engulfing",
-        "C) Inside bar",
-        "D) Doji"
-      ],
-      "answer": "A",
-      "explanation": "A bullish engulfing pattern is a down candle followed by an up candle whose body covers the previous candle's body. Candle 1 fell from 25562.25 to 25541.00; candle 2 opened lower at 25541.00 and closed higher at 25621.00, so its body engulfs the first.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Definition: https://en.wikipedia.org/wiki/Candlestick_pattern",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C4 Pattern trainer reps"
-    },
-    {
-      "id": "CHT-04",
-      "area": "charts",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "NQ 15-minute, Fri 20 Nov 2026, 11:00–13:45 UK time:\n\n 1  O 26294.00  H 26307.00  L 26231.25  C 26240.25\n 2  O 26238.50  H 26246.75  L 26171.75  C 26225.50\n 3  O 26221.75  H 26225.50  L 26170.50  C 26182.00\n 4  O 26182.50  H 26223.25  L 26170.00  C 26197.50\n 5  O 26199.25  H 26221.25  L 26100.25  C 26167.50\n 6  O 26166.75  H 26175.00  L 26114.00  C 26139.50\n 7  O 26139.75  H 26166.75  L 26076.75  C 26096.50\n 8  O 26095.75  H 26167.25  L 26088.75  C 26116.50\n 9  O 26119.00  H 26136.00  L 26084.25  C 26095.25\n10  O 26097.00  H 26144.25  L 26066.50  C 26085.75\n11  O 26085.00  H 26087.50  L 26000.00  C 26060.75\n12  O 26058.75  H 26196.00  L 26049.50  C 26188.50\n\nUsing swing highs and lows, what structure is this up to candle 11, and what changes at candle 12?",
-      "choices": [
-        "A) Uptrend throughout",
-        "B) Downtrend (lower highs and lower lows) until candle 11; candle 12 breaks above the last lower high",
-        "C) Range throughout",
-        "D) Uptrend that reverses at candle 12"
-      ],
-      "answer": "B",
-      "explanation": "A downtrend is a series of lower highs and lower lows: the swing highs step down (about 26307, 26223, 26167) and the lows step down (about 26170, 26100, 26000). Candle 12 is a strong up candle that closes at 26188.50, above the previous swing high near 26167, which is the first sign the downtrend structure may be changing.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C1 Name the structure"
-    },
-    {
-      "id": "CHT-05",
-      "area": "charts",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "NQ 15-minute, Mon 23 Nov 2026, 04:00–06:45 UK time:\n\n 1  O 25840.00  H 25901.00  L 25833.25  C 25890.25\n 2  O 25889.00  H 25899.00  L 25858.00  C 25875.50\n 3  O 25874.75  H 25874.75  L 25825.25  C 25840.00\n 4  O 25837.75  H 25879.50  L 25836.00  C 25854.25\n 5  O 25840.25  H 25873.50  L 25826.00  C 25844.50\n 6  O 25841.25  H 25937.25  L 25838.25  C 25908.25\n 7  O 25907.25  H 25931.00  L 25847.00  C 25908.75\n 8  O 25910.25  H 25923.50  L 25872.25  C 25913.75\n 9  O 25911.25  H 25941.50  L 25874.75  C 25883.50\n10  O 25879.50  H 25889.75  L 25833.00  C 25853.25\n11  O 25855.00  H 25861.00  L 25805.50  C 25850.50\n12  O 25852.00  H 25867.50  L 25814.25  C 25840.75\n\nWhat structure is this?",
-      "choices": [
-        "A) Uptrend",
-        "B) Downtrend",
-        "C) Range (sideways)",
-        "D) Breakout to new highs"
-      ],
-      "answer": "C",
-      "explanation": "A range (rectangle) has roughly level highs and level lows that price keeps bouncing between. Here highs sit around 25900–25940 and lows around 25805–25835, with no clear series of higher or lower swings.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. Rectangle definition: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/rectangle",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C1 Name the structure"
-    },
-    {
-      "id": "CHT-06",
-      "area": "charts",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "Price rises, pulls back, rises again to about the same high, pulls back, and then falls below the low between the two highs. Which pattern is this, and what confirms it?",
-      "choices": [
-        "A) Double top, confirmed by a break below the low between the peaks",
-        "B) Double bottom, confirmed by a break above the peaks",
-        "C) Ascending triangle",
-        "D) Bull flag"
-      ],
-      "answer": "A",
-      "explanation": "A double top is two roughly equal peaks with a moderate trough between them. It is only confirmed when price closes below the support at that trough (the 'neckline'); until then it's just two highs.",
-      "source": "StockCharts ChartSchool, Double Top Reversal: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/double-top-reversal",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C1 Name the structure"
-    },
-    {
-      "id": "CHT-07",
-      "area": "charts",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "Price keeps testing the same flat resistance level, while each pullback low is higher than the last, so the lows form a rising line. What pattern is this, and which way does it usually break?",
-      "choices": [
-        "A) Descending triangle, usually bearish",
-        "B) Ascending triangle, usually bullish",
-        "C) Symmetrical triangle, no bias",
-        "D) Head and shoulders top"
-      ],
-      "answer": "B",
-      "explanation": "An ascending triangle has a flat top and rising lows, showing buyers stepping in earlier each time. It is usually a bullish continuation pattern, though it can sometimes reverse a downtrend, and it isn't confirmed until price breaks out.",
-      "source": "StockCharts ChartSchool, Ascending Triangle: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/ascending-triangle",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C1 Name the structure"
-    },
-    {
-      "id": "CHT-08",
-      "area": "charts",
-      "level": 3,
-      "format": "multiple_choice",
-      "prompt": "After a strong rise, price drifts sideways in a small, slightly downward-sloping channel for a few candles, then breaks upward. What is this pause most likely called, and what would make you doubt it?",
-      "choices": [
-        "A) Bull flag; doubt it if the pullback is deep or long, or breaks down",
-        "B) Head and shoulders top; expect a fall",
-        "C) Double bottom; expect a rise from lows",
-        "D) Falling wedge at the end of a downtrend"
-      ],
-      "answer": "A",
-      "explanation": "A bull flag is a short consolidation that slopes against the previous sharp move and usually resolves in the direction of that move. If the pause grows long, deep (giving back most of the rise) or breaks downward instead, it stops looking like a flag and may be a reversal or range.",
-      "source": "StockCharts ChartSchool, Flag, Pennant: https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/flag-pennant",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C2 What happens next?"
-    },
-    {
-      "id": "CHT-09",
-      "area": "charts",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "NQ 15-minute, Tue 24 Nov 2026, 14:30–15:15 UK time:\n\n 1  O 26364.25  H 26417.25  L 26192.00  C 26369.50\n 2  O 26370.00  H 26501.75  L 26335.00  C 26446.50\n 3  O 26443.50  H 26509.75  L 26255.25  C 26391.75\n 4  O 26393.50  H 26410.25  L 26110.00  C 26167.50\n\nEarlier swing highs were near 26472 (11:45–12:00). Candle 3 pushed above them to 26509.75. Where did it close, and what does that say about the breakout? What did candle 4 do?",
-      "answer": "Candle 3 closed at 26391.75, back below the earlier highs near 26472, so the push above was rejected (a failed breakout / liquidity sweep in price-action terms). Candle 4 then fell sharply, closing at 26167.50, below candle 1's low.",
-      "explanation": "A breakout that pokes above an obvious high but closes back below it shows the move couldn't hold, often because orders resting above the high were filled and sellers took over. The next candle confirmed the rejection here, but one example doesn't make a rule.",
-      "source": "Real NQ (Nasdaq-100 futures) 15-minute candles from the Trading bot's data in /home/box/shared/trading/data_2026-11-25/NQ_15m.csv. 'Liquidity sweep' / failed break wording follows Cyrus's course notes (FBOS) in /home/box/shared/trading/course/MASTER_RULEBOOK.md.",
-      "note": "Chart drills are practice, not trade advice.",
-      "drill_type": "C2 What happens next?"
     },
     {
       "id": "CHS-01",

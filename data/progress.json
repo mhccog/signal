@@ -2,11 +2,11 @@
   "title": "Signal progress tracker",
   "created": "2026-12-16",
   "timezone": "Europe/London",
-  "notes": "One entry per drill item answered. Empty until Cyrus does his first drill. People drills are guesses to check, never lie detection. Chart drills are practice, not trade advice.",
+  "notes": "One entry per drill item answered. Empty until Cyrus does his first drill. People drills are guesses to check, never lie detection. Old chart entries still load, but charts are no longer a live drill area.",
   "entry_schema": {
     "date": "YYYY-MM-DD (UK date)",
-    "drill_id": "e.g. CHT-01, from drills/drills.json",
-    "area": "people | charts | chess | numbers | systems | everyday | signals",
+    "drill_id": "e.g. EVD-01, from data/drills.json",
+    "area": "people | chess | numbers | systems | everyday | signals (legacy charts entries still load)",
     "level": "1 | 2 | 3 (difficulty of the drill)",
     "correct": "true | false | 'right_answer_wrong_reason'",
     "response_time_seconds": "number, optional",
@@ -15,7 +15,6 @@
   },
   "current_level": {
     "people": 1,
-    "charts": 1,
     "chess": 1,
     "numbers": 1,
     "systems": 1,

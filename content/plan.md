@@ -5,8 +5,8 @@
 ## Before day 1 (2 minutes)
 
 **The point:** pick your order, then it's five minutes a day. Two minutes to set up.
-- Cyrus picks his **focus order**. Default: people → charts → chess and puzzles → numbers and data → systems and events → everyday patterns → hidden signals.
-- Signal takes a **baseline**: 2 quick drills in each area (14 mini-calls). Record accuracy; this is the starting line, not a grade.
+- Cyrus picks his **focus order**. Default: people → chess and puzzles → numbers and data → systems and events → everyday patterns → hidden signals.
+- Signal takes a **baseline**: 2 quick drills in each area (12 mini-calls). Record accuracy; this is the starting line, not a grade.
 - Optional: open the three starters in `courses.md` (Lichess Puzzles, Candlestick Pattern Trainer, CIA *Psychology of Intelligence Analysis*).
 
 ## The daily routine (about 5 minutes)
@@ -28,7 +28,7 @@ If a day is missed, just carry on. Don't double up.
 |---|---|---|
 | 1 | Chess and puzzles | K1 Five Lichess puzzles (easy) |
 | 2 | People | P1 Baseline snapshot |
-| 3 | Charts | C1 Name the structure |
+| 3 | Everyday patterns | E1 Hidden incentives |
 | 4 | Numbers and data | N1 What comes next? |
 | 5 | Systems and events | S1 Find the loop |
 | 6 | People | P2 Spot the shift |
@@ -40,7 +40,7 @@ Goal: build the habit and learn to commit *before* the reveal.
 | Day | Area | Drill |
 |---|---|---|
 | 8 | Chess and puzzles | K2 Theme sort |
-| 9 | Charts | C4 Pattern trainer reps |
+| 9 | Hidden signals | G2 Survivorship bias |
 | 10 | People | P3 Cluster or single cue? |
 | 11 | Review of misses | redo 5 misses from week 1 (spacing) |
 | 12 | Numbers and data | N3 Trend or noise? |
@@ -52,9 +52,9 @@ Goal: name the patterns in his own words; start a personal "chunk list" (one lin
 ### Week 3 · Mix it up (days 15–21)
 | Day | Area | Drill |
 |---|---|---|
-| 15 | Mixed: charts + chess | C2 Replay + K4 Mate or not? (short versions) |
+| 15 | Mixed | Interleaved reps across the six areas |
 | 16 | People | P4 Muted clip |
-| 17 | Charts | C5 Real or random? |
+| 17 | Everyday patterns | E3 Anchoring and framing |
 | 18 | Systems and events | S2 Same pattern, different field |
 | 19 | Numbers and data | N5 Chart lie-detector |
 | 20 | People / networking | P5 Networking debrief (real life) |
@@ -66,13 +66,13 @@ Goal: interleaving. Mixed types force him to work out *which kind* of pattern he
 | Day | Area | Drill |
 |---|---|---|
 | 22 | Chess and puzzles | K5 Woodpecker loop on past misses |
-| 23 | Charts | C2 at L3 (transitions, noise) |
+| 23 | Hidden signals | G1 at L3 (missing expected signs) |
 | 24 | People | P6 Room read in 30 seconds |
 | 25 | Systems and events | S7 Forecast and score |
 | 26 | Numbers and data | N4 Spot the outlier |
 | 27 | Mixed review of misses | all areas |
 | 28 | People | P2 at L3 ("no real change" cases) |
-| 29 | Charts | C6 Miss journal review |
+| 29 | Everyday patterns | E8 Regression to the mean |
 | 30 | **Final review + re-test** | repeat the baseline drills and compare |
 
 Goal: handle noise and "nothing here" cases, and see progress against day 0.
@@ -146,14 +146,13 @@ Drills copy the recipe behind Kellman's perceptual-learning modules: many short 
 | Signal area | Linked bot / site | How they fit |
 |---|---|---|
 | People | Read the Room (https://mhccog.github.io/read-the-room/), Read Anyone, Read & Connect | Those sites teach *what* to look for; Signal drills *seeing* it quickly. Reads are guesses to check, never lie detection. Read & Connect content uses only Chase Hughes' work, so Signal doesn't mix other teachers into it. Soma's science notes add the evidence caveats. |
-| Charts | Trading bot (`/home/box/shared/trading/`) | The Trading bot owns method and rules (e.g. its course rulebook). Signal only drills recognising structure and candles. Practice, not trade advice. |
 | Systems and events | Bedrock (`/workspace/bedrock/`) | Bedrock explains how things work (its framework and domains map); Signal drills spotting repeating patterns such as feedback loops and cycles. |
 | Chess and puzzles, numbers and data | none specific | Standalone training grounds with clear right answers. |
 | Everyday patterns | none specific | Drills incentives, sunk costs, framing, base rates, avoided questions, friction, pressure and regression to the mean. |
 | Hidden signals | none specific | Drills missing expected signs, survivorship bias, detail mismatches, weak early signals, connector gaps and asymmetric bets. |
 
 ### Drill bank and tracker (new files)
-- `drills/drills.json` and `drills/README.md`: 60 ready-to-send drill items (8 people, 9 charts, 10 chess, 9 numbers, 8 systems, 8 everyday patterns, 8 hidden signals) with answers and explanations. Each item names the `drills.md` drill type it belongs to.
+- `drills/drills.json` and `drills/README.md`: 51 ready-to-send drill items (8 people, 10 chess, 9 numbers, 8 systems, 8 everyday patterns, 8 hidden signals) with answers and explanations. Each item names the `drills.md` drill type it belongs to. Charts were removed from the live bank.
 - `progress.json`: empty tracker (date, drill_id, area, level, correct, response_time_seconds, cues_named, note) plus level rules. `progress.csv` is the same log as a table, with a header row only.
 
 ### Levelling rule used by the tracker

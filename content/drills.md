@@ -1,6 +1,6 @@
 # Signal · Drill library
 
-*First draft 16 Dec 2026. Short, phone-friendly drills, about 5 minutes each, across seven areas: **people, charts, chess and puzzles, numbers and data, systems and events, everyday patterns, hidden signals**.*
+*First draft 16 Dec 2026. Short, phone-friendly drills, about 5 minutes each, across six live areas: **people, chess and puzzles, numbers and data, systems and events, everyday patterns, hidden signals**. Chart drills were removed from the live bank.*
 
 ## How every drill works (the same loop)
 
@@ -74,9 +74,11 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 
 ---
 
-## Area 2 · Charts (indicator-free price action, forex and futures)
+## Area 2 · Charts (removed from the live bank)
 
-**The point:** practice reading structure, not predicting money. Judge yourself on process and many reps.
+**The point:** chart drills are no longer in the live Signal bank. The notes below stay as the old library record.
+
+*Practice only, not trade advice. Trading method belongs to Cyrus's Trading bot.*
 
 *Practice only, not trade advice. Trading method belongs to Cyrus's Trading bot. Judge reads by process and many reps, because markets are noisy and feedback can mislead (`science.md` §5).*
 

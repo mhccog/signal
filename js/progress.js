@@ -1,8 +1,11 @@
-export const AREAS = ["people", "charts", "chess", "numbers", "systems", "everyday", "signals"];
+export const AREAS = ["people", "chess", "numbers", "systems", "everyday", "signals"];
+
+/** Old chart reps stay readable so a stored progress file still loads. */
+export const LEGACY_AREAS = ["charts"];
+export const STORED_AREAS = AREAS.concat(LEGACY_AREAS);
 
 export const AREA_TITLE = {
   people: "People",
-  charts: "Charts",
   chess: "Chess and puzzles",
   numbers: "Numbers and data",
   systems: "Systems and events",
@@ -38,7 +41,7 @@ export function daysBetween(earlier, later) {
 export function emptyProgress() {
   return {
     plan_started: null,
-    current_level: { people: 1, charts: 1, chess: 1, numbers: 1, systems: 1, everyday: 1, signals: 1 },
+    current_level: { people: 1, chess: 1, numbers: 1, systems: 1, everyday: 1, signals: 1 },
     entries: [],
     chunk_list: "",
     more_area: null,
@@ -131,7 +134,7 @@ export function validateImport(data) {
   const entries = data.entries.map((entry, index) => {
     const where = `Entry ${index + 1}`;
     if (!entry || typeof entry !== "object") throw new Error(`${where} is not an object.`);
-    if (!AREAS.includes(entry.area)) throw new Error(`${where} has an unknown area.`);
+    if (!STORED_AREAS.includes(entry.area)) throw new Error(`${where} has an unknown area.`);
     const level = Number(entry.level);
     if (![1, 2, 3].includes(level)) throw new Error(`${where} has a level outside 1 to 3.`);
     if (entry.correct !== true && entry.correct !== false && entry.correct !== "right_answer_wrong_reason") {
@@ -173,7 +176,7 @@ export function validateImport(data) {
     const replay = emptyProgress();
     for (const entry of entries) {
       replay.entries.push(entry);
-      applyLevel(replay, entry.area);
+      if (AREAS.includes(entry.area)) applyLevel(replay, entry.area);
     }
     progress.current_level = replay.current_level;
   }
@@ -182,6 +185,7 @@ export function validateImport(data) {
   }
   if (typeof data.chunk_list === "string") progress.chunk_list = data.chunk_list.slice(0, 4000);
   if (AREAS.includes(data.more_area)) progress.more_area = data.more_area;
+  else progress.more_area = null;
   return progress;
 }
 

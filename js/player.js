@@ -1,4 +1,4 @@
-import { fenFromPrompt, parseFen, pieceGlyph } from "./board.js";
+import { boardSvg, fenFromPrompt, parseFen, visibleChessPrompt } from "./board.js";
 import { el, copyBlock } from "./dom.js";
 import {
   AREA_TITLE,
@@ -11,29 +11,19 @@ import {
 } from "./progress.js";
 import { choiceIsAnswer, drillTypeCode, pickNext } from "./select.js";
 
-const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
-
 function renderBoard(fen) {
   const parsed = parseFen(fen);
-  if (!parsed) return null;
+  const svg = boardSvg(fen);
+  if (!parsed || !svg) return null;
+  const turnLabel = parsed.turn === "b" ? "Black to move" : "White to move";
   const wrap = el("div", { class: "board-wrap" });
-  if (parsed.turn === "w") wrap.append(el("p", { class: "board-turn", text: "White to move" }));
-  if (parsed.turn === "b") wrap.append(el("p", { class: "board-turn", text: "Black to move" }));
-  const board = el("div", { class: "board", role: "img", "aria-label": "Chess position from the FEN" });
-  parsed.grid.forEach((rank, rankIndex) => {
-    board.append(el("div", { class: "rank-label", text: String(8 - rankIndex) }));
-    rank.forEach((piece, fileIndex) => {
-      const dark = (rankIndex + fileIndex) % 2 === 1;
-      const square = el("div", {
-        class: dark ? "sq dark" : "sq light",
-        text: pieceGlyph(piece),
-      });
-      if (piece && piece === piece.toUpperCase()) square.classList.add("white-piece");
-      board.append(square);
-    });
+  wrap.append(el("span", { class: "pill board-turn", text: turnLabel }));
+  const board = el("div", {
+    class: "chess-board",
+    role: "img",
+    "aria-label": `Chess position, ${turnLabel.toLowerCase()}`,
   });
-  board.append(el("div", { class: "rank-label" }));
-  FILES.forEach((file) => board.append(el("div", { class: "file-label", text: file })));
+  board.innerHTML = svg;
   wrap.append(board);
   return wrap;
 }
@@ -475,7 +465,8 @@ export function mountPlayer(root, ctx) {
       const board = renderBoard(fen);
       if (board) shell.append(board);
     }
-    shell.append(copyBlock(drill.area === "chess" || drill.area === "charts" ? "prompt mono" : "prompt", drill.prompt));
+    const promptText = drill.area === "chess" ? visibleChessPrompt(drill.prompt) : drill.prompt;
+    shell.append(copyBlock("prompt", promptText));
     if (session.phase === "answer") {
       for (const node of answerBody()) shell.append(node);
     } else {
