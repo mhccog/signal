@@ -12,6 +12,7 @@ const ASSETS = [
   "./js/progress.js",
   "./js/schedule.js",
   "./js/select.js",
+  "./js/visuals.js",
   "./data/drills.json",
   "./data/pages.json",
   "./data/progress.json",

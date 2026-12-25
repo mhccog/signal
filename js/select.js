@@ -57,6 +57,27 @@ export function buildBaseline(drills, rng = Math.random) {
   return queue;
 }
 
+export function buildEyeQueue(drills, levels, rng = Math.random) {
+  const visualAreas = AREAS.filter((area) => area !== "chess");
+  const used = new Set();
+  const queue = [];
+  const order = visualAreas.slice();
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  for (const area of order) {
+    if (queue.length >= 5) break;
+    let pool = drills.filter((drill) => drill.area === area && drill.level === (levels[area] || 1) && !used.has(drill.id));
+    if (!pool.length) pool = drills.filter((drill) => drill.area === area && !used.has(drill.id));
+    const drill = choose(pool, rng);
+    if (!drill) continue;
+    used.add(drill.id);
+    queue.push(drill);
+  }
+  return queue;
+}
+
 export function buildMissQueue(drills, entries, limit = 5, area = null) {
   const byId = new Map(drills.map((drill) => [drill.id, drill]));
   const ids = [];

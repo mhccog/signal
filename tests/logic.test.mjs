@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { boardSvg, fenFromPrompt, parseFen, visibleChessPrompt } from "../js/board.js";
+import { fenFromPrompt, parseFen } from "../js/board.js";
+import { hasVisual, visualFor } from "../js/visuals.js";
 import {
   AREAS,
   AREA_TITLE,
@@ -16,7 +17,7 @@ import {
   streak,
   validateImport,
 } from "../js/progress.js";
-import { buildBaseline, buildMissQueue, choiceIsAnswer, drillTypeCode, dueDrillIds, pickNext } from "../js/select.js";
+import { buildBaseline, buildEyeQueue, buildMissQueue, choiceIsAnswer, drillTypeCode, dueDrillIds, pickNext } from "../js/select.js";
 import { SCHEDULE, scheduleDay } from "../js/schedule.js";
 
 const bank = JSON.parse(readFileSync(new URL("../data/drills.json", import.meta.url)));
@@ -96,38 +97,38 @@ test("every drill can be answered as written", () => {
   }
 });
 
-test("chess positions parse and render as an SVG board", () => {
+test("chess positions parse and the text board stays in the prompt", () => {
   const chess = bank.drills.filter((drill) => drill.area === "chess");
   assert.equal(chess.length, 10);
   for (const drill of chess) {
     assert.match(drill.prompt, /FEN:/);
+    assert.match(drill.prompt, /UPPERCASE = White/);
     const fen = fenFromPrompt(drill.prompt);
     const parsed = parseFen(fen);
     assert.ok(parsed, drill.id);
     assert.equal(parsed.grid.length, 8);
     assert.ok(parsed.grid.every((row) => row.length === 8));
     assert.ok(parsed.turn === "w" || parsed.turn === "b");
-    const visible = visibleChessPrompt(drill.prompt);
-    assert.doesNotMatch(visible, /FEN:/);
-    assert.doesNotMatch(visible, /UPPERCASE = White/);
-    assert.doesNotMatch(visible, /^[1-8](?:\s+[pnbrqkPNBRQK.]){8}$/m);
-    assert.ok(visible.trim(), drill.id);
-    const svg = boardSvg(fen);
-    assert.match(svg, /<svg class="chess-svg"/);
-    assert.equal((svg.match(/class="sq /g) || []).length, 64);
-    assert.match(svg, /class="coord rank"/);
-    assert.match(svg, /class="coord file"/);
-    assert.match(svg, />a</);
-    assert.match(svg, />h</);
-    assert.match(svg, />1</);
-    assert.match(svg, />8</);
-    const pieceCount = parsed.grid.flat().filter(Boolean).length;
-    assert.equal((svg.match(/class="pc /g) || []).length, pieceCount, drill.id);
+    assert.equal(visualFor(drill), null);
   }
-  const blackFen = fenFromPrompt(chess.find((drill) => / b /.test(fenFromPrompt(drill.prompt) || "")).prompt);
-  const flipped = boardSvg(blackFen);
-  assert.match(flipped, /text-anchor="middle">h</);
-  assert.ok(flipped.indexOf(">h<") < flipped.indexOf(">a<"));
+});
+
+test("non-chess drills carry an inline SVG visual", () => {
+  const visualDrills = bank.drills.filter((drill) => drill.area !== "chess");
+  assert.equal(visualDrills.length, 41);
+  for (const drill of visualDrills) {
+    assert.equal(hasVisual(drill), true, drill.id);
+    const visual = visualFor(drill);
+    assert.match(visual.svg, /<svg /);
+    assert.match(visual.svg, /viewBox="0 0 320 168"/);
+  }
+  assert.match(visualFor(bank.drills.find((drill) => drill.id === "NUM-06")).svg, /axis starts at 80/);
+  assert.match(visualFor(bank.drills.find((drill) => drill.id === "SIG-02")).svg, /blank engines/);
+  assert.match(visualFor(bank.drills.find((drill) => drill.id === "SIG-05")).svg, /missing bridge/);
+  const eye = buildEyeQueue(bank.drills, emptyProgress().current_level, () => 0);
+  assert.equal(eye.length, 5);
+  assert.equal(new Set(eye.map((drill) => drill.area)).size, 5);
+  assert.ok(eye.every((drill) => drill.area !== "chess"));
 });
 
 test("level moves only on a full window of 10", () => {

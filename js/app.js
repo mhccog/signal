@@ -15,7 +15,7 @@ import {
   validateImport,
   weekStartMonday,
 } from "./progress.js";
-import { buildBaseline, buildMissQueue } from "./select.js";
+import { buildBaseline, buildEyeQueue, buildMissQueue } from "./select.js";
 import { SCHEDULE, calendarDay, scheduleDay } from "./schedule.js";
 
 let progress = loadProgress();
@@ -42,6 +42,7 @@ const AREA_ICONS = {
   everyday: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6.05 6.05l1.27 1.27M16.68 16.68l1.27 1.27M17.95 6.05l-1.27 1.27M7.32 16.68l-1.27 1.27"/></svg>',
   signals: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12s3.4-6.2 9.2-6.2S21.2 12 21.2 12s-3.4 6.2-9.2 6.2S2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.4"/></svg>',
   mixed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 5.2a6.8 6.8 0 0 1 0 13.6"/><path d="M12 2.4a9.6 9.6 0 0 1 0 19.2"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12s3.4-6.2 9.2-6.2S21.2 12 21.2 12s-3.4 6.2-9.2 6.2S2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3.2v1.6M19.2 6.2l-1.1 1.1"/></svg>',
 };
 
 const HERO_MOTIF = `<svg class="hero-motif" viewBox="0 0 220 180" aria-hidden="true">
@@ -266,6 +267,15 @@ function viewHome() {
   grid.append(el("button", {
     class: "area-card wide",
     type: "button",
+    onClick: () => go("#/play/eye"),
+  }, [
+    iconTile("eye"),
+    el("strong", { text: "Visual Eye" }),
+    el("span", { text: "Five quick visual spots. A live pace bar keeps the sprint punchy." }),
+  ]));
+  grid.append(el("button", {
+    class: "area-card wide",
+    type: "button",
     onClick: () => go("#/play/mixed"),
   }, [
     iconTile("mixed"),
@@ -282,6 +292,13 @@ function playSpec(rest) {
   if (!head) return { kind: "picker" };
   if (AREAS.includes(head)) return { kind: "area", area: head };
   if (head === "mixed") return { kind: "mixed" };
+  if (head === "eye") {
+    return {
+      kind: "queue",
+      eye: true,
+      queue: buildEyeQueue(bank.drills, progress.current_level),
+    };
+  }
   if (head === "baseline") return { kind: "queue", baseline: true, queue: buildBaseline(bank.drills) };
   if (head === "item" && arg) {
     const drill = bank.drills.find((item) => item.id === arg);
@@ -326,6 +343,15 @@ function viewPicker() {
     el("p", { class: "lede", text: "Mixed interleaves the six areas. Each area stays at your current level." }),
   ]));
   const grid = el("div", { class: "area-grid" });
+  grid.append(el("button", {
+    class: "area-card wide",
+    type: "button",
+    onClick: () => go("#/play/eye"),
+  }, [
+    iconTile("eye"),
+    el("strong", { text: "Visual Eye" }),
+    el("span", { text: "Five-drill sprint with a live pace bar." }),
+  ]));
   grid.append(el("button", {
     class: "area-card wide",
     type: "button",
