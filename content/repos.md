@@ -9,7 +9,7 @@
 | Repo | Runs on the box? |
 |---|---|
 | PsychoJS / PsychoPy | ⚙️ Possible for building a browser "classify and get feedback" drill, but it's a developer toolkit. Not needed for message-based drills. |
-| Anki | ⚙️ Desktop app; heavy to run headless. Easier for Cyrus to use the app directly. |
+| Anki | ⚙️ Desktop app; heavy to run headless. Easier to use the app directly. |
 
 ## Perceptual learning, experiments and micro-expressions
 
@@ -26,7 +26,7 @@
 
 | Repo | Stars | Last push | What it's good for | Signal could run? |
 |---|---|---|---|---|
-| [ankitects/anki](https://github.com/ankitects/anki) | 33.5k | 2026-12-16 | Spaced-repetition flashcards | Easier as an app for Cyrus |
+| [ankitects/anki](https://github.com/ankitects/anki) | 33.5k | 2026-12-16 | Spaced-repetition flashcards | Easier as an app |
 | [open-spaced-repetition/free-spaced-repetition-scheduler](https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler) | 756 | 2026-04-21 | Spaced-repetition scheduling algorithm (MIT) · quiet | ✅ Could schedule review of misses |
 | [VienDinhCom/supermemo](https://github.com/VienDinhCom/supermemo) | 337 | 2025-03-28 | SuperMemo 2 algorithm in JS/TS (MIT) · STALE | ✅ Simple scheduler for miss reviews |
 

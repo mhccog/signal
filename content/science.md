@@ -1,6 +1,6 @@
 # Signal · The science of spotting patterns
 
-*Signal is Cyrus's pattern-spotting coach. First draft 16 Dec 2026. Built on the shared box in `/workspace/signal/`, in the same style as `/workspace/soma/`.*
+*Signal is your pattern-spotting coach. First draft 16 Dec 2026.*
 
 **Goal:** understand how the brain learns to see patterns, how to train that skill on purpose, and when a "pattern" you see is really noise.
 **Time:** about 15 minutes to read.
@@ -138,7 +138,7 @@ Two researchers from rival camps (Kahneman studies biases, Klein studies expert 
 
 ### 8c. Overconfidence and misleading feedback
 - Feeling sure doesn't mean being right [7]. In low-validity or "wicked" settings, experience can make you more confident without making you more accurate [7].
-- **People-reading caution (from Soma's research):** people are only a little better than chance at spotting lies (about 54% on average), and micro-expression training has not reliably improved lie detection. See `/workspace/soma/backbone.md`, module 11. 🚩 MYTH: "micro-expressions reveal lies."
+- **People-reading caution (from Soma's research):** people are only a little better than chance at spotting lies (about 54% on average), and micro-expression training has not reliably improved lie detection. See `Somabackbone.md`, module 11. 🚩 MYTH: "micro-expressions reveal lies."
 
 ### 8d. The anti-illusion checklist (for every drill)
 1. **Write the call before the reveal.** Commit first, so hindsight can't rewrite what you "knew".

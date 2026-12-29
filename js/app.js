@@ -158,18 +158,32 @@ function setReadProgress(on) {
   }
 }
 
+const AREA_ART = {
+  spot: "./media/spt-01.webp",
+  people: "./media/spt-09.webp",
+  numbers: "./media/spt-13.webp",
+  systems: "./media/spt-05.webp",
+  everyday: "./media/extra-evd-06-cafe.webp",
+  signals: "./media/extra-sig-04-cobbler-bench.webp",
+};
+
 function areaCard(area, wide = false) {
   const stats = accuracy(progress.entries, area, 20);
   const level = progress.current_level[area] || 1;
   const detail = stats.total
     ? `Level ${level} · ${percent(stats.rate)} of last ${stats.total}`
     : `Level ${level} · no reps yet`;
+  const art = el("img", {
+    class: "area-thumb",
+    src: AREA_ART[area],
+    alt: "",
+  });
   return el("button", {
     class: wide ? "area-card wide" : "area-card",
     type: "button",
     onClick: () => go(`#/play/${area}`),
   }, [
-    iconTile(area),
+    art,
     el("strong", { text: AREA_TITLE[area] }),
     el("span", { text: bank.areas[area] }),
     el("span", { text: detail }),
@@ -187,15 +201,16 @@ function viewHome() {
   const dayNum = calendarDay(progress.plan_started, today);
   const run = streak(progress.entries, today);
   const root = el("div", { class: "view stack" });
-  const hero = el("section", { class: "hero" });
-  hero.append(el("div", { class: "hero-wash" }));
-  const motif = el("div");
-  motif.innerHTML = HERO_MOTIF;
-  hero.append(motif.firstElementChild);
+  const hero = el("section", { class: "hero photo-hero" });
+  hero.append(el("img", {
+    class: "hero-photo",
+    src: "./media/extra-home-hardware.webp",
+    alt: "Streets hardware store, a traditional ironmonger shopfront.",
+  }));
   const copy = el("div", { class: "hero-copy" }, [
     el("p", { class: "kicker", text: "Pattern coach" }),
     el("h1", { class: "display", text: "See the pattern." }),
-    el("p", { class: "lede", text: "Five minutes. Look, call, reveal. Train your eye to tell a real pattern from noise." }),
+    el("p", { class: "lede", text: "Five minutes. Look, call, reveal." }),
   ]);
   if (run > 0) copy.append(el("p", {}, [el("span", { class: "pill", text: `${run}-day streak` })]));
   copy.append(el("div", { class: "hero-actions" }, [
@@ -205,37 +220,50 @@ function viewHome() {
       text: "Spot It",
       onClick: () => go("#/play/spot"),
     }),
-    el("p", { class: "muted", text: "Progress stays on this phone." }),
   ]));
   hero.append(copy);
+  hero.append(el("p", { class: "credit" }, [
+    "Peter Facey · ",
+  ]));
+  const homeCredit = hero.querySelector(".credit");
+  const licence = document.createElement("a");
+  licence.href = "https://creativecommons.org/licenses/by-sa/2.0";
+  licence.target = "_blank";
+  licence.rel = "noopener noreferrer";
+  licence.textContent = "CC BY-SA 2.0";
+  homeCredit.append(licence);
+  homeCredit.append(" · ");
+  const source = document.createElement("a");
+  source.href = "https://commons.wikimedia.org/wiki/File:Streets_hardware_store,_Brockenhurst_-_geograph.org.uk_-_170729.jpg";
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = "source";
+  homeCredit.append(source);
   root.append(hero);
 
   if (!progress.plan_started) {
-    root.append(el("section", { class: "card" }, [
-      el("p", { class: "point" }, [
-        el("strong", { text: "The point:" }),
-        " pick your order, then it's five minutes a day. Two minutes to set up.",
-      ]),
-      el("p", { text: "Default: Spot It → people → numbers and data → systems and events → everyday patterns → hidden signals." }),
-      el("div", { class: "stack-btns" }, [
-        el("button", {
-          class: "btn btn-primary",
-          type: "button",
-          text: "Take the baseline",
-          onClick: () => go("#/play/baseline"),
-        }),
-        el("button", {
-          class: "btn btn-secondary",
-          type: "button",
-          text: "Start day 1",
-          onClick: () => {
-            progress.plan_started = londonToday();
-            saveProgress(progress);
-            go("#/play/day/1");
-          },
-        }),
-      ]),
+    const plan = el("details", { class: "card fold" });
+    plan.append(el("summary", { text: "Start the 30-day plan" }));
+    plan.append(el("p", { text: "Pick your order, then five minutes a day." }));
+    plan.append(el("div", { class: "stack-btns" }, [
+      el("button", {
+        class: "btn btn-secondary",
+        type: "button",
+        text: "Take the baseline",
+        onClick: () => go("#/play/baseline"),
+      }),
+      el("button", {
+        class: "btn btn-primary",
+        type: "button",
+        text: "Start day 1",
+        onClick: () => {
+          progress.plan_started = londonToday();
+          saveProgress(progress);
+          go("#/play/day/1");
+        },
+      }),
     ]));
+    root.append(plan);
   } else if (dayNum > 30) {
     root.append(el("section", { class: "card" }, [
       el("p", { class: "kicker", text: "After day 30" }),
@@ -258,7 +286,8 @@ function viewHome() {
     ]));
   }
 
-  const rules = el("section", { class: "card stack" });
+  const rules = el("details", { class: "card fold" });
+  rules.append(el("summary", { text: "How to use the drills" }));
   for (const rule of bank.rules) rules.append(el("p", { class: "honesty", text: rule }));
   root.append(rules);
 
@@ -268,7 +297,7 @@ function viewHome() {
     type: "button",
     onClick: () => go("#/play/spot"),
   }, [
-    iconTile("spot"),
+    el("img", { class: "area-thumb wide-thumb", src: "./media/spt-06.webp", alt: "" }),
     el("strong", { text: "Spot It" }),
     el("span", { text: "Look at the scene. Tap what is worth a second look." }),
   ]));
@@ -380,11 +409,12 @@ function viewPicker() {
   ]));
   appendAreaCards(grid);
   root.append(grid);
-  root.append(el("section", { class: "card stack" }, [
-    el("p", { class: "honesty", text: PEOPLE_RULE }),
-    el("button", { class: "btn btn-secondary", type: "button", text: "Take the baseline", onClick: () => go("#/play/baseline") }),
-    el("button", { class: "btn btn-ghost", type: "button", text: "Redo misses", onClick: () => go("#/play/misses") }),
-  ]));
+  const extras = el("details", { class: "card fold" });
+  extras.append(el("summary", { text: "Baseline and misses" }));
+  extras.append(el("p", { class: "honesty", text: PEOPLE_RULE }));
+  extras.append(el("button", { class: "btn btn-secondary", type: "button", text: "Take the baseline", onClick: () => go("#/play/baseline") }));
+  extras.append(el("button", { class: "btn btn-ghost", type: "button", text: "Redo misses", onClick: () => go("#/play/misses") }));
+  root.append(extras);
   return root;
 }
 
@@ -740,7 +770,7 @@ function viewMore() {
   const links = [
     ["The science", "#/doc/science", "Why the drills work."],
     ["30-day plan", "#/plan", "One short drill a day."],
-    ["Courses", "#/doc/courses", "What to start with. Nothing gets bought without Cyrus's OK."],
+    ["Courses", "#/doc/courses", "What to start with. Nothing gets bought without your OK."],
     ["Repos", "#/doc/repos", "Open-source building blocks."],
     ["Social", "#/doc/social", "Community colour, not proof."],
     ["Drill types", "#/doc/drills", "Spot It and the other areas."],

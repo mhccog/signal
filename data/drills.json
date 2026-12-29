@@ -11,14 +11,13 @@
     "signals": "Out-of-the-ordinary signals (what most people walk past)"
   },
   "levels": {
-    "1": "clear, textbook examples",
-    "2": "mixed types, some look-alikes",
-    "3": "noisy, partial or ambiguous, including trick or 'nothing here' cases"
+    "1": "Level 1",
+    "2": "Level 2",
+    "3": "Level 3"
   },
   "rules": [
     "People drills are guesses to check, never lie detection.",
-    "A single clue about a person or a business is a guess to check, not proof.",
-    "Nothing gets bought without Cyrus's OK."
+    "Nothing gets bought without your OK."
   ],
   "counts": {
     "people": 8,
@@ -34,10 +33,10 @@
       "area": "people",
       "level": 1,
       "format": "short_answer",
-      "prompt": "Look first. What do you need before you read this person?",
+      "prompt": "You are about to read the person shown. What do you need before you read them?",
       "answer": "Their baseline: how they normally look, sound and move when relaxed.",
       "explanation": "A cue only means something as a change from that person's own normal. The same crossed arms might be comfort for one person and a cold room for another, so without a baseline you're comparing them with a stereotype, not with themselves.",
-      "source": "Soma science notes for Read the Room (/workspace/soma/science-notes-for-read-the-room.md): 'Baseline first · clusters of 3+ · context'.",
+      "source": "Soma science notes for Read the Room: 'Baseline first · clusters of 3+ · context'.",
       "note": "People drills are guesses to check, never lie detection.",
       "drill_type": "P1 Baseline snapshot"
     },
@@ -46,7 +45,7 @@
       "area": "people",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "Untrained lie calls: how often were they right?",
+      "prompt": "In a 2006 review of 206 studies, how often did untrained people correctly judge a lie or the truth?",
       "choices": [
         "A) About 75%",
         "B) About 54%",
@@ -64,7 +63,7 @@
       "area": "people",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "Which check is the most reliable here?",
+      "prompt": "Which check is the most reliable way to judge whether someone is lying?",
       "choices": [
         "A) Watching for gaze aversion (looking away)",
         "B) Watching for fidgeting or touching the face",
@@ -82,7 +81,7 @@
       "area": "people",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "Which cluster is the strongest sign of engagement?",
+      "prompt": "You are chatting with a new contact. Which set of observations is the strongest sign they are engaged?",
       "choices": [
         "A) Body and feet turned towards you, they build on what you said, and they ask a follow-up question",
         "B) They crossed their arms once",
@@ -100,7 +99,7 @@
       "area": "people",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "They were chatty, then this. Best next step?",
+      "prompt": "A colleague was chatty all morning, then went quiet with short answers after redundancies were mentioned. Best next step?",
       "choices": [
         "A) Decide they are hiding something",
         "B) Notice the shift, hold a few possible reasons, and later ask a kind, open question such as 'How are you feeling about the news?'",
@@ -117,7 +116,7 @@
       "area": "people",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Arms crossed. Two ordinary reasons, and what else you'd look for.",
+      "prompt": "The person you are talking to crosses their arms. Give two ordinary reasons, and what else you would look for.",
       "answer": "Any two non-emotional or ordinary reasons, e.g. they're cold, the arms are comfortable or resting, habit, holding a drink or bag awkwardly, or listening closely. Look for a cluster of changes from their baseline, the context, and timing.",
       "explanation": "One cue has many possible causes, so a single gesture can't carry a fixed meaning. Checking the baseline, looking for several cues that agree, and considering the setting stops you over-reading.",
       "source": "Read the Room caveat: 'Baseline first · clusters of 3+ · context' (Soma notes).",
@@ -129,7 +128,7 @@
       "area": "people",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "Video call, after the budget question. Most careful reading?",
+      "prompt": "On a video call, their answers get shorter and they look away after you ask about budget. Most careful reading?",
       "choices": [
         "A) They're lying about the budget",
         "B) They're bored of you",
@@ -146,10 +145,10 @@
       "area": "people",
       "level": 3,
       "format": "short_answer",
-      "prompt": "What did you notice, what did you assume, and one warm opener?",
-      "answer": "Example opener: 'Hi, I'm Cyrus. How are you finding the event so far?' Noticed: standing alone at the edge, checking phone, glancing at groups. Assumed (a guess): they might welcome someone to talk to, or they might just be waiting for someone or taking a break.",
+      "prompt": "At a networking event, someone stands alone at the edge, checks their phone, and glances at groups. What did you notice, what did you assume, and one warm opener?",
+      "answer": "Example opener: 'Hi, how are you finding the event so far?' Noticed: standing alone at the edge, checking phone, glancing at groups. Assumed (a guess): they might welcome someone to talk to, or they might just be waiting for someone or taking a break.",
       "explanation": "Separating what you saw from what you assumed keeps the read a hypothesis. A light, open question gives the other person an easy way in or out, which fits leading with warmth and a calm single ask.",
-      "source": "Cyrus's 'Who I'm Becoming' principles (warmth, curiosity, calm single asks).",
+      "source": "Who I'm Becoming principles (warmth, curiosity, calm single asks).",
       "note": "People drills are guesses to check, never lie detection.",
       "drill_type": "P5 Networking debrief"
     },
@@ -158,7 +157,7 @@
       "area": "numbers",
       "level": 1,
       "format": "short_answer",
-      "prompt": "What comes next, and what's the rule?",
+      "prompt": "What comes next, and what is the rule? The sequence is on the picture.",
       "answer": "33. Rule: double the number and subtract 1 (17 × 2 − 1 = 33). The gaps also double each time: +1, +2, +4, +8, so next +16.",
       "explanation": "Looking at the differences between terms often reveals the rule faster than looking at the terms. Always state the rule as well as the number, because more than one rule can fit a short sequence.",
       "drill_type": "N1 What comes next?"
@@ -175,49 +174,50 @@
       "hotspots": [
         {
           "id": "4",
-          "x": 8,
-          "y": 28,
-          "w": 16,
-          "h": 36
+          "x": 6.9,
+          "y": 28.6,
+          "w": 15.0,
+          "h": 38.1
         },
         {
           "id": "9",
-          "x": 26,
-          "y": 28,
-          "w": 16,
-          "h": 36
+          "x": 25.0,
+          "y": 28.6,
+          "w": 15.0,
+          "h": 38.1
         },
         {
           "id": "16",
-          "x": 44,
-          "y": 28,
-          "w": 16,
-          "h": 36
+          "x": 43.1,
+          "y": 28.6,
+          "w": 15.0,
+          "h": 38.1
         },
         {
           "id": "25",
-          "x": 62,
-          "y": 28,
-          "w": 16,
-          "h": 36
+          "x": 61.3,
+          "y": 28.6,
+          "w": 15.0,
+          "h": 38.1
         },
         {
           "id": "30",
-          "x": 80,
-          "y": 28,
-          "w": 16,
-          "h": 36
+          "x": 79.4,
+          "y": 28.6,
+          "w": 15.0,
+          "h": 38.1
         }
       ],
       "visual": "created",
-      "answer_text": "30. The others are perfect squares: 2², 3², 4², 5²."
+      "answer_text": "30. The others are perfect squares: 2², 3², 4², 5².",
+      "nothing": false
     },
     {
       "id": "NUM-03",
       "area": "numbers",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "£100 → £150, then 50% off. Final price?",
+      "prompt": "A price rises from £100 to £150, then falls 50% from £150. What is the final price?",
       "choices": [
         "A) £100",
         "B) £75",
@@ -233,7 +233,7 @@
       "area": "numbers",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "Inflation 2.0% then 3.0%. It rose by…",
+      "prompt": "UK inflation was 2.0% one year and 3.0% the next. Inflation rose by…",
       "choices": [
         "A) 1%, and that's the same as 1 percentage point",
         "B) 1 percentage point (a 50% relative increase)",
@@ -250,7 +250,7 @@
       "area": "numbers",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Describe the pattern. Did prices fall in 2023?",
+      "prompt": "UK CPI inflation: 2019 1.8%, 2020 0.9%, 2021 2.6%, 2022 9.1%, 2023 7.3%, 2024 2.5%, 2025 3.4%. Describe the pattern. Did prices fall in 2023?",
       "answer": "Inflation was low until 2021, jumped sharply in 2022, then fell back in 2023 and 2024, with a small rise in 2025. No: in 2023 prices still rose, just more slowly (7.3% instead of 9.1%).",
       "explanation": "Falling inflation (disinflation) means prices are rising more slowly, not that prices are going down. Spotting the difference between a level, a rate and a change in the rate is a core numbers pattern.",
       "source": "ONS CPI annual rate, series D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
@@ -260,40 +260,17 @@
       "id": "NUM-06",
       "area": "numbers",
       "level": 2,
-      "format": "hotspot",
-      "prompt": "Tap what is going on with this chart.",
+      "format": "multiple_choice",
+      "prompt": "Two scores, 81% and 84%. What is going on with this chart?",
       "choices": [
         "A) Nothing; the bars show the true proportions",
         "B) The axis doesn't start at zero, which exaggerates the difference",
         "C) The chart must be using fake data",
         "D) Bar charts can't show percentages"
       ],
-      "answer": "axis",
+      "answer": "B",
       "explanation": "Starting the axis above zero magnifies small differences, so the picture looks dramatic while the real gap is only 3 percentage points. Always check where the axis starts before trusting the visual impression.",
       "drill_type": "N5 Chart lie-detector",
-      "hotspots": [
-        {
-          "id": "axis",
-          "x": 4,
-          "y": 8,
-          "w": 18,
-          "h": 78
-        },
-        {
-          "id": "bar-a",
-          "x": 28,
-          "y": 58,
-          "w": 20,
-          "h": 28
-        },
-        {
-          "id": "bar-b",
-          "x": 56,
-          "y": 18,
-          "w": 20,
-          "h": 68
-        }
-      ],
       "visual": "created",
       "answer_text": "The axis doesn't start at zero, which exaggerates the difference."
     },
@@ -302,7 +279,7 @@
       "area": "numbers",
       "level": 3,
       "format": "short_answer",
-      "prompt": "Who wins each case type, and who wins overall?",
+      "prompt": "Hospital A: routine 90%, serious 70%, overall 84%. Hospital B: routine 95%, serious 75%, overall 79%. Who wins each case type, and who wins overall?",
       "answer": "Hospital B is better in both routine cases (95% vs 90%) and serious cases (75% vs 70%), but Hospital A has the better overall rate: 1,180/1,400 ≈ 84% vs 790/1,000 = 79%.",
       "explanation": "This is Simpson's paradox: the combined result reverses because the two hospitals treat very different mixes of cases, and A handles mostly easier routine cases. Always check whether groups being compared are alike before trusting a total.",
       "source": "Simpson's paradox overview: https://en.wikipedia.org/wiki/Simpson%27s_paradox (figures here are illustrative, not real hospital data).",
@@ -313,7 +290,7 @@
       "area": "numbers",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "Ice cream and sunburn rise together. Best conclusion?",
+      "prompt": "Ice cream sales and sunburn cases rise and fall together. Best conclusion?",
       "choices": [
         "A) Ice cream causes sunburn",
         "B) Sunburn causes ice cream sales",
@@ -330,35 +307,78 @@
       "area": "numbers",
       "level": 3,
       "format": "hotspot",
-      "prompt": "Tap the outlier.",
+      "prompt": "Daily coffees: 48, 52, 50, 47, 51, 95, 49, 53. Tap the outlier.",
       "answer": "95",
       "explanation": "An outlier is a value far from the usual spread; here the others cluster between 47 and 53. Before explaining it, check whether it's real, because the cause decides whether to act on it or correct it.",
       "drill_type": "N4 Spot the outlier",
       "hotspots": [
         {
-          "id": "cluster",
-          "x": 8,
-          "y": 48,
-          "w": 62,
-          "h": 28
+          "id": "48",
+          "x": 9.4,
+          "y": 63.1,
+          "w": 8.8,
+          "h": 16.7
+        },
+        {
+          "id": "52",
+          "x": 19.4,
+          "y": 59.5,
+          "w": 8.8,
+          "h": 16.7
+        },
+        {
+          "id": "50",
+          "x": 29.4,
+          "y": 61.3,
+          "w": 8.8,
+          "h": 16.7
+        },
+        {
+          "id": "47",
+          "x": 39.4,
+          "y": 64.0,
+          "w": 8.8,
+          "h": 16.7
+        },
+        {
+          "id": "51",
+          "x": 49.4,
+          "y": 60.4,
+          "w": 8.8,
+          "h": 16.7
         },
         {
           "id": "95",
-          "x": 68,
-          "y": 12,
-          "w": 18,
-          "h": 28
+          "x": 59.4,
+          "y": 21.1,
+          "w": 8.8,
+          "h": 16.7
+        },
+        {
+          "id": "49",
+          "x": 69.4,
+          "y": 62.2,
+          "w": 8.8,
+          "h": 16.7
+        },
+        {
+          "id": "53",
+          "x": 79.4,
+          "y": 58.6,
+          "w": 8.8,
+          "h": 16.7
         }
       ],
       "visual": "created",
-      "answer_text": "95. Possible explanations: a real event (a nearby festival or office order) or a data error (e.g. a double entry or typo)."
+      "answer_text": "95. Possible explanations: a real event (a nearby festival or office order) or a data error (e.g. a double entry or typo).",
+      "nothing": false
     },
     {
       "id": "SYS-01",
       "area": "systems",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "Café popular → queues → some leave. What kind of loop?",
+      "prompt": "A café becomes popular, queues get longer, then some customers stop coming. What kind of loop is this?",
       "choices": [
         "A) Reinforcing loop",
         "B) Balancing loop",
@@ -375,7 +395,7 @@
       "area": "systems",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "Savings in, interest up, more savers. What kind of loop?",
+      "prompt": "More savings bring more interest, which draws more savers. The reverse can empty a bank. What kind of loop is this?",
       "choices": [
         "A) Reinforcing loop",
         "B) Balancing loop",
@@ -384,7 +404,7 @@
       ],
       "answer": "A",
       "explanation": "A reinforcing loop amplifies change in the same direction, which can drive growth (compound interest) or collapse (a bank run). Spotting which way a loop pushes tells you whether a system will settle or run away.",
-      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/ ; Bedrock framework (/workspace/bedrock/framework.md), Layer A question 5.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/ ; Bedrock framework, Layer A question 5.",
       "drill_type": "S1 Find the loop"
     },
     {
@@ -392,7 +412,7 @@
       "area": "systems",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "Shower cold, then too hot. Which systems idea?",
+      "prompt": "The shower feels cold, you turn it hotter, and moments later it is too hot. Which systems idea explains the overshoot?",
       "choices": [
         "A) Reinforcing loop only",
         "B) No feedback",
@@ -409,7 +429,7 @@
       "area": "systems",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Thermostat, compound interest, applause. Balancing or reinforcing?",
+      "prompt": "Classify each loop: a thermostat, bank interest on savings, and applause that draws more applause.",
       "answer": "(1) Balancing. (2) Reinforcing. (3) Reinforcing.",
       "explanation": "Balancing loops counteract change to hold a target, like a thermostat. Reinforcing loops feed on themselves, making growth or decline speed up. The same two loop types appear across money, biology and crowds.",
       "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
@@ -420,7 +440,7 @@
       "area": "systems",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Describe the cycle. Two possible reasons for the 2022 jump.",
+      "prompt": "Inflation jumped, then moved back toward the 2% target. What kind of pattern is this?",
       "answer": "Low and stable inflation, then a sharp rise peaking in 2022, then a fall back towards (but still above) target by 2024–2025. Possible explanations include energy and commodity price shocks, supply-chain disruption after the pandemic, strong demand, or currency moves. A good answer lists more than one and says what evidence would tell them apart.",
       "explanation": "Economic cycles often show a build-up, a peak and a slow return. Listing competing explanations before choosing one protects against picking the story you already believe.",
       "source": "ONS CPI annual rate D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23 ; Bank of England 2% target: https://www.bankofengland.co.uk/monetary-policy/inflation",
@@ -431,7 +451,7 @@
       "area": "systems",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "Sales fell. Which question best tells the explanations apart?",
+      "prompt": "A shop's sales fell. Season, a new rival, or a price rise: what would you ask to tell them apart?",
       "choices": [
         "A) Which explanation sounds most likely to me?",
         "B) Did sales also fall in the same month last year, and what happened to competitors' prices and footfall?",
@@ -448,7 +468,7 @@
       "area": "systems",
       "level": 3,
       "format": "short_answer",
-      "prompt": "New road, then congestion returns. What pattern, what loop?",
+      "prompt": "A new road makes the trip easier, more cars come, and congestion returns. What pattern is this?",
       "answer": "It's an unintended consequence (sometimes called induced demand): the fix eases the problem briefly, then a reinforcing response (more driving, more development) fills the new capacity, while the balancing effect of congestion weakens. A good answer names the delay too.",
       "explanation": "In systems, fixes can be absorbed by feedback loops, so the original problem returns or moves elsewhere. Looking for who responds to a change, and how long they take, helps predict this.",
       "source": "Systems idea of policy resistance / fixes that fail: Donella Meadows, https://donellameadows.org/systems-thinking-resources/ (example described generically).",
@@ -459,7 +479,7 @@
       "area": "systems",
       "level": 3,
       "format": "short_answer",
-      "prompt": "Same shape in another field? Name the stretch in the comparison.",
+      "prompt": "The same shape shows up in two different fields. What should you check before treating them as the same cause?",
       "answer": "Open answer. Example: a false breakout on a chart (price pokes past a level, then reverses) resembles a rumour that spreads fast then fades when facts arrive. Stretched if you assume both reverse for the same reason, or at the same speed.",
       "explanation": "Transferring patterns across fields is powerful, but analogies can mislead when the underlying causes differ. Always name the limit of the comparison.",
       "source": "Signal drills.md S2 · Same pattern, different field.",
@@ -470,7 +490,7 @@
       "area": "everyday",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "He's paid a bonus for extra repairs. What should you check first?",
+      "prompt": "A mechanic says you need a repair. If you say yes, the repair is sold and a bonus is paid. Who gains, and what should you check?",
       "choices": [
         "A) Whether he seems friendly and confident",
         "B) Who gains if you say yes, and whether a second opinion agrees",
@@ -488,7 +508,7 @@
       "area": "everyday",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "£60 already spent. Clearest way to decide?",
+      "prompt": "You paid £60 for a course you now find dull. A friend says finish it or the £60 is wasted. Clearest way to decide?",
       "choices": [
         "A) Finish it, because you've already paid",
         "B) Ask whether the remaining hours are worth it from today, ignoring the £60",
@@ -505,7 +525,7 @@
       "area": "everyday",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "Same yoghurt, two labels. Why might Label 1 appeal more?",
+      "prompt": "The same yoghurt is labelled \"90% fat free\" and \"Contains 10% fat\". Why might the first label appeal more?",
       "choices": [
         "A) Label 1 means less fat than Label 2",
         "B) Label 1 frames the same fact as a gain, and wording changes how a choice feels (framing)",
@@ -522,7 +542,7 @@
       "area": "everyday",
       "level": 2,
       "format": "short_answer",
-      "prompt": "A 'top pick' mark. Roughly what chance it's exceptional, and what's the trap?",
+      "prompt": "1,000 businesses, 10 truly exceptional. A guide marks 8 of those, and also wrongly marks 99 ordinary ones. A \"top pick\": roughly what chance it is exceptional, and what is the trap?",
       "answer": "About 8 in 107, roughly 7%. The trap is judging by how reliable the guide sounds and ignoring how rare exceptional businesses are (base-rate neglect).",
       "explanation": "Start from how common the thing is (**base rate**). About 8 exceptional businesses get marked, plus 99 ordinary ones, so about 8 of 107 \"top picks\" are exceptional. A label can be right most of the time on exceptional cases and still be wrong most of the time when it appears. Kahneman and Tversky (1973) showed people often underweight base rates.",
       "source": "Kahneman, D. & Tversky, A. (1973). On the psychology of prediction. Psychological Review 80(4), 237–251. https://doi.org/10.1037/h0034747 . All figures are made up for practice.",
@@ -534,7 +554,7 @@
       "area": "everyday",
       "level": 2,
       "format": "short_answer",
-      "prompt": "You ask: \"Are you thinking of selling?\" She replies: \"Have you seen the new bakery?\" What did you notice, and one fair follow-up?",
+      "prompt": "You ask a shop owner if they are thinking of selling. They reply: \"Have you seen the new bakery?\" What did you notice, and one fair follow-up?",
       "answer": "She didn't answer the question; she changed the subject. One possibility is that the topic is sensitive, but she may just be busy or distracted. A fair follow-up: \"No pressure at all. I was only curious how long you've been here.\"",
       "explanation": "The meaning under what someone says or skips (**subtext**) often sits in the question they avoid. An avoided question is a cue to note, not a verdict. It could mean discomfort, privacy, or simply distraction. Notice it, don't push, and offer an easy way back in.",
       "source": "Illustrative scenario. Reads are hypotheses to check, in line with the baseline, cluster and context approach used by Read the Room.",
@@ -546,18 +566,23 @@
       "area": "everyday",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Ten minutes in the café. What's the pattern, and why notice it?",
+      "prompt": "In ten minutes at this café: oat milk refused three times, two people leave because the card machine is down, and the lunch deal has ended. What is the pattern, and why notice it?",
       "answer": "Repeated small hassles (friction points) show needs the café isn't meeting: oat milk, card payment, and a known lunch deal. Each one is a clue to an unmet need, worth checking before assuming it's an opportunity.",
       "explanation": "Where people struggle or give up, there's often a need nobody is serving (**friction point**). One complaint is noise. The same hassle repeating is a pattern. Ask the owner or customers whether it really bothers them before treating it as a business idea.",
       "source": "Illustrative scenario. No external figures used.",
-      "drill_type": "E6 Friction points and unmet needs"
+      "drill_type": "E6 Friction points and unmet needs",
+      "image": {
+        "src": "./media/extra-evd-06-cafe.webp",
+        "alt": "A busy independent café, with customers at the counter and others seated."
+      },
+      "visual": "created"
     },
     {
       "id": "EVD-07",
       "area": "everyday",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "\"£40 off, collect today, another buyer at 6.\" Most worth noticing?",
+      "prompt": "A bike buyer offers £40 less, cash today, and says they have another bike to see at 6. It is 4pm. What is most worth noticing?",
       "choices": [
         "A) He's keen, so he's probably the best buyer",
         "B) The deadline and rival buyer create time pressure, which may be real or a tactic, so slow down and compare",
@@ -574,7 +599,7 @@
       "area": "everyday",
       "level": 3,
       "format": "short_answer",
-      "prompt": "Best week after one photo, then back near usual. Other explanation? What to check?",
+      "prompt": "A café's best week follows one new photo, then the next weeks sit near the usual level. What else could explain it, and what would you check?",
       "answer": "An extreme week is often followed by more ordinary ones (regression to the mean), whatever you do next. Check several weeks before and after, and whether anything else changed, like weather, a local event or a holiday.",
       "explanation": "After an unusually high or low result, the next one tends to be closer to average (**regression to the mean**). Kahneman described flight instructors who thought praise backfired and criticism worked, when extreme performances were simply drifting back towards normal. One great week after a change doesn't prove the change worked.",
       "source": "Kahneman, D. (2011). Thinking, Fast and Slow. Regression to the mean and the flight-instructor story (see https://en.wikipedia.org/wiki/Regression_toward_the_mean). Scenario and figures are illustrative.",
@@ -585,7 +610,7 @@
       "area": "signals",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "The dog didn't bark. Why was that curious?",
+      "prompt": "In Silver Blaze, a guard dog did not bark when the horse was taken at night. Why was that curious?",
       "choices": [
         "A) The dog was ill",
         "B) A silent dog suggested the horse was taken by someone the dog knew",
@@ -602,7 +627,7 @@
       "area": "signals",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "Wald studied returning bombers. Which planes was the insight about?",
+      "prompt": "Wald studied bullet holes on bombers that came back. Which planes was the insight about?",
       "choices": [
         "A) The planes that came back with the most damage",
         "B) The planes that were shot down and never came back, so their damage couldn't be seen",
@@ -619,7 +644,7 @@
       "area": "signals",
       "level": 2,
       "format": "short_answer",
-      "prompt": "\"Had it for years.\" Which details don't line up, and one innocent explanation?",
+      "prompt": "Someone says they have had the car for years, then drops ash on a spotless seat with a dealer tag still hanging. Which details do not line up, and one innocent explanation?",
       "answer": "He says the car is his and years old, yet it looks showroom-new, with a dealer tag, and he drops ash on the seat without a thought. Innocent explanation: he just had it valeted, or the dealer tag is a service reminder. Ask casually rather than assume.",
       "explanation": "Two ordinary facts that clash (**contradiction**) are worth a second look. Gary Klein describes a young police officer who saw his partner flick ash onto the seat of a brand new car and realised it was stolen. A mismatch is a prompt to ask, not proof of anything.",
       "source": "Klein, G. (2015). Seeing What Others Don't: The Remarkable Ways We Gain Insights. PublicAffairs. Scenario is illustrative.",
@@ -631,29 +656,46 @@
       "area": "signals",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Three small changes in six weeks. Possible pattern, and what to check?",
+      "prompt": "On a street you know: the shoe repair shop has a stock-clearance sign, the unit next door is for lease, and a coffee van now parks outside on weekdays. Possible pattern, and what to check?",
       "answer": "Possible early signs of a shift (weak signals): a business winding down, a unit changing hands, and new trade moving in. Check by asking the shop owner or neighbours what's changing, and watch whether more units change over the next month.",
       "explanation": "Small, early hints of change (**weak signals**) show up before the change is obvious. Igor Ansoff (1975) wrote about responding to weak signals to manage strategic surprise. Three hints pointing the same way are more interesting than one, but they can still be coincidence. Check before you conclude.",
       "source": "Ansoff, H. I. (1975). Managing strategic surprise by response to weak signals. California Management Review 18(2). https://doi.org/10.2307/41164635 . Scenario is illustrative.",
-      "drill_type": "G4 Weak early signals"
+      "drill_type": "G4 Weak early signals",
+      "image": {
+        "src": "./media/extra-sig-04-cobbler-shop.webp",
+        "alt": "The Cobblers Bench shopfront on a street in Melksham."
+      },
+      "visual": "photo",
+      "photo": {
+        "src": "./media/extra-sig-04-cobbler-shop.webp",
+        "author": "Jaggery",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Cobblers_Bench_in_Melksham_-_geograph.org.uk_-_4231579.jpg"
+      }
     },
     {
       "id": "SIG-05",
       "area": "signals",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Two framers, a week apart. What's the pattern, and what could you do?",
+      "prompt": "One framer has loyal customers and no successor. Another is skilled but cannot find clients or a workshop. What is the pattern, and what could you do?",
       "answer": "Two separate people hold opposite halves of the same problem: one has loyal clients and a workshop but no successor, the other has skill but no clients or workshop. The gap between them (a structural hole) is a bridge a connector could offer to build, by asking each if they'd like an introduction.",
       "explanation": "Look for two sides that each have what the other lacks (**structural hole**). Ronald Burt describes a structural hole as a gap between people with complementary information or resources. This is the heart of connecting people who don't know they need each other. Offer the introduction; don't assume either side wants it.",
-      "source": "Burt, R. S. Structural holes: a gap between two individuals who have complementary sources of information (see https://en.wikipedia.org/wiki/Structural_holes). Scenario is illustrative and reflects Cyrus's retiring-founder idea.",
-      "drill_type": "G5 Connector and bridge patterns"
+      "source": "Burt, R. S. Structural holes: a gap between two individuals who have complementary sources of information (see https://en.wikipedia.org/wiki/Structural_holes). Scenario is illustrative and reflects a retiring-founder connector idea.",
+      "drill_type": "G5 Connector and bridge patterns",
+      "image": {
+        "src": "./media/extra-sig-05-framing.webp",
+        "alt": "A picture-framing workshop with frames, mouldings and a press."
+      },
+      "visual": "created"
     },
     {
       "id": "SIG-06",
       "area": "signals",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "Free Saturday table, keep what you sell. Which description fits?",
+      "prompt": "A bookshop offers you a free Saturday table to sell old maps. Your only cost is a day of your time. Which description fits?",
       "choices": [
         "A) High risk, because anything free is suspicious",
         "B) Small, limited downside with a larger possible upside (asymmetry)",
@@ -663,14 +705,19 @@
       "answer": "B",
       "explanation": "Compare the most you can lose with the most you could gain (**asymmetry**). Here the downside is capped at a day of your time, while the upside includes sales, contacts and learning what sells. That doesn't make it a sure win. Check the details, like who handles payment and whether there's a hidden fee.",
       "source": "Illustrative scenario. No external figures used.",
-      "drill_type": "G6 Asymmetric risk and upside"
+      "drill_type": "G6 Asymmetric risk and upside",
+      "image": {
+        "src": "./media/extra-sig-06-bookshop.webp",
+        "alt": "The inside of a small bookshop, with shelves, a table and an armchair."
+      },
+      "visual": "created"
     },
     {
       "id": "SIG-07",
       "area": "signals",
       "level": 3,
       "format": "short_answer",
-      "prompt": "\"90% who followed this routine now run profitable stalls.\" What's missing?",
+      "prompt": "\"90% of people who followed this trader's morning routine now run profitable stalls.\" What is missing?",
       "answer": "The people who followed the same routine and failed or quit (survivorship bias). You'd want to know how many started, how many are still trading, and whether stalls without that routine did just as well.",
       "explanation": "Success stories only show the survivors. Looking only at those who made it (**survivorship bias**) can make a routine look like the cause of success. Wald's work on bombers that returned is the classic case of the missing data mattering. Ask \"where are the ones who didn't make it?\"",
       "source": "Wald, A. (1943), Statistical Research Group, Columbia University; CNA reprint: https://www.cna.org/analyses/1980/a-method-of-estimating-plane-vulnerability ; https://en.wikipedia.org/wiki/Survivorship_bias . The claim quoted is made up for practice.",
@@ -682,7 +729,7 @@
       "area": "signals",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "3 December, no Christmas list. Best first response?",
+      "prompt": "For five Decembers a bakery put a Christmas orders list in the window by 1 December. On 3 December this year there is no list. Best first response?",
       "choices": [
         "A) Conclude the bakery is closing down",
         "B) Note the missing list as a question, then look for other changes before deciding what it means",
@@ -700,774 +747,662 @@
       "area": "spot",
       "level": 1,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "step",
-      "scene": "worn-step",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The shallow dip worn into the middle of the step.",
+      "explanation": "The middle of the step is hollowed and smoother than the edges, which is what repeated footsteps tend to do. It suggests the doorway has been used for a long time, though stone can also wear unevenly for other reasons.",
+      "pattern": "Signs of wear and use",
+      "spot_in_life": "On a shop threshold, look for a dip or shine in the middle of the step.",
+      "drill_type": "Signs of wear and use",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-01.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "step",
-          "x": 32,
-          "y": 72,
-          "w": 18,
-          "h": 12
-        },
-        {
-          "id": "sign",
-          "x": 22,
-          "y": 24,
-          "w": 40,
-          "h": 12
-        },
-        {
-          "id": "bin",
-          "x": 82,
-          "y": 60,
-          "w": 10,
-          "h": 14
+          "id": "clue",
+          "x": 36,
+          "y": 66,
+          "w": 30,
+          "h": 22
         }
       ],
-      "explanation": "A hollow worn into a step is a sign of repeated use. You can spot the same wear on a shop threshold or a church door.",
-      "answer_text": "The worn dip in the step.",
-      "drill_type": "T1 Signs of wear"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-02",
       "area": "spot",
       "level": 1,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "gap",
-      "scene": "shadow-board",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The empty hook, with the outline of a shoe last drawn on the wall behind it.",
+      "explanation": "One hook is empty, and a faint outline on the wall shows a last used to hang there. A missing tool can mean it is in use, lent out, or gone, so it is a question rather than a conclusion.",
+      "pattern": "Absence of something expected",
+      "spot_in_life": "In a workshop, an empty hook or a pale outline on a wall is worth a second look.",
+      "drill_type": "Absence of something expected",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-02.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "gap",
-          "x": 10,
-          "y": 48,
-          "w": 16,
-          "h": 16
-        },
-        {
-          "id": "hammer",
-          "x": 8,
-          "y": 16,
-          "w": 12,
-          "h": 32
-        },
-        {
-          "id": "bench",
-          "x": 10,
-          "y": 76,
-          "w": 46,
-          "h": 16
+          "id": "clue",
+          "x": 42,
+          "y": 10,
+          "w": 15,
+          "h": 34
         }
       ],
-      "explanation": "An empty outline on a shadow board is an absence of something expected. Look for the same gap on a workshop wall or a kitchen rail.",
-      "answer_text": "The empty tool outline.",
-      "drill_type": "T2 Absence of the expected"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-03",
       "area": "spot",
       "level": 1,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "was-now",
-      "scene": "menu-frame",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The medium at £4.40 sits only 20p below the large at £4.60, while the small is £2.60.",
+      "explanation": "When the middle size costs almost as much as the largest, the large can look like the obvious buy. That is a common framing pattern, though the shop may simply have priced by cup cost.",
+      "pattern": "Pricing and menu framing",
+      "spot_in_life": "When three sizes are lined up, compare the gaps between the prices, not just the prices.",
+      "drill_type": "Pricing and menu framing",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-03.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "was-now",
-          "x": 54,
-          "y": 32,
-          "w": 38,
-          "h": 22
-        },
-        {
-          "id": "soup",
-          "x": 10,
-          "y": 26,
-          "w": 36,
-          "h": 12
-        },
-        {
-          "id": "tea",
-          "x": 10,
-          "y": 58,
-          "w": 36,
-          "h": 12
+          "id": "clue",
+          "x": 22,
+          "y": 60,
+          "w": 62,
+          "h": 18
         }
       ],
-      "explanation": "A 'was' price that matches the 'now' price is framing, not a real cut. Check the same trick on a café board or a shop ticket.",
-      "answer_text": "The was/now pie price that did not change.",
-      "drill_type": "T3 Pricing and menu framing"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-04",
       "area": "spot",
       "level": 1,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "mismatch",
-      "scene": "oat-mismatch",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": [
+        "clue",
+        "clue-2"
+      ],
+      "answer_text": "The clock shows 3:00 and the door is open with the lights on, but the sign on the door says CLOSED.",
+      "explanation": "The open door, lit interior and afternoon clock do not sit easily with a CLOSED sign. The sign might have been left up by mistake, or the clock may be wrong, so the mismatch is worth noticing without deciding why.",
+      "pattern": "Two details that don't match",
+      "spot_in_life": "If a shop looks open but says closed, or the other way round, notice both details before you assume.",
+      "drill_type": "Two details that don't match",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-04.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "mismatch",
+          "id": "clue",
+          "x": 34,
+          "y": 0,
+          "w": 32,
+          "h": 22
+        },
+        {
+          "id": "clue-2",
           "x": 54,
-          "y": 16,
-          "w": 38,
-          "h": 32
-        },
-        {
-          "id": "menu",
-          "x": 6,
-          "y": 10,
-          "w": 42,
-          "h": 48
-        },
-        {
-          "id": "cup",
-          "x": 18,
-          "y": 68,
-          "w": 16,
-          "h": 14
+          "y": 38,
+          "w": 12,
+          "h": 16
         }
       ],
-      "explanation": "The menu lists an oat latte, and the counter sign says there is no oat milk. Two details that don't match are worth a check, not a verdict.",
-      "answer_text": "The no-oat sign beside an oat latte on the menu.",
-      "drill_type": "T4 Two details that don't match"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-05",
       "area": "spot",
       "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "path",
-      "scene": "desire-path",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The bare diagonal track worn across the grass, cutting away from the paved paths.",
+      "explanation": "Feet have worn a shortcut across the lawn instead of following the paved route. A desire path often shows where the planned route is less convenient, though it can also be a one-off track.",
+      "pattern": "Desire paths and workarounds",
+      "spot_in_life": "On a green or verge, a bare line across the grass is a clue to where people prefer to walk.",
+      "drill_type": "Desire paths and workarounds",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-05.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "path",
-          "x": 18,
-          "y": 38,
-          "w": 42,
-          "h": 42
-        },
-        {
-          "id": "pave",
-          "x": 0,
-          "y": 78,
-          "w": 100,
-          "h": 16
-        },
-        {
-          "id": "shop",
-          "x": 64,
-          "y": 34,
-          "w": 32,
-          "h": 40
+          "id": "clue",
+          "x": 30,
+          "y": 28,
+          "w": 40,
+          "h": 58
         }
       ],
-      "explanation": "A worn shortcut across grass is a desire path: people making a workaround around the longer paved route. Look for the same line on a green or beside a car park.",
-      "answer_text": "The shortcut worn across the grass.",
-      "drill_type": "T5 Desire paths and workarounds"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-06",
       "area": "spot",
       "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "cluster",
-      "scene": "street-change",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The CLOSING DOWN sign in the window of W. J. Brown & Son, the shoe repairers.",
+      "explanation": "The shoe repair shop is advertising that it is closing down, while the bakery and florist beside it look as usual. A closing sign is a change worth noticing, but it does not by itself say why the shop is closing.",
+      "pattern": "Change on a UK high street",
+      "spot_in_life": "On a high street, a closing-down notice on one traditional shop is a change to check with the owner, not a story to invent.",
+      "drill_type": "Change on a UK high street",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-06.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "cluster",
-          "x": 4,
-          "y": 24,
-          "w": 92,
-          "h": 52
-        },
-        {
-          "id": "tree",
-          "x": 4,
+          "id": "clue",
+          "x": 40,
           "y": 46,
-          "w": 10,
+          "w": 24,
           "h": 18
-        },
-        {
-          "id": "bin",
-          "x": 82,
-          "y": 60,
-          "w": 10,
-          "h": 12
         }
       ],
-      "explanation": "A clearance sign, a to-let board and a new coffee van are three small changes pointing the same way. Check with the owners before you treat it as a settled story.",
-      "answer_text": "The cluster of small street changes.",
-      "drill_type": "T6 Changes over time on a street"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-07",
       "area": "spot",
       "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "cake",
-      "scene": "receipt-mismatch",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": [
+        "clue",
+        "clue-2"
+      ],
+      "answer_text": "The wall clock reads about 10:10, but the mantel clock reads about 8:20.",
+      "explanation": "The two clocks in the same workshop show different times. One may have stopped or never been set, so the difference is a clue to check rather than proof of anything else.",
+      "pattern": "Two details that don't match",
+      "spot_in_life": "When two clocks, dates or labels in one place disagree, note which one you would trust.",
+      "drill_type": "Two details that don't match",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-07.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "cake",
-          "x": 54,
-          "y": 40,
-          "w": 38,
-          "h": 12
+          "id": "clue",
+          "x": 8,
+          "y": 2,
+          "w": 34,
+          "h": 40
         },
         {
-          "id": "filter",
-          "x": 54,
-          "y": 30,
-          "w": 38,
-          "h": 10
-        },
-        {
-          "id": "board",
-          "x": 6,
-          "y": 8,
-          "w": 42,
-          "h": 84
+          "id": "clue-2",
+          "x": 28,
+          "y": 42,
+          "w": 22,
+          "h": 30
         }
       ],
-      "explanation": "The board says cake £3.10 and the receipt says £3.80. A mismatch is a prompt to ask, not proof of a trick.",
-      "answer_text": "The cake price on the receipt.",
-      "drill_type": "T4 Two details that don't match"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-08",
       "area": "spot",
       "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "axis",
-      "scene": "axis-bars",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The second workbench on the right is bare, while the watchmaker is busy at the bench on the left.",
+      "explanation": "One bench is in use and the other is empty, with no tools laid out. That might mean a spare place, a helper who is away, or simply storage, so it is a possible need to ask about, not a fact.",
+      "pattern": "Signs a traditional owner-run shop may have a need",
+      "spot_in_life": "In an owner-run workshop, an unused bench or empty chair can be a quiet sign of spare capacity.",
+      "drill_type": "Signs a traditional owner-run shop may have a need",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-08.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "axis",
-          "x": 4,
-          "y": 8,
-          "w": 16,
-          "h": 74
-        },
-        {
-          "id": "short",
-          "x": 28,
-          "y": 62,
-          "w": 20,
-          "h": 20
-        },
-        {
-          "id": "tall",
-          "x": 56,
-          "y": 18,
-          "w": 20,
-          "h": 62
+          "id": "clue",
+          "x": 62,
+          "y": 40,
+          "w": 36,
+          "h": 42
         }
       ],
-      "explanation": "The axis starts at 80, so a 3-point gap looks huge. Check where a chart starts before you trust the picture.",
-      "answer_text": "The axis that starts at 80.",
-      "drill_type": "T7 Misleading numbers"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-09",
       "area": "spot",
       "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "pair",
-      "scene": "two-framers",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The woman on the right, standing apart from the circle and looking down at her phone.",
+      "explanation": "Most people are facing inward and talking, while one person stands outside the circle looking at a phone. She may be waiting, checking a message, or simply not in that conversation, so it is an observation to treat kindly.",
+      "pattern": "A subtle shift in a group",
+      "spot_in_life": "At a gathering, notice who is just outside the circle, without assuming why.",
+      "drill_type": "A subtle shift in a group",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-09.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "pair",
-          "x": 4,
-          "y": 8,
-          "w": 92,
-          "h": 84
-        },
-        {
-          "id": "left",
-          "x": 4,
-          "y": 8,
-          "w": 42,
-          "h": 84
-        },
-        {
-          "id": "right",
-          "x": 54,
-          "y": 8,
-          "w": 42,
-          "h": 84
+          "id": "clue",
+          "x": 64,
+          "y": 48,
+          "w": 20,
+          "h": 46
         }
       ],
-      "explanation": "One framer has a shop and clients; the other is looking for work. The gap between them may be a bridge, if both want an introduction. A guess to check.",
-      "answer_text": "The pair of complementary gaps.",
-      "note": "A guess to check, never a verdict.",
-      "drill_type": "T8 Connector gaps"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-10",
       "area": "spot",
-      "level": 3,
+      "level": 1,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look, or say nothing unusual.",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
       "answer": "nothing",
-      "nothing": true,
-      "scene": "quiet-street",
+      "answer_text": "Nothing unusual. The bakery, chemist and post office look open and ordinary for a bright day.",
+      "explanation": "The shops are open, people are going in, and nothing obvious is missing, worn oddly, or contradictory. Saying nothing unusual is a valid answer when the scene does not support a clue.",
+      "pattern": "Nothing unusual",
+      "spot_in_life": "Practice saying nothing unusual when a street looks ordinary, so you do not invent a pattern.",
+      "drill_type": "Nothing unusual",
       "visual": "created",
-      "hotspots": [
-        {
-          "id": "bakery",
-          "x": 6,
-          "y": 22,
-          "w": 28,
-          "h": 50
-        },
-        {
-          "id": "chemist",
-          "x": 36,
-          "y": 22,
-          "w": 28,
-          "h": 50
-        },
-        {
-          "id": "post",
-          "x": 68,
-          "y": 22,
-          "w": 28,
-          "h": 50
-        }
-      ],
-      "explanation": "Open shops, people walking, ordinary clutter. Nothing here is out of the ordinary. Not every scene hides a pattern.",
-      "answer_text": "Nothing unusual.",
-      "drill_type": "Scene"
+      "nothing": true,
+      "image": {
+        "src": "./media/spt-10.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
+      "hotspots": [],
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-11",
       "area": "spot",
-      "level": 3,
+      "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look, or say nothing unusual.",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
       "answer": "nothing",
-      "nothing": true,
-      "scene": "quiet-workshop",
+      "answer_text": "Nothing unusual. The counter, cups and price board look like an ordinary café.",
+      "explanation": "The prices on the board are in a normal range and the counter looks set up for service. There is no clear mismatch, gap or odd wear to pick out.",
+      "pattern": "Nothing unusual",
+      "spot_in_life": "If a counter looks ordinary, it is fine to decide there is nothing worth a second look.",
+      "drill_type": "Nothing unusual",
       "visual": "created",
-      "hotspots": [
-        {
-          "id": "tools",
-          "x": 6,
-          "y": 8,
-          "w": 56,
-          "h": 60
-        },
-        {
-          "id": "bench",
-          "x": 10,
-          "y": 74,
-          "w": 50,
-          "h": 18
-        },
-        {
-          "id": "cabinet",
-          "x": 66,
-          "y": 16,
-          "w": 28,
-          "h": 68
-        }
-      ],
-      "explanation": "The tools match the board, and the bench is ordinary clutter. Nothing meaningful is off.",
-      "answer_text": "Nothing unusual.",
-      "drill_type": "Scene"
+      "nothing": true,
+      "image": {
+        "src": "./media/spt-11.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
+      "hotspots": [],
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-12",
       "area": "spot",
       "level": 3,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "handle",
-      "scene": "door-wear",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The blue paint worn through to bare wood around the handle and the finger plate.",
+      "explanation": "The paint is rubbed away where hands would push and pull the door. That wear usually builds up over many visits, though damage or a repair could look similar.",
+      "pattern": "Signs of wear and use",
+      "spot_in_life": "On a shop door, rubbed paint beside the handle shows where people actually touch it.",
+      "drill_type": "Signs of wear and use",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-12.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "handle",
-          "x": 48,
-          "y": 64,
-          "w": 12,
-          "h": 14
-        },
-        {
-          "id": "fascia",
-          "x": 26,
-          "y": 18,
-          "w": 48,
-          "h": 12
-        },
-        {
-          "id": "step",
-          "x": 10,
-          "y": 76,
-          "w": 16,
-          "h": 10
+          "id": "clue",
+          "x": 50,
+          "y": 16,
+          "w": 32,
+          "h": 58
         }
       ],
-      "explanation": "A polished ring around a door handle is a quiet sign of use. Look for the same shine on a shop door or a workshop latch.",
-      "answer_text": "The worn ring around the door handle.",
-      "drill_type": "T1 Signs of wear"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-13",
       "area": "spot",
       "level": 3,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "soup",
-      "scene": "price-outlier",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "Soup at £8.90, well above the tea, coffee, cake and toastie, which are all between £2.20 and £2.60.",
+      "explanation": "Soup is priced far above everything else on the same board. It could be a special, a mistake, or a different portion, so the outlier is worth noticing before guessing why.",
+      "pattern": "Outliers",
+      "spot_in_life": "On a menu or price list, one figure that sits far from the rest is worth a second look.",
+      "drill_type": "Outliers",
       "visual": "created",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-13.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
       "hotspots": [
         {
-          "id": "tea",
-          "x": 10,
-          "y": 8,
-          "w": 80,
-          "h": 14
-        },
-        {
-          "id": "coffee",
-          "x": 10,
-          "y": 25,
-          "w": 80,
-          "h": 14
-        },
-        {
-          "id": "cake",
-          "x": 10,
-          "y": 42,
-          "w": 80,
-          "h": 14
-        },
-        {
-          "id": "soup",
-          "x": 10,
-          "y": 58,
-          "w": 80,
-          "h": 14
-        },
-        {
-          "id": "toast",
-          "x": 10,
-          "y": 75,
-          "w": 80,
+          "id": "clue",
+          "x": 28,
+          "y": 50,
+          "w": 46,
           "h": 14
         }
       ],
-      "explanation": "Soup at £8.90 sits far from the other prices near £2. An outlier is worth checking before you explain it.",
-      "answer_text": "Soup at £8.90.",
-      "drill_type": "T10 Outliers"
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-14",
       "area": "spot",
       "level": 3,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look, or say nothing unusual.",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
       "answer": "nothing",
-      "nothing": true,
-      "scene": "quiet-cafe",
+      "answer_text": "Nothing unusual. People are waiting in an ordinary queue outside an open shop.",
+      "explanation": "The queue faces the door, people are dressed for the day, and nobody is clearly doing something that breaks the pattern. A busy queue by itself is not a clue.",
+      "pattern": "Nothing unusual",
+      "spot_in_life": "A normal queue is not automatically a signal. Check whether anything actually breaks the pattern.",
+      "drill_type": "Nothing unusual",
       "visual": "created",
-      "hotspots": [
-        {
-          "id": "menu",
-          "x": 6,
-          "y": 10,
-          "w": 42,
-          "h": 48
-        },
-        {
-          "id": "cup",
-          "x": 54,
-          "y": 18,
-          "w": 14,
-          "h": 22
-        },
-        {
-          "id": "till",
-          "x": 68,
-          "y": 22,
-          "w": 12,
-          "h": 18
-        }
-      ],
-      "explanation": "The menu, cups and counter look ordinary. Nothing here needs a story.",
-      "answer_text": "Nothing unusual.",
-      "drill_type": "Scene"
+      "nothing": true,
+      "image": {
+        "src": "./media/spt-14.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
+      "hotspots": [],
+      "source": "Created illustration for this drill."
     },
     {
       "id": "SPT-15",
       "area": "spot",
       "level": 1,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "path",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The worn track across the grass, cutting away from the edges of the park.",
+      "explanation": "A bare track runs across the grass where people have walked a shorter line. It is a real desire path, though a photo cannot show how often it is used.",
+      "pattern": "Desire paths and workarounds",
+      "spot_in_life": "In a park, follow the bare line across the grass and see where it leads.",
+      "drill_type": "Desire paths and workarounds",
       "visual": "photo",
-      "photo": {
-        "src": "./media/desire-line.jpg",
-        "author": "Alan Stanton",
-        "licence": "CC BY-SA 2.0",
-        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "source": "https://commons.wikimedia.org/wiki/File:Desire_Line.jpg"
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-15.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 562
       },
       "hotspots": [
         {
-          "id": "path",
-          "x": 8,
-          "y": 52,
-          "w": 42,
-          "h": 28
-        },
-        {
-          "id": "lodge",
-          "x": 52,
-          "y": 12,
-          "w": 44,
-          "h": 58
-        },
-        {
-          "id": "cars",
-          "x": 2,
-          "y": 42,
-          "w": 38,
-          "h": 18
+          "id": "clue",
+          "x": 32,
+          "y": 48,
+          "w": 62,
+          "h": 42
         }
       ],
-      "explanation": "Feet have cut a muddy line across the green, away from the paved edge. That desire path is a workaround you can spot on other UK greens.",
-      "answer_text": "The muddy path across the grass.",
-      "drill_type": "T5 Desire paths and workarounds"
+      "photo": {
+        "src": "./media/spt-15.webp",
+        "author": "Stephen Craven",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Desire_line_to_the_city_centre_-_geograph.org.uk_-_4822169.jpg"
+      },
+      "source": "Stephen Craven, CC BY-SA 2.0, Wikimedia Commons."
     },
     {
       "id": "SPT-16",
       "area": "spot",
       "level": 1,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "tolet",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The faded painted sign on the side wall, which still reads as a former dairy.",
+      "explanation": "A ghost sign for a dairy remains on the wall, while the ground floor now has a different shop and a closed shutter. Old lettering can show a change of trade, but it does not say when the change happened.",
+      "pattern": "Change on a UK high street",
+      "spot_in_life": "Look up at side walls for faded painted names of shops that used to be there.",
+      "drill_type": "Change on a UK high street",
       "visual": "photo",
-      "photo": {
-        "src": "./media/spar-to-let.jpg",
-        "author": "Jaggery",
-        "licence": "CC BY-SA 2.0",
-        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "source": "https://commons.wikimedia.org/wiki/File:Former_Bassaleg_Road_Spar_shop_to_let,_Newport_-_geograph.org.uk_-_3882693.jpg"
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-16.webp",
+        "alt": "Scene to inspect",
+        "width": 800,
+        "height": 689
       },
       "hotspots": [
         {
-          "id": "tolet",
-          "x": 22,
-          "y": 38,
-          "w": 52,
-          "h": 16
-        },
-        {
-          "id": "boards",
-          "x": 24,
-          "y": 50,
-          "w": 48,
-          "h": 22
-        },
-        {
-          "id": "cars",
-          "x": 8,
-          "y": 52,
-          "w": 70,
-          "h": 22
+          "id": "clue",
+          "x": 50,
+          "y": 18,
+          "w": 28,
+          "h": 28
         }
       ],
-      "explanation": "The shopfront is boarded and the boards say to let. A closed traditional unit is a change worth noticing on a local parade.",
-      "answer_text": "The to-let boards on the closed shop.",
-      "drill_type": "T6 Changes over time on a street"
+      "photo": {
+        "src": "./media/spt-16.webp",
+        "author": "Jaggery",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ghost_of_a_former_High_Street_dairy,_Ryde_-_geograph.org.uk_-_4694476.jpg"
+      },
+      "source": "Jaggery, CC BY-SA 2.0, Wikimedia Commons."
     },
     {
       "id": "SPT-17",
       "area": "spot",
       "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "sale",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The for-sale sign in the otherwise empty shop window.",
+      "explanation": "The window has no stock, and a for-sale sign is visible inside. An empty unit can be between tenants or up for sale, so the sign is a change to notice rather than a full explanation.",
+      "pattern": "Absence of something expected",
+      "spot_in_life": "An empty window with a sale or let sign is a small high-street change worth noting.",
+      "drill_type": "Absence of something expected",
       "visual": "photo",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-17.webp",
+        "alt": "Scene to inspect",
+        "width": 640,
+        "height": 480
+      },
+      "hotspots": [
+        {
+          "id": "clue",
+          "x": 28,
+          "y": 46,
+          "w": 18,
+          "h": 18
+        }
+      ],
       "photo": {
-        "src": "./media/bexhill-empty.jpg",
+        "src": "./media/spt-17.webp",
         "author": "Bill Johnson",
         "licence": "CC BY-SA 2.0",
         "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Empty_shop_premises,_Bexhill-on-Sea_-_geograph.org.uk_-_640453.jpg"
       },
-      "hotspots": [
-        {
-          "id": "sale",
-          "x": 28,
-          "y": 48,
-          "w": 16,
-          "h": 16
-        },
-        {
-          "id": "glass",
-          "x": 8,
-          "y": 22,
-          "w": 78,
-          "h": 48
-        },
-        {
-          "id": "road",
-          "x": 0,
-          "y": 78,
-          "w": 100,
-          "h": 20
-        }
-      ],
-      "explanation": "A for-sale sign sits in an otherwise empty shop window. Absence of stock and a sale board are worth a second look on a high street.",
-      "answer_text": "The for-sale sign in the empty window.",
-      "drill_type": "T2 Absence of the expected"
+      "source": "Bill Johnson, CC BY-SA 2.0, Wikimedia Commons."
     },
     {
       "id": "SPT-18",
       "area": "spot",
       "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "boarded",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The boarded, blank shopfront among neighbours that are still open.",
+      "explanation": "One unit is boarded while the shops beside it still have windows and signs. The contrast is the clue, and it does not say why that unit closed.",
+      "pattern": "Change on a UK high street",
+      "spot_in_life": "On a parade, one blank or boarded front among open shops is the detail to compare.",
+      "drill_type": "Change on a UK high street",
       "visual": "photo",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-18.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 750
+      },
+      "hotspots": [
+        {
+          "id": "clue",
+          "x": 40,
+          "y": 40,
+          "w": 22,
+          "h": 34
+        }
+      ],
       "photo": {
-        "src": "./media/walsham-empty.jpg",
+        "src": "./media/spt-18.webp",
         "author": "Hugh Venables",
         "licence": "CC BY-SA 2.0",
         "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Empty_shops,_North_Walsham_-_geograph.org.uk_-_5310376.jpg"
       },
-      "hotspots": [
-        {
-          "id": "boarded",
-          "x": 40,
-          "y": 42,
-          "w": 20,
-          "h": 32
-        },
-        {
-          "id": "phone",
-          "x": 16,
-          "y": 28,
-          "w": 24,
-          "h": 16
-        },
-        {
-          "id": "flowers",
-          "x": 62,
-          "y": 38,
-          "w": 16,
-          "h": 18
-        }
-      ],
-      "explanation": "One shop is boarded and blank while its neighbours still trade. That contrast on a street is a change to check, not a conclusion.",
-      "answer_text": "The boarded shop among open neighbours.",
-      "drill_type": "T6 Changes over time on a street"
+      "source": "Hugh Venables, CC BY-SA 2.0, Wikimedia Commons."
     },
     {
       "id": "SPT-19",
       "area": "spot",
       "level": 2,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "wear",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The hollow worn into the middle of the stone step.",
+      "explanation": "The tread is dipped and smoothed in the middle, which is typical of long use by feet. Wear can also come from the stone itself, so it is a sign of use rather than a measurement.",
+      "pattern": "Signs of wear and use",
+      "spot_in_life": "Church and shop steps often show a dip where most feet land.",
+      "drill_type": "Signs of wear and use",
       "visual": "photo",
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-19.webp",
+        "alt": "Scene to inspect",
+        "width": 1000,
+        "height": 666
+      },
+      "hotspots": [
+        {
+          "id": "clue",
+          "x": 22,
+          "y": 32,
+          "w": 56,
+          "h": 28
+        }
+      ],
       "photo": {
-        "src": "./media/pickworth-steps.jpg",
+        "src": "./media/spt-19.webp",
         "author": "Bob Harvey",
         "licence": "CC BY-SA 2.0",
         "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Church_of_St_Andrew,_Pickworth,_Worn_Steps_-_geograph.org.uk_-_4561283.jpg"
       },
-      "hotspots": [
-        {
-          "id": "wear",
-          "x": 28,
-          "y": 36,
-          "w": 48,
-          "h": 22
-        },
-        {
-          "id": "tape",
-          "x": 18,
-          "y": 68,
-          "w": 64,
-          "h": 12
-        },
-        {
-          "id": "door",
-          "x": 0,
-          "y": 8,
-          "w": 22,
-          "h": 70
-        }
-      ],
-      "explanation": "The middle of the stone step is hollowed by feet. Wear like this is a sign of long use, on church steps and shop thresholds alike.",
-      "answer_text": "The hollow worn into the step.",
-      "drill_type": "T1 Signs of wear"
+      "source": "Bob Harvey, CC BY-SA 2.0, Wikimedia Commons."
     },
     {
       "id": "SPT-20",
       "area": "spot",
       "level": 3,
       "format": "hotspot",
-      "prompt": "Tap what is worth a second look.",
-      "answer": "toast",
+      "prompt": "Look at the scene. Tap the detail worth a second look.",
+      "answer": "clue",
+      "answer_text": "The Burrata Focaccia line, crossed out in red on the specials sheet.",
+      "explanation": "One starter is struck through, while the other specials are still listed. A crossed-out dish usually means it is off, though the sheet alone does not say why.",
+      "pattern": "A change on the menu",
+      "spot_in_life": "On a specials board, a crossed-out line is a small change worth noticing.",
+      "drill_type": "A change on the menu",
       "visual": "photo",
-      "photo": {
-        "src": "./media/tivoli-menu.jpg",
-        "author": "Andy Li",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "source": "https://commons.wikimedia.org/wiki/File:Breakfast_menu_of_Tivoli_Cafe_2025-09-17.jpg"
+      "nothing": false,
+      "image": {
+        "src": "./media/spt-20.webp",
+        "alt": "A printed café specials sheet on a wooden table.",
+        "width": 1000,
+        "height": 1334
       },
       "hotspots": [
         {
-          "id": "toast",
-          "x": 52,
-          "y": 16,
-          "w": 22,
-          "h": 42
-        },
-        {
-          "id": "breakfast",
-          "x": 40,
-          "y": 16,
-          "w": 14,
-          "h": 42
-        },
-        {
-          "id": "bench",
-          "x": 4,
-          "y": 72,
-          "w": 36,
-          "h": 22
+          "id": "clue",
+          "x": 26,
+          "y": 27.8,
+          "w": 48,
+          "h": 9.6,
+          "pad": {
+            "x": 5,
+            "y": 0.4
+          }
         }
       ],
-      "explanation": "The toast column is priced well below the breakfast plates. A cheaper neighbour on a menu is a framing and pricing pattern you can check in other cafés.",
-      "answer_text": "The cheaper On Toast column.",
-      "drill_type": "T3 Pricing and menu framing"
+      "photo": {
+        "src": "./media/spt-20.webp",
+        "author": "Andy Li",
+        "licence": "CC0 1.0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Menu_of_Crocodile_Cafe,_Saltdean_(5)_2024-08-20.jpg"
+      },
+      "source": "Andy Li, CC0 1.0, Wikimedia Commons."
     }
   ]
 }

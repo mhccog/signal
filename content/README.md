@@ -1,15 +1,15 @@
 # Signal
 
-**Cyrus's pattern-spotting coach.** Signal helps Cyrus train his eye to notice patterns in scenes, people, numbers, systems, everyday life and hidden signals, and to tell real patterns from noise.
-Built for Cyrus · first draft 16 Dec 2026 · foundation files in `/workspace/signal/` on the shared box.
+**Your pattern-spotting coach.** Signal helps you train your eye to notice patterns in scenes, people, numbers, systems, everyday life and hidden signals, and to tell real patterns from noise.
+Built for you · first draft 16 Dec 2026.
 
-Signal sits alongside his other tools. [Read the Room](https://mhccog.github.io/read-the-room/), [Read Anyone](https://mhccog.github.io/read-anyone/) and Read & Connect cover *what* to look for in people. Soma covers the body-and-mind science. Bedrock covers how things work. His Trading bot covers trading method. **Signal trains the skill of seeing patterns, with short daily drills and feedback.**
+Signal sits alongside your other tools. [Read the Room](https://mhccog.github.io/read-the-room/), [Read Anyone](https://mhccog.github.io/read-anyone/) and Read & Connect cover *what* to look for in people. Soma covers the body-and-mind science. Bedrock covers how things work. Your trading notes cover trading method. **Signal trains the skill of seeing patterns, with short daily drills and feedback.**
 
 ## What Signal does
 - Sends one **5-minute drill** a day, sized for a phone, and gives quick feedback.
 - Runs a **weekly review**: scores, top misses, repeated mistakes, next week's mix.
 - Tracks progress over many reps, not single hits.
-- Keeps him honest about **illusions**: apophenia, seeing streaks in noise, and confirmation bias.
+- Keeps you honest about **illusions**: apophenia, seeing streaks in noise, and confirmation bias.
 
 ## How to use it
 1. Read `science.md` once (about 15 minutes) to know why the drills work.
@@ -34,8 +34,8 @@ Signal sits alongside his other tools. [Read the Room](https://mhccog.github.io/
 - Only real sources that were found and checked. No invented citations.
 - Social media is colour, not proof. No hard figures from social posts.
 - People-reading drills treat reads as hypotheses. Never use them to judge lying.
-- Don't buy anything (courses, apps) without Cyrus's OK.
-- Soma, Bedrock and Cyrus's sites are read-only for Signal.
+- Don't buy anything (courses, apps) without your OK.
+- Soma, Bedrock and your other sites are read-only for Signal.
 
 | `drills/` | Added 16 Dec 2026 by Signal: 44 ready-to-send drill items with answers (`drills.json` + readable `README.md`), built from `drills.md` types. Updated 29 Dec 2026 to 61 drills: 20 Spot It scenes plus 41 drills across five other live areas, after removing charts and chess. |
 | `progress.json`, `progress.csv` | Added 16 Dec 2026 by Signal: empty progress tracker and levelling rules (plan.md suggested `progress.csv`). |

@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
-import { createdScene } from "../js/scenes.js";
 import { hasVisual, visualFor } from "../js/visuals.js";
 import {
   AREAS,
@@ -96,12 +95,17 @@ test("every drill can be answered as written", () => {
       const hits = drill.choices.filter((choice) => choiceIsAnswer(choice, drill.answer));
       assert.equal(hits.length, 1, drill.id);
     } else if (drill.format === "hotspot") {
-      assert.ok(Array.isArray(drill.hotspots) && drill.hotspots.length >= 2, drill.id);
-      if (drill.answer !== "nothing") {
-        assert.ok(drill.hotspots.some((spot) => spot.id === drill.answer), drill.id);
+      assert.ok(Array.isArray(drill.hotspots), drill.id);
+      if (drill.nothing) {
+        assert.equal(drill.answer, "nothing", drill.id);
+      } else {
+        assert.ok(drill.hotspots.length >= 1, drill.id);
+        const ids = Array.isArray(drill.answer) ? drill.answer : [drill.answer];
+        for (const id of ids) assert.ok(drill.hotspots.some((spot) => spot.id === id), drill.id);
       }
       for (const spot of drill.hotspots) {
         assert.ok(spot.w >= 8 && spot.h >= 8, drill.id);
+        assert.ok(spot.x >= 0 && spot.y >= 0 && spot.x + spot.w <= 100 && spot.y + spot.h <= 100, drill.id);
       }
     } else {
       assert.equal(drill.format, "short_answer", drill.id);
@@ -116,19 +120,26 @@ test("Spot It mixes created scenes and credited photos", () => {
   const photos = spot.filter((drill) => drill.visual === "photo");
   assert.equal(created.length, 14);
   assert.equal(photos.length, 6);
-  assert.ok(spot.filter((drill) => drill.nothing).length >= 3);
+  const empty = spot.filter((drill) => drill.nothing);
+  assert.ok(empty.length >= 3);
+  assert.deepEqual(new Set(empty.map((drill) => drill.level)), new Set([1, 2, 3]));
+  assert.equal(new Set(spot.map((drill) => drill.prompt)).size, 1);
   for (const drill of created) {
-    assert.ok(createdScene(drill.scene), drill.id);
-    assert.match(visualFor(drill).svg, /viewBox="0 0 360 240"/);
+    assert.ok(drill.image && drill.image.src.endsWith(".webp"), drill.id);
+    const file = new URL(`../${drill.image.src.replace("./", "")}`, import.meta.url);
+    assert.equal(existsSync(file), true, drill.image.src);
+    assert.equal(visualFor(drill).photo.src, drill.image.src);
   }
   for (const drill of photos) {
     assert.ok(drill.photo.author);
     assert.ok(drill.photo.licence);
+    assert.ok(drill.photo.licence_url.startsWith("https://creativecommons.org/"));
     assert.ok(drill.photo.source.startsWith("https://commons.wikimedia.org/"));
     const file = new URL(`../${drill.photo.src.replace("./", "")}`, import.meta.url);
     assert.equal(existsSync(file), true, drill.photo.src);
     assert.equal(visualFor(drill).photo.src, drill.photo.src);
   }
+  assert.equal(spot.find((drill) => drill.id === "SPT-20").photo.source.includes("Crocodile_Cafe"), true);
 });
 
 test("every drill carries a visual that does not spoil the answer", () => {
@@ -325,11 +336,24 @@ test("rendered pages keep anchors, hedges and citations", () => {
   assert.match(pages.plan.html, /at least 80%/);
   assert.match(pages.plan.html, /under 50%/);
   assert.match(pages.courses.html, /£13,675/);
-  assert.match(pages.courses.html, /Nothing here should be bought without Cyrus's OK/);
+  assert.match(pages.courses.html, /Nothing here should be bought without your OK/);
+  assert.match(pages.science.html, /idea-tiles/);
+  assert.match(pages.plan.html, /creativecommons.org/);
+  assert.doesNotMatch(pages.about.html, /Cyrus/);
+  assert.doesNotMatch(pages.science.html, /\/workspace/);
+  assert.doesNotMatch(JSON.stringify(bank), /\/workspace/);
+  assert.doesNotMatch(JSON.stringify(bank), /Cyrus/);
   assert.match(pages.repos.html, /33\.5k|2\.1k/);
   assert.match(pages.social.html, /None is used as a source for hard figures/);
   assert.match(pages.about.html, /Never use them to judge lying|Never use drills to judge whether someone is lying|reads are hypotheses/);
   assert.match(pages.plan.html, /page-visual/);
+  const science = pages.science.html;
+  const leadOpen = science.indexOf('lead-notes');
+  const leadClose = science.indexOf("</details>", leadOpen);
+  const firstSection = science.indexOf('id="the-60-second-version"');
+  assert.ok(leadClose > leadOpen && firstSection > leadClose);
+  assert.equal(bank.drills.find((drill) => drill.id === "NUM-06").format, "multiple_choice");
+  assert.equal(bank.drills.find((drill) => drill.id === "EVD-01").image, undefined);
   assert.doesNotMatch(pages.plan.html, /Lichess/);
   assert.doesNotMatch(pages.courses.html, /Candlestick Pattern Trainer/);
   assert.doesNotMatch(pages.repos.html, /Stockfish/);

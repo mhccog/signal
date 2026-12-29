@@ -30,7 +30,7 @@
 | Video | Why it's relevant | Rating |
 |---|---|---|
 | [How to Read Microexpressions, with Dr. David Matsumoto](https://www.youtube.com/watch?v=VG4VOF6XpBQ) | A researcher explains micro-expressions. Remember the caution in `science.md` §8c: not a reliable lie detector. | Medium (named expert) |
-| [The Behaviour Expert: Instantly Read Any Room & How To Hack Your Discipline! – Chase Hughes](https://www.youtube.com/watch?v=RvjR9GM2kX8) | Cyrus follows Chase Hughes. Search summaries say he stresses changes from baseline, clusters and context. | Medium (named expert; claims are a coach's view) |
+| [The Behaviour Expert: Instantly Read Any Room & How To Hack Your Discipline! – Chase Hughes](https://www.youtube.com/watch?v=RvjR9GM2kX8) | Chase Hughes is a creator some people follow. Search summaries say he stresses changes from baseline, clusters and context. | Medium (named expert; claims are a coach's view) |
 
 *Two other YouTube links surfaced in search ("How To Build Strong Pattern Recognition Skills" and Joe Navarro "How to observe others") but their titles didn't load in our check, so they're left out.*
 

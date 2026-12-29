@@ -12,11 +12,21 @@ function svg(body, label) {
 }
 
 function text(x, y, value, extra = "") {
-  return `<text x="${x}" y="${y}" fill="${INK}" font-size="11" font-family="-apple-system,BlinkMacSystemFont,sans-serif" ${extra}>${value}</text>`;
+  return `<text x="${x}" y="${y}" fill="${INK}" font-size="13" font-family="-apple-system,BlinkMacSystemFont,sans-serif" ${extra}>${value}</text>`;
 }
 
 function muted(x, y, value, extra = "") {
-  return `<text x="${x}" y="${y}" fill="${MUTED}" font-size="10" font-family="-apple-system,BlinkMacSystemFont,sans-serif" ${extra}>${value}</text>`;
+  return `<text x="${x}" y="${y}" fill="${MUTED}" font-size="12" font-family="-apple-system,BlinkMacSystemFont,sans-serif" ${extra}>${value}</text>`;
+}
+
+function person(x, y, fill = ACCENT) {
+  return `<g>
+    <circle cx="${x}" cy="${y - 1}" r="11" fill="${fill}"/>
+    <path d="M${x - 6} ${y + 9}c1-4 3-6 6-6s5 2 6 6" fill="${fill}"/>
+    <path d="M${x - 20} ${y + 38}c2-16 9-23 20-23s18 7 20 23" fill="${fill}"/>
+    <circle cx="${x - 4}" cy="${y - 2}" r="1.6" fill="#fff"/>
+    <circle cx="${x + 4}" cy="${y - 2}" r="1.6" fill="#fff"/>
+  </g>`;
 }
 
 function card(x, y, w, h, fill = "#fff") {
@@ -43,107 +53,96 @@ function spark(values, x, y, w, h, color = ACCENT) {
 
 const VISUALS = {
   "PPL-01": () => svg(`
-    ${card(16, 28, 136, 112, SOFT)}
-    ${card(168, 28, 136, 112)}
-    ${text(84, 52, "Usual", 'text-anchor="middle" font-weight="700"')}
-    ${text(236, 52, "Now", 'text-anchor="middle" font-weight="700"')}
-    <circle cx="84" cy="86" r="16" fill="${ACCENT}"/>
-    <circle cx="236" cy="86" r="16" fill="${SLATE}"/>
-    ${muted(84, 124, "relaxed normal", 'text-anchor="middle"')}
-    ${muted(236, 124, "compare to them", 'text-anchor="middle"')}
-    <g class="cue"><rect class="cue-ring" x="168" y="28" width="136" height="112" rx="12"/></g>
-  `, "Baseline versus this moment"),
+    ${card(16, 18, 288, 132, SOFT)}
+    ${person(160, 62)}
+    ${muted(160, 132, "one person, this moment", 'text-anchor="middle"')}
+    <g class="cue"><rect class="cue-ring" x="16" y="18" width="288" height="132" rx="12"/></g>
+  `, "A person standing in an ordinary moment"),
 
   "PPL-02": () => svg(`
     ${card(20, 36, 280, 96, SOFT)}
     ${text(160, 68, "Untrained lie calls", 'text-anchor="middle" font-weight="700"')}
-    <rect x="48" y="84" width="224" height="16" rx="8" fill="#D4E4F2"/>
-    <rect class="cue" x="48" y="84" width="121" height="16" rx="8" fill="${ACCENT}"/>
-    ${text(160, 120, "about 54% · near a coin flip", 'text-anchor="middle"')}
-  `, "Accuracy bar near 54 percent"),
+    <rect x="48" y="84" width="224" height="18" rx="9" fill="#D4E4F2"/>
+    ${muted(48, 124, "0%", "")}
+    ${muted(272, 124, "100%", 'text-anchor="end"')}
+    ${text(160, 148, "how often they were right", 'text-anchor="middle"')}
+  `, "An unlabelled accuracy bar for untrained lie calls"),
 
   "PPL-03": () => svg(`
     ${card(16, 24, 88, 120)}
     ${card(116, 24, 88, 120)}
-    ${card(216, 24, 88, 120, SOFT)}
-    ${muted(60, 52, "gaze", 'text-anchor="middle"')}
-    ${muted(160, 52, "fidget", 'text-anchor="middle"')}
-    ${text(260, 52, "detail", 'text-anchor="middle" font-weight="700"')}
-    ${muted(60, 88, "weak cue", 'text-anchor="middle"')}
-    ${muted(160, 88, "weak cue", 'text-anchor="middle"')}
-    ${text(260, 88, "check facts", 'text-anchor="middle"')}
+    ${card(216, 24, 88, 120)}
+    ${text(60, 78, "gaze", 'text-anchor="middle" font-weight="700"')}
+    ${text(160, 78, "fidget", 'text-anchor="middle" font-weight="700"')}
+    ${text(260, 78, "detail", 'text-anchor="middle" font-weight="700"')}
+    ${muted(60, 108, "look away", 'text-anchor="middle"')}
+    ${muted(160, 108, "restless", 'text-anchor="middle"')}
+    ${muted(260, 108, "the story", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="216" y="24" width="88" height="120" rx="12"/></g>
-  `, "Weak body cues versus checking detail"),
+  `, "Three ways of checking a claim"),
 
   "PPL-04": () => svg(`
-    ${["feet toward you", "builds on your point", "asks a follow-up"].map((label, i) => `
-      ${card(20, 18 + i * 48, 280, 40, i === 2 ? SOFT : "#fff")}
-      <circle cx="44" cy="${38 + i * 48}" r="8" fill="${ACCENT}"/>
-      ${text(64, 43 + i * 48, label)}
-    `).join("")}
-    <g class="cue"><rect class="cue-ring" x="16" y="14" width="288" height="140" rx="14"/></g>
-  `, "Cluster of three engagement cues"),
+    ${card(16, 28, 288, 112, SOFT)}
+    ${person(108, 62)}
+    ${person(212, 62, SLATE)}
+    ${muted(160, 128, "a new contact, one conversation", 'text-anchor="middle"')}
+    <g class="cue"><rect class="cue-ring" x="16" y="28" width="288" height="112" rx="12"/></g>
+  `, "Two people in one conversation"),
 
   "PPL-05": () => svg(`
-    ${card(16, 30, 136, 108, SOFT)}
-    ${card(168, 30, 136, 108)}
-    ${text(84, 54, "Morning", 'text-anchor="middle" font-weight="700"')}
-    ${text(236, 54, "After the news", 'text-anchor="middle" font-weight="700"')}
-    ${muted(84, 86, "chatty · open", 'text-anchor="middle"')}
-    ${muted(236, 86, "quiet · short", 'text-anchor="middle"')}
-    ${muted(236, 108, "leans back", 'text-anchor="middle"')}
-    <g class="cue"><rect class="cue-ring" x="168" y="30" width="136" height="108" rx="12"/></g>
-  `, "Baseline chatty then a shift"),
+    ${card(16, 22, 136, 124, SOFT)}
+    ${card(168, 22, 136, 124)}
+    ${person(84, 58, ACCENT)}
+    ${person(236, 62, SLATE)}
+    ${text(84, 128, "Morning", 'text-anchor="middle" font-weight="700"')}
+    ${text(236, 128, "After the news", 'text-anchor="middle" font-weight="700"')}
+    <g class="cue"><rect class="cue-ring" x="168" y="22" width="136" height="124" rx="12"/></g>
+  `, "The same colleague in the morning and after the news"),
 
   "PPL-06": () => svg(`
-    ${card(20, 28, 280, 112, SOFT)}
-    ${text(160, 58, "One cue, many causes", 'text-anchor="middle" font-weight="700"')}
-    ${muted(70, 92, "cold", 'text-anchor="middle"')}
-    ${muted(160, 92, "habit", 'text-anchor="middle"')}
-    ${muted(250, 92, "resting", 'text-anchor="middle"')}
-    ${text(160, 122, "look for a cluster, not a label", 'text-anchor="middle"')}
+    ${card(20, 22, 280, 124, SOFT)}
+    ${person(160, 58)}
+    ${text(160, 128, "arms crossed, one moment", 'text-anchor="middle"')}
   `, "Crossed arms with several ordinary causes"),
 
   "PPL-07": () => svg(`
     ${card(16, 28, 288, 112)}
     ${text(160, 56, "Video call after the budget question", 'text-anchor="middle" font-weight="700"')}
     ${muted(160, 86, "shorter answers · looking away", 'text-anchor="middle"')}
-    ${text(160, 116, "notes · lag · thinking · ask", 'text-anchor="middle"')}
+    ${text(160, 116, "after the budget question", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="16" y="28" width="288" height="112" rx="12"/></g>
   `, "Video-call change with several possible reasons"),
 
   "PPL-08": () => svg(`
-    ${card(16, 28, 140, 112, SOFT)}
-    ${card(164, 28, 140, 112)}
-    ${text(86, 54, "Noticed", 'text-anchor="middle" font-weight="700"')}
-    ${text(234, 54, "Assumed", 'text-anchor="middle" font-weight="700"')}
-    ${muted(86, 86, "alone · phone", 'text-anchor="middle"')}
-    ${muted(86, 106, "glancing over", 'text-anchor="middle"')}
-    ${muted(234, 96, "may want a chat", 'text-anchor="middle"')}
-    <g class="cue"><rect class="cue-ring" x="16" y="28" width="140" height="112" rx="12"/></g>
-  `, "Noticed facts versus assumed story"),
+    ${card(16, 18, 288, 132, SOFT)}
+    ${person(78, 64, SLATE)}
+    ${person(168, 58, ACCENT)}
+    ${person(214, 58, ACCENT)}
+    ${person(258, 58, ACCENT)}
+    ${muted(78, 128, "edge", 'text-anchor="middle"')}
+    ${muted(214, 128, "groups", 'text-anchor="middle"')}
+    <g class="cue"><rect class="cue-ring" x="40" y="28" width="76" height="100" rx="12"/></g>
+  `, "Someone standing alone at the edge of a gathering"),
 
   "NUM-01": () => svg(`
     ${[2, 3, 5, 9, 17].map((n, i) => `
-      <circle cx="${40 + i * 52}" cy="78" r="20" fill="${SOFT}" stroke="${ACCENT}"/>
-      ${text(40 + i * 52, 83, String(n), 'text-anchor="middle" font-weight="700"')}
+      <circle cx="${36 + i * 50}" cy="78" r="22" fill="${SOFT}" stroke="${ACCENT}" stroke-width="2"/>
+      ${text(36 + i * 50, 83, String(n), 'text-anchor="middle" font-weight="700"')}
     `).join("")}
-    <circle class="cue" cx="300" cy="78" r="20" fill="#fff" stroke="${ACCENT}" stroke-dasharray="4 3"/>
-    ${text(300, 83, "?", 'text-anchor="middle" font-weight="700"')}
-    ${muted(160, 128, "gaps: +1  +2  +4  +8", 'text-anchor="middle"')}
-  `, "Number sequence with doubling gaps"),
+    <circle cx="286" cy="78" r="22" fill="#fff" stroke="${ACCENT}" stroke-width="2" stroke-dasharray="4 3"/>
+    ${text(286, 83, "?", 'text-anchor="middle" font-weight="700"')}
+  `, "Number sequence ending in a question mark"),
 
   "NUM-02": () => svg(`
     ${[4, 9, 16, 25, 30].map((n, i) => `
-      <rect x="${22 + i * 58}" y="48" width="48" height="64" rx="12" fill="${n === 30 ? "#FDEEEE" : SOFT}" stroke="${n === 30 ? BAD : ACCENT}"/>
+      <rect x="${22 + i * 58}" y="48" width="48" height="64" rx="12" fill="${SOFT}" stroke="${ACCENT}" stroke-width="2"/>
       ${text(46 + i * 58, 86, String(n), 'text-anchor="middle" font-weight="700"')}
     `).join("")}
     <g class="cue"><rect class="cue-ring" x="250" y="44" width="56" height="72" rx="14"/></g>
-    ${muted(160, 136, "four squares, one that is not", 'text-anchor="middle"')}
-  `, "Odd one out among squares"),
+  `, "Five numbered tiles"),
 
   "NUM-03": () => svg(`
-    ${[["£100", 70], ["£150", 118], ["£75", 52]].map((item, i) => `
+    ${[["£100", 70], ["£150", 118], ["?", 52]].map((item, i) => `
       <rect x="${48 + i * 90}" y="${140 - item[1]}" width="52" height="${item[1]}" rx="8" fill="${i === 2 ? ACCENT : SLATE}"/>
       ${text(74 + i * 90, 156, item[0], 'text-anchor="middle"')}
     `).join("")}
@@ -157,16 +156,16 @@ const VISUALS = {
     ${text(235, 62, "3.0%", 'text-anchor="middle" font-weight="700"')}
     ${muted(85, 96, "year one", 'text-anchor="middle"')}
     ${muted(235, 96, "year two", 'text-anchor="middle"')}
-    ${text(160, 156, "+1 percentage point", 'text-anchor="middle"')}
-  `, "Inflation rising by one percentage point"),
+    ${muted(160, 156, "same measure, two years", 'text-anchor="middle"')}
+  `, "Inflation at 2.0 percent then 3.0 percent"),
 
   "NUM-05": () => svg(`
     ${spark([1.8, 0.9, 2.6, 9.1, 7.3, 2.5, 3.4], 28, 28, 264, 96)}
     <circle class="cue" cx="160" cy="28" r="6" fill="${BAD}"/>
     ${muted(28, 148, "2019", "")}
     ${muted(292, 148, "2025", 'text-anchor="end"')}
-    ${text(160, 22, "2022 spike, then slower rises", 'text-anchor="middle"')}
-  `, "Inflation sparkline with a 2022 spike"),
+    ${text(160, 22, "UK CPI inflation", 'text-anchor="middle"')}
+  `, "Inflation sparkline from 2019 to 2025"),
 
   "NUM-06": () => svg(`
     <line x1="46" y1="24" x2="46" y2="132" stroke="${MUTED}"/>
@@ -174,11 +173,11 @@ const VISUALS = {
     ${muted(40, 36, "84", 'text-anchor="end"')}
     ${muted(40, 132, "80", 'text-anchor="end"')}
     <rect x="92" y="108" width="56" height="24" rx="6" fill="${SLATE}"/>
-    <rect class="cue" x="188" y="36" width="56" height="96" rx="6" fill="${ACCENT}"/>
+    <rect x="188" y="36" width="56" height="96" rx="6" fill="${ACCENT}"/>
     ${text(120, 150, "81%", 'text-anchor="middle"')}
     ${text(216, 150, "84%", 'text-anchor="middle"')}
     ${text(250, 28, "score", 'text-anchor="end"')}
-  `, "Misleading bar chart with axis starting at 80"),
+  `, "Bar chart comparing 81 percent and 84 percent"),
 
   "NUM-07": () => svg(`
     ${card(16, 24, 140, 120)}
@@ -197,8 +196,8 @@ const VISUALS = {
   "NUM-08": () => svg(`
     ${spark([2, 4, 3, 6, 8, 7, 9], 28, 36, 264, 70, ACCENT)}
     ${spark([3, 5, 4, 7, 8, 6, 9], 28, 48, 264, 70, GOOD)}
-    ${text(160, 28, "two lines rise together", 'text-anchor="middle"')}
-    ${muted(160, 148, "a third cause may drive both", 'text-anchor="middle"')}
+    ${text(160, 28, "ice cream and sunburn", 'text-anchor="middle"')}
+    ${muted(160, 148, "both rise and fall together", 'text-anchor="middle"')}
     <g class="cue"><circle class="cue-ring" cx="160" cy="78" r="46"/></g>
   `, "Two rising series that may share a cause"),
 
@@ -207,10 +206,10 @@ const VISUALS = {
     ${[48, 52, 50, 47, 51, 95, 49, 53].map((n, i) => {
       const x = 44 + i * 32;
       const y = 132 - (n - 40) * 1.5;
-      return `<circle class="${n === 95 ? "cue" : ""}" cx="${x}" cy="${y}" r="${n === 95 ? 7 : 5}" fill="${n === 95 ? BAD : ACCENT}"/>`;
+      return `<circle cx="${x}" cy="${y}" r="5" fill="${ACCENT}"/>${n === 95 ? `<circle class="cue" cx="${x}" cy="${y}" r="11" fill="none" stroke="${ACCENT}" stroke-width="2"/>` : ""}`;
     }).join("")}
     ${text(204, 28, "daily coffees", 'text-anchor="middle"')}
-  `, "Scatter plot with one outlier at 95"),
+  `, "Daily coffee counts"),
 
   "SYS-01": () => svg(`
     ${DEFS}
@@ -220,7 +219,7 @@ const VISUALS = {
     ${arrow(96, 80, 121, 80)}
     ${arrow(199, 80, 224, 80)}
     <path d="M263 102 C263 140, 57 140, 57 102" fill="none" stroke="${ACCENT}" stroke-width="2"/>
-    ${text(160, 36, "Balancing loop", 'text-anchor="middle" font-weight="700"')}
+    ${text(160, 36, "café queues", 'text-anchor="middle" font-weight="700"')}
     <g class="cue"><rect class="cue-ring" x="12" y="48" width="296" height="100" rx="14"/></g>
   `, "Cafe popularity balancing loop"),
 
@@ -230,7 +229,7 @@ const VISUALS = {
     ${card(182, 36, 110, 44)}${text(237, 63, "interest up", 'text-anchor="middle"')}
     ${arrow(138, 58, 182, 58)}
     <path d="M237 80 C237 128, 83 128, 83 80" fill="none" stroke="${ACCENT}" stroke-width="2"/>
-    ${text(160, 156, "Reinforcing: growth or a run", 'text-anchor="middle"')}
+    ${text(160, 156, "savings and interest", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="20" y="28" width="280" height="112" rx="14"/></g>
   `, "Bank savings reinforcing loop"),
 
@@ -241,7 +240,7 @@ const VISUALS = {
     ${card(222, 40, 80, 44)}${text(262, 67, "too hot", 'text-anchor="middle"')}
     ${arrow(98, 62, 120, 62)}
     ${arrow(200, 62, 222, 62)}
-    ${text(160, 120, "you adjust before the last change arrives", 'text-anchor="middle"')}
+    ${text(160, 120, "the water changes after a pause", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="120" y="40" width="80" height="44" rx="12"/></g>
   `, "Shower delay causing overshoot"),
 
@@ -252,9 +251,9 @@ const VISUALS = {
     ${text(62, 58, "thermostat", 'text-anchor="middle" font-weight="700"')}
     ${text(160, 58, "interest", 'text-anchor="middle" font-weight="700"')}
     ${text(258, 58, "applause", 'text-anchor="middle" font-weight="700"')}
-    ${muted(62, 96, "balancing", 'text-anchor="middle"')}
-    ${muted(160, 96, "reinforcing", 'text-anchor="middle"')}
-    ${muted(258, 96, "reinforcing", 'text-anchor="middle"')}
+    ${muted(62, 96, "one loop", 'text-anchor="middle"')}
+    ${muted(160, 96, "one loop", 'text-anchor="middle"')}
+    ${muted(258, 96, "one loop", 'text-anchor="middle"')}
   `, "Three loops to classify"),
 
   "SYS-05": () => svg(`
@@ -271,7 +270,7 @@ const VISUALS = {
     ${text(62, 70, "season?", 'text-anchor="middle"')}
     ${text(160, 70, "rival?", 'text-anchor="middle"')}
     ${text(258, 70, "price?", 'text-anchor="middle"')}
-    ${muted(160, 156, "ask what would differ", 'text-anchor="middle"')}
+    ${muted(160, 156, "sales fell", 'text-anchor="middle"')}
   `, "Three competing explanations for a sales dip"),
 
   "SYS-07": () => svg(`
@@ -290,7 +289,7 @@ const VISUALS = {
     ${card(174, 36, 130, 96)}
     ${text(81, 78, "pattern A", 'text-anchor="middle" font-weight="700"')}
     ${text(239, 78, "pattern B", 'text-anchor="middle" font-weight="700"')}
-    ${muted(160, 152, "same shape, maybe different cause", 'text-anchor="middle"')}
+    ${muted(160, 152, "same shape, two fields", 'text-anchor="middle"')}
   `, "Same pattern in two different fields"),
 
   "EVD-01": () => svg(`
@@ -300,7 +299,7 @@ const VISUALS = {
     ${card(218, 48, 84, 52)}${text(260, 78, "bonus paid", 'text-anchor="middle"')}
     ${arrow(102, 74, 118, 74)}
     ${arrow(202, 74, 218, 74)}
-    ${text(160, 132, "follow the incentive, then check", 'text-anchor="middle"')}
+    ${text(160, 132, "a repair is recommended", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="218" y="48" width="84" height="52" rx="12"/></g>
   `, "Incentive flow from yes to bonus"),
 
@@ -308,9 +307,9 @@ const VISUALS = {
     ${card(20, 36, 130, 96)}
     ${card(170, 36, 130, 96, SOFT)}
     ${text(85, 70, "£60 spent", 'text-anchor="middle" font-weight="700"')}
-    ${muted(85, 98, "already gone", 'text-anchor="middle"')}
+    ${muted(85, 98, "course fee", 'text-anchor="middle"')}
     ${text(235, 70, "hours left", 'text-anchor="middle" font-weight="700"')}
-    ${muted(235, 98, "decide from today", 'text-anchor="middle"')}
+    ${muted(235, 98, "still ahead", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="170" y="36" width="130" height="96" rx="12"/></g>
   `, "Sunk cost versus remaining hours"),
 
@@ -319,8 +318,8 @@ const VISUALS = {
     ${card(164, 28, 140, 112)}
     ${text(86, 62, "90% fat free", 'text-anchor="middle" font-weight="700"')}
     ${text(234, 62, "10% fat", 'text-anchor="middle" font-weight="700"')}
-    ${muted(86, 96, "sounds like a gain", 'text-anchor="middle"')}
-    ${muted(234, 96, "same fact, other frame", 'text-anchor="middle"')}
+    ${muted(86, 96, "front label", 'text-anchor="middle"')}
+    ${muted(234, 96, "side label", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="16" y="28" width="288" height="112" rx="12"/></g>
   `, "Two labels framing the same yoghurt"),
 
@@ -329,9 +328,9 @@ const VISUALS = {
     <rect x="28" y="48" width="264" height="22" rx="8" fill="${SLATE}"/>
     <rect x="28" y="84" width="22" height="22" rx="6" fill="${ACCENT}"/>
     <rect class="cue" x="56" y="84" width="236" height="22" rx="6" fill="#FDEEEE"/>
-    ${muted(160, 132, "8 true hits + 99 false top picks", 'text-anchor="middle"')}
-    ${text(160, 154, "about 8 in 107", 'text-anchor="middle"')}
-  `, "Base rate of exceptional businesses"),
+    ${muted(160, 132, "10 exceptional of 1,000", 'text-anchor="middle"')}
+    ${text(160, 154, "guide marks some top pick", 'text-anchor="middle"')}
+  `, "A rare exceptional group beside a wider marked group"),
 
   "EVD-05": () => svg(`
     ${card(16, 28, 288, 48, SOFT)}
@@ -354,14 +353,14 @@ const VISUALS = {
     ${card(164, 36, 140, 96, SOFT)}
     ${text(86, 72, "4pm deadline", 'text-anchor="middle" font-weight="700"')}
     ${text(234, 72, "rival at 6", 'text-anchor="middle" font-weight="700"')}
-    ${muted(160, 152, "pressure is a cue to slow down", 'text-anchor="middle"')}
+    ${muted(160, 152, "cash today", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="16" y="36" width="288" height="96" rx="12"/></g>
   `, "Deadline and rival buyer pressure"),
 
   "EVD-08": () => svg(`
     ${spark([5, 5.2, 4.8, 5.1, 8.6, 6.1, 5.3], 28, 28, 264, 96)}
     <circle class="cue" cx="193" cy="28" r="6" fill="${BAD}"/>
-    ${muted(160, 148, "best week, then back toward usual", 'text-anchor="middle"')}
+    ${muted(160, 148, "weekly sales", 'text-anchor="middle"')}
   `, "Regression to the mean after a peak week"),
 
   "SIG-01": () => svg(`
@@ -379,8 +378,8 @@ const VISUALS = {
     ${[[92, 78], [118, 84], [206, 80], [232, 76], [150, 128], [172, 136]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${BAD}"/>`).join("")}
     <circle class="cue" cx="160" cy="36" r="16" fill="none" stroke="${ACCENT}" stroke-dasharray="3 2"/>
     <circle class="cue" cx="160" cy="86" r="14" fill="none" stroke="${ACCENT}" stroke-dasharray="3 2"/>
-    ${muted(160, 160, "hits marked on the planes that came back", 'text-anchor="middle"')}
-  `, "Wald bomber hit map of planes that came back"),
+    ${muted(160, 160, "hits marked on returning planes", 'text-anchor="middle"')}
+  `, "Hit marks on a plane that came back"),
 
   "SIG-03": () => svg(`
     ${card(16, 28, 140, 112)}
@@ -416,20 +415,22 @@ const VISUALS = {
   `, "Two groups with a gap between them"),
 
   "SIG-06": () => svg(`
-    <rect x="70" y="108" width="56" height="28" rx="8" fill="${SLATE}"/>
-    <rect class="cue" x="194" y="36" width="56" height="100" rx="8" fill="${ACCENT}"/>
-    ${text(98, 154, "1 day", 'text-anchor="middle"')}
-    ${text(222, 154, "upside", 'text-anchor="middle"')}
-    ${muted(160, 24, "small downside, larger possible upside", 'text-anchor="middle"')}
+    ${card(24, 40, 124, 88)}
+    ${card(172, 40, 124, 88, SOFT)}
+    ${text(86, 78, "one day", 'text-anchor="middle" font-weight="700"')}
+    ${muted(86, 104, "your cost", 'text-anchor="middle"')}
+    ${text(234, 78, "?", 'text-anchor="middle" font-weight="700"')}
+    ${muted(234, 104, "what might come back", 'text-anchor="middle"')}
+    ${muted(160, 24, "one Saturday table", 'text-anchor="middle"')}
   `, "Asymmetric payoff bars"),
 
   "SIG-07": () => svg(`
     ${card(16, 36, 140, 96, SOFT)}
     ${card(164, 36, 140, 96)}
-    ${text(86, 78, "survivors", 'text-anchor="middle" font-weight="700"')}
-    ${text(234, 78, "missing", 'text-anchor="middle" font-weight="700"')}
-    ${muted(86, 104, "90% claim", 'text-anchor="middle"')}
-    ${muted(234, 104, "who quit?", 'text-anchor="middle"')}
+    ${text(86, 78, "the claim", 'text-anchor="middle" font-weight="700"')}
+    ${text(234, 78, "who counted?", 'text-anchor="middle" font-weight="700"')}
+    ${muted(86, 104, "90%", 'text-anchor="middle"')}
+    ${muted(234, 104, "the rest", 'text-anchor="middle"')}
     <g class="cue"><rect class="cue-ring" x="164" y="36" width="140" height="96" rx="12"/></g>
   `, "Success story with the missing failures"),
 
@@ -438,7 +439,7 @@ const VISUALS = {
       <rect x="${22 + (n - 1) * 40}" y="48" width="32" height="44" rx="6" fill="${SOFT}" stroke="${ACCENT}"/>
       ${muted(38 + (n - 1) * 40, 74, "list", 'text-anchor="middle"')}
     `).join("")}
-    <rect class="cue" x="222" y="48" width="72" height="44" rx="6" fill="#fff" stroke="${BAD}" stroke-dasharray="4 3"/>
+    <rect x="222" y="48" width="72" height="44" rx="6" fill="#fff" stroke="${BAD}" stroke-dasharray="4 3"/>
     ${text(258, 74, "?", 'text-anchor="middle"')}
     ${muted(160, 128, "five Decembers, then this year", 'text-anchor="middle"')}
   `, "Expected Christmas list missing this year"),
@@ -448,22 +449,26 @@ import { createdScene } from "./scenes.js";
 
 export function visualFor(drill) {
   if (!drill) return null;
-  if (drill.photo && drill.photo.src) {
+  if (drill.image && drill.image.src) {
     return {
-      photo: drill.photo,
-      caption: "Look first. Tap the detail that matters.",
+      photo: {
+        src: drill.image.src,
+        alt: drill.image.alt || "Scene to inspect",
+        ...(drill.photo || {}),
+      },
+      caption: "",
     };
+  }
+  if (drill.photo && drill.photo.src) {
+    return { photo: drill.photo, caption: "" };
   }
   if (drill.scene) {
     const svg = createdScene(drill.scene);
-    if (svg) return { svg, caption: "Look first. Tap the detail that matters." };
+    if (svg) return { svg, caption: "" };
   }
   const draw = VISUALS[drill.id];
   if (!draw) return null;
-  return {
-    svg: draw(),
-    caption: drill.format === "hotspot" ? "Look first. Tap the detail that matters." : "Look first. The picture is the question.",
-  };
+  return { svg: draw(), caption: "" };
 }
 
 export function hasVisual(drill) {
