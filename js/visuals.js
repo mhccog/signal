@@ -446,9 +446,17 @@ const VISUALS = {
 };
 
 import { createdScene } from "./scenes.js";
+import { chartFor } from "./charts.js";
 
-export function visualFor(drill) {
+export function visualFor(drill, reveal = false) {
   if (!drill) return null;
+  const chart = chartFor(drill, reveal);
+  if (chart && chart.svg && !drill.image) {
+    return { svg: chart.svg, caption: "" };
+  }
+  if (drill.format && drill.format !== "hotspot" && !(drill.image && drill.image.src)) {
+    return chart && chart.svg ? { svg: chart.svg, caption: "" } : null;
+  }
   if (drill.image && drill.image.src) {
     return {
       photo: {

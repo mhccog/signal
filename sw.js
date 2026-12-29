@@ -1,5 +1,5 @@
 /* Bump CACHE on every deploy so the next visit refreshes offline files. */
-const CACHE = "signal-v8";
+const CACHE = "signal-v9";
 
 const ASSETS = [
   "./",
@@ -13,6 +13,7 @@ const ASSETS = [
   "./js/scenes.js",
   "./js/select.js",
   "./js/visuals.js",
+  "./js/charts.js",
   "./data/drills.json",
   "./data/pages.json",
   "./data/progress.json",
@@ -52,6 +53,22 @@ const ASSETS = [
   "./media/extra-sig-05-framing.webp",
   "./media/extra-sig-06-bookshop.webp",
   "./media/extra-evd-06-cafe.webp",
+  "./media/ppl-01.webp",
+  "./media/ppl-04.webp",
+  "./media/ppl-05.webp",
+  "./media/ppl-06.webp",
+  "./media/ppl-07.webp",
+  "./media/ppl-08.webp",
+  "./media/evd-01.webp",
+  "./media/evd-02.webp",
+  "./media/evd-03.webp",
+  "./media/evd-06.webp",
+  "./media/evd-07.webp",
+  "./media/sig-01.webp",
+  "./media/sig-03.webp",
+  "./media/sig-04-junk-shop-closed.webp",
+  "./media/sig-08.webp",
+  "./media/sys-07.webp",
 ].map((path) => new URL(path, self.location).href);
 
 self.addEventListener("install", (event) => {
