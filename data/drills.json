@@ -52,9 +52,9 @@
         {
           "id": "clue",
           "x": 36,
-          "y": 66,
-          "w": 30,
-          "h": 22
+          "y": 70,
+          "w": 28,
+          "h": 14
         }
       ],
       "source": "Created illustration for this drill."
@@ -82,10 +82,10 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 42,
-          "y": 10,
-          "w": 15,
-          "h": 34
+          "x": 49,
+          "y": 14,
+          "w": 14,
+          "h": 44
         }
       ],
       "source": "Created illustration for this drill."
@@ -113,10 +113,10 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 22,
-          "y": 60,
-          "w": 62,
-          "h": 18
+          "x": 23,
+          "y": 75,
+          "w": 63,
+          "h": 15
         }
       ],
       "source": "Created illustration for this drill."
@@ -147,17 +147,17 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 34,
-          "y": 0,
-          "w": 32,
-          "h": 22
+          "x": 42,
+          "y": 13,
+          "w": 10,
+          "h": 15
         },
         {
           "id": "clue-2",
           "x": 54,
-          "y": 38,
-          "w": 12,
-          "h": 16
+          "y": 42,
+          "w": 9,
+          "h": 12
         }
       ],
       "source": "Created illustration for this drill."
@@ -185,10 +185,10 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 30,
-          "y": 28,
-          "w": 40,
-          "h": 58
+          "x": 22,
+          "y": 32,
+          "w": 52,
+          "h": 42
         }
       ],
       "source": "Created illustration for this drill."
@@ -200,8 +200,8 @@
       "format": "hotspot",
       "prompt": "Look at the scene. Tap the detail worth a second look.",
       "answer": "clue",
-      "answer_text": "The CLOSING DOWN sign in the window of W. J. Brown & Son, the shoe repairers.",
-      "explanation": "The shoe repair shop is advertising that it is closing down, while the bakery and florist beside it look as usual. A closing sign is a change worth noticing, but it does not by itself say why the shop is closing.",
+      "answer_text": "The CLOSING DOWN sign in the window of the middle shop, the shoe repairers.",
+      "explanation": "The shoe repair shop in the middle is advertising that it is closing down, while the shops beside it look as usual. A closing sign is a change worth noticing, but it does not by itself say why the shop is closing.",
       "pattern": "Change on a UK high street",
       "spot_in_life": "On a high street, a closing-down notice on one traditional shop is a change to check with the owner, not a story to invent.",
       "drill_type": "Change on a UK high street",
@@ -216,10 +216,10 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 40,
-          "y": 46,
-          "w": 24,
-          "h": 18
+          "x": 28,
+          "y": 36,
+          "w": 20,
+          "h": 28
         }
       ],
       "source": "Created illustration for this drill."
@@ -250,17 +250,17 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 8,
+          "x": 31,
           "y": 2,
-          "w": 34,
-          "h": 40
+          "w": 21,
+          "h": 27
         },
         {
           "id": "clue-2",
-          "x": 28,
-          "y": 42,
-          "w": 22,
-          "h": 30
+          "x": 48,
+          "y": 55,
+          "w": 15,
+          "h": 24
         }
       ],
       "source": "Created illustration for this drill."
@@ -288,9 +288,9 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 62,
+          "x": 66,
           "y": 40,
-          "w": 36,
+          "w": 34,
           "h": 42
         }
       ],
@@ -319,10 +319,10 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 64,
-          "y": 48,
-          "w": 20,
-          "h": 46
+          "x": 82,
+          "y": 32,
+          "w": 16,
+          "h": 64
         }
       ],
       "source": "Created illustration for this drill."
@@ -396,10 +396,10 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 50,
-          "y": 16,
-          "w": 32,
-          "h": 58
+          "x": 21,
+          "y": 17,
+          "w": 13,
+          "h": 26
         }
       ],
       "source": "Created illustration for this drill."
@@ -427,10 +427,10 @@
       "hotspots": [
         {
           "id": "clue",
-          "x": 28,
-          "y": 50,
-          "w": 46,
-          "h": 14
+          "x": 42,
+          "y": 61,
+          "w": 24,
+          "h": 9
         }
       ],
       "source": "Created illustration for this drill."
@@ -838,30 +838,30 @@
       "hotspots": [
         {
           "id": "green_coat",
-          "x": 62,
-          "y": 30,
-          "w": 20,
-          "h": 62
+          "x": 66,
+          "y": 28,
+          "w": 30,
+          "h": 70
         },
         {
           "id": "blue_shirt",
-          "x": 47,
-          "y": 28,
-          "w": 16,
-          "h": 64
+          "x": 41,
+          "y": 22,
+          "w": 23,
+          "h": 76
         },
         {
           "id": "phone_guest",
-          "x": 33,
-          "y": 30,
-          "w": 14,
-          "h": 50
+          "x": 22,
+          "y": 28,
+          "w": 18,
+          "h": 70
         },
         {
           "id": "barman",
-          "x": 8,
-          "y": 30,
-          "w": 16,
+          "x": 0,
+          "y": 22,
+          "w": 17,
           "h": 40
         }
       ],
@@ -873,7 +873,7 @@
       "level": 2,
       "drill_type": "P2 Spot the shift",
       "format": "pick_panel",
-      "prompt": "Same colleague, same day. Tap the panel where his behaviour has shifted from how he was earlier.",
+      "prompt": "Tap the panel where the man looks more closed off.",
       "pattern": "Spot the shift from baseline",
       "answer": "right",
       "answer_text": "The right panel. Best next step: notice the shift, hold a few possible reasons, and later ask a kind, open question.",
@@ -883,7 +883,7 @@
       "note": "People drills are guesses to check, never lie detection.",
       "image": {
         "src": "./media/ppl-05.webp",
-        "alt": "Two panels of colleagues in an office kitchen."
+        "alt": "Two panels of a man at a desk with a laptop."
       },
       "visual": "created",
       "hotspots": [
@@ -954,31 +954,31 @@
       "hotspots": [
         {
           "id": "window_snow",
-          "x": 60,
+          "x": 68,
           "y": 0,
-          "w": 38,
-          "h": 70
+          "w": 32,
+          "h": 62
         },
         {
           "id": "radiator",
-          "x": 58,
-          "y": 72,
-          "w": 40,
-          "h": 28
+          "x": 77,
+          "y": 64,
+          "w": 23,
+          "h": 26
         },
         {
           "id": "arms",
-          "x": 30,
-          "y": 50,
-          "w": 30,
-          "h": 25
+          "x": 36,
+          "y": 48,
+          "w": 26,
+          "h": 24
         },
         {
           "id": "side_table",
           "x": 0,
-          "y": 70,
-          "w": 25,
-          "h": 30
+          "y": 62,
+          "w": 24,
+          "h": 36
         }
       ],
       "answer_mode": "any"
@@ -1005,24 +1005,24 @@
       "hotspots": [
         {
           "id": "notepad",
-          "x": 40,
-          "y": 56,
-          "w": 18,
-          "h": 20
+          "x": 36,
+          "y": 58,
+          "w": 20,
+          "h": 13
         },
         {
           "id": "face",
           "x": 40,
-          "y": 30,
-          "w": 16,
-          "h": 25
+          "y": 28,
+          "w": 13,
+          "h": 19
         },
         {
           "id": "desk_left",
           "x": 0,
-          "y": 70,
-          "w": 30,
-          "h": 30
+          "y": 63,
+          "w": 23,
+          "h": 25
         }
       ],
       "answer_mode": "one",
@@ -1074,24 +1074,24 @@
       "hotspots": [
         {
           "id": "alone_right",
-          "x": 86,
-          "y": 38,
-          "w": 13,
-          "h": 58
+          "x": 88,
+          "y": 30,
+          "w": 12,
+          "h": 68
         },
         {
           "id": "group_middle",
           "x": 30,
-          "y": 35,
-          "w": 50,
-          "h": 60
+          "y": 28,
+          "w": 57,
+          "h": 68
         },
         {
           "id": "group_left",
-          "x": 5,
-          "y": 35,
-          "w": 25,
-          "h": 60
+          "x": 0,
+          "y": 28,
+          "w": 28,
+          "h": 68
         }
       ],
       "answer_mode": "one",
@@ -2118,31 +2118,31 @@
       "hotspots": [
         {
           "id": "noticeboard",
-          "x": 3,
-          "y": 8,
-          "w": 20,
-          "h": 42
+          "x": 2,
+          "y": 10,
+          "w": 27,
+          "h": 40
         },
         {
           "id": "brake",
-          "x": 36,
-          "y": 40,
+          "x": 45,
+          "y": 50,
           "w": 12,
-          "h": 14
+          "h": 16
         },
         {
           "id": "car",
-          "x": 45,
+          "x": 24,
           "y": 8,
-          "w": 40,
+          "w": 52,
           "h": 40
         },
         {
           "id": "customer",
-          "x": 0,
-          "y": 40,
+          "x": 50,
+          "y": 42,
           "w": 22,
-          "h": 58
+          "h": 56
         }
       ],
       "answer_mode": "one",
@@ -2450,45 +2450,45 @@
       "hotspots": [
         {
           "id": "lunch_deal",
-          "x": 20,
+          "x": 6,
           "y": 6,
-          "w": 24,
-          "h": 12
+          "w": 31,
+          "h": 8
         },
         {
           "id": "no_oat",
-          "x": 33,
-          "y": 54,
-          "w": 16,
-          "h": 16
-        },
-        {
-          "id": "card",
-          "x": 66,
-          "y": 62,
-          "w": 10,
-          "h": 12
+          "x": 23,
+          "y": 61,
+          "w": 9,
+          "h": 9
         },
         {
           "id": "cash_only",
-          "x": 27,
+          "x": 42,
           "y": 66,
-          "w": 16,
-          "h": 16
+          "w": 9,
+          "h": 10
+        },
+        {
+          "id": "card",
+          "x": 56,
+          "y": 59,
+          "w": 8,
+          "h": 8
         },
         {
           "id": "menu_prices",
-          "x": 10,
+          "x": 6,
           "y": 14,
-          "w": 34,
-          "h": 30
+          "w": 31,
+          "h": 22
         },
         {
-          "id": "lamp",
-          "x": 60,
-          "y": 8,
-          "w": 14,
-          "h": 22
+          "id": "cake",
+          "x": 0,
+          "y": 61,
+          "w": 15,
+          "h": 19
         }
       ],
       "answer_mode": "all",
@@ -2681,31 +2681,31 @@
       "hotspots": [
         {
           "id": "dog",
-          "x": 70,
-          "y": 62,
-          "w": 28,
-          "h": 28
+          "x": 54,
+          "y": 68,
+          "w": 35,
+          "h": 22
         },
         {
           "id": "rope",
-          "x": 18,
-          "y": 38,
-          "w": 14,
-          "h": 30
+          "x": 16,
+          "y": 30,
+          "w": 8,
+          "h": 26
         },
         {
           "id": "door",
-          "x": 30,
-          "y": 10,
-          "w": 24,
-          "h": 70
+          "x": 9,
+          "y": 17,
+          "w": 40,
+          "h": 64
         },
         {
-          "id": "window",
-          "x": 66,
-          "y": 30,
-          "w": 12,
-          "h": 22
+          "id": "lamp",
+          "x": 2,
+          "y": 19,
+          "w": 9,
+          "h": 13
         }
       ],
       "answer_mode": "one"
@@ -2784,38 +2784,38 @@
       "hotspots": [
         {
           "id": "dealer_tag",
-          "x": 34,
-          "y": 6,
-          "w": 12,
-          "h": 18
+          "x": 43,
+          "y": 13,
+          "w": 8,
+          "h": 11
         },
         {
           "id": "ash",
-          "x": 50,
-          "y": 56,
-          "w": 24,
-          "h": 18
+          "x": 49,
+          "y": 68,
+          "w": 14,
+          "h": 11
         },
         {
           "id": "plastic",
-          "x": 0,
-          "y": 78,
-          "w": 18,
-          "h": 22
+          "x": 11,
+          "y": 85,
+          "w": 28,
+          "h": 13
         },
         {
-          "id": "driver",
-          "x": 20,
-          "y": 10,
-          "w": 42,
-          "h": 70
+          "id": "headrest",
+          "x": 80,
+          "y": 7,
+          "w": 19,
+          "h": 27
         },
         {
           "id": "wheel",
-          "x": 8,
-          "y": 36,
-          "w": 16,
-          "h": 22
+          "x": 30,
+          "y": 26,
+          "w": 15,
+          "h": 25
         }
       ],
       "answer_mode": "all",
