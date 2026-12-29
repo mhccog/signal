@@ -1,6 +1,6 @@
 # Signal · Drill library
 
-*First draft 16 Dec 2026. Short, phone-friendly drills, about 5 minutes each, across six live areas: **people, chess and puzzles, numbers and data, systems and events, everyday patterns, hidden signals**. Chart drills were removed from the live bank.*
+*First draft 16 Dec 2026. Short, phone-friendly drills, about 5 minutes each, across Spot It and five other live areas: **people, numbers and data, systems and events, everyday patterns, hidden signals**.*
 
 ## How every drill works (the same loop)
 
@@ -23,8 +23,26 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 
 > **Say it better**
 > **Quick version:** got it wrong
-> **Clearer version:** I called a range, but it was an uptrend; I missed the higher low on the left.
+> **Clearer version:** I called a real trend, but the ups and downs were just noise; I missed how small the change was.
 > **Why:** Name the specific thing. Saying *which cue* you missed is what turns a miss into a lesson.
+
+---
+
+## Spot It · Scene spotting
+
+**The point:** the picture is the question. Tap the detail worth a second look, or say nothing unusual.
+
+### T1 · Signs of wear
+- **Format:** a street, doorway or step. Tap the worn patch.
+- **Feedback:** name the wear, then one real-life place to look.
+
+### T2 · Absence of the expected
+- **Format:** a workshop or shop window. Tap what is missing.
+- **Feedback:** a missing expected sign is a question, not an answer.
+
+### T9 · Nothing unusual
+- **Format:** some scenes have no meaningful clue. Use **Nothing unusual**.
+- **Feedback:** not every scene hides a pattern.
 
 ---
 
@@ -74,85 +92,7 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 
 ---
 
-## Area 2 · Charts (removed from the live bank)
-
-**The point:** chart drills are no longer in the live Signal bank. The notes below stay as the old library record.
-
-*Practice only, not trade advice. Trading method belongs to Cyrus's Trading bot.*
-
-*Practice only, not trade advice. Trading method belongs to Cyrus's Trading bot. Judge reads by process and many reps, because markets are noisy and feedback can mislead (`science.md` §5).*
-
-### C1 · Name the structure
-- **Format:** Signal shows a chart snapshot with the right side hidden. Cyrus names the structure: uptrend, downtrend, range, or transition. Uses swing highs and lows only.
-- **Example:** "EUR/USD, 1-hour. Higher highs and higher lows? Or overlapping?"
-- **Feedback:** reveal, then ask which swing points he used.
-- **Scale:** L1 clean trends → L2 ranges and chop → L3 transitions, where the trend is changing.
-
-### C2 · What happens next? (replay)
-- **Format:** using TradingView Bar Replay or a chart trainer, pause at a decision point. Cyrus calls: continue, reverse, or chop. Step forward 5–10 bars.
-- **Feedback:** grade the *reasoning* (level, rejection, momentum), not whether the move "won". Log both.
-- **Scale:** L1 clear levels → L2 failed breaks → L3 lower timeframes with more noise.
-
-### C3 · Find the level
-- **Format:** chart shown; Cyrus marks the one or two prices where reactions happened before.
-- **Feedback:** compare with where price actually reacted later.
-- **Scale:** more levels, less obvious touches.
-
-### C4 · Pattern trainer reps
-- **Format:** 5 minutes on the free [Candlestick Pattern Trainer](https://candlestrainer.com/) or [ChartTrainer](https://www.charttrainer.com/). Name the pattern, say buy/sell/wait.
-- **Feedback:** the site's own instant feedback, plus one line to Signal on any pattern missed twice.
-- **Scale:** Basics → All patterns → mixed with "no pattern" charts.
-- *Note:* these trainers use named candlestick patterns. Treat them as shape-recognition practice.
-
-### C5 · Real or random?
-- **Format:** Signal shows two small chart snippets: one real market slice, one shuffled or simulated random walk (labelled only after the call). Cyrus says which is which, or "can't tell".
-- **Feedback:** discuss which features he used. Point out that randomness often *looks* patterned (`science.md` §8a). "Can't tell" is sometimes the best answer.
-- **Scale:** make the random one more trend-like.
-
-### C6 · Miss journal review
-- **Format:** once a week, revisit 3 charts he misread. Say what he saw then and what he sees now.
-- **Feedback:** look for a repeated mistake (e.g. calling reversals too early).
-
-> **Say it better**
-> **Quick version:** it's going up
-> **Clearer version:** Higher highs and higher lows since the open, so I read it as an uptrend, unless it breaks the last low.
-> **Why:** Honest hedging. Give the evidence and the condition that would prove you wrong.
-
----
-
-## Area 3 · Chess and puzzles
-
-**The point:** chess gives instant, honest feedback, so it's the cleanest place to train your eye.
-
-*Chess is a high-validity training ground with instant feedback (`science.md` §5). No chess skill is needed for the first levels.*
-
-### K1 · Five Lichess puzzles
-- **Format:** 5 puzzles on [Lichess Puzzles](https://lichess.org/training). Before moving, say the *theme* you suspect (fork, pin, mate threat…).
-- **Feedback:** Lichess shows the solution. Log the theme of any miss.
-- **Scale:** easier rated puzzles → adaptive rating → timed "Puzzle Streak".
-
-### K2 · Theme sort
-- **Format:** Signal sends 4 puzzle positions (from the Lichess puzzle database) and a list of themes. Cyrus matches each to a theme without solving fully.
-- **Feedback:** show the theme tag and the key move.
-- **Scale:** add themes that look alike.
-
-### K3 · Position snapshot (chunking test, like de Groot)
-- **Format:** look at a real game position for 5 seconds, hide it, and describe it in one sentence: "whose pieces are active, where is the tension?"
-- **Feedback:** compare with Signal's one-sentence summary (checked with the Stockfish engine on the box if needed).
-- **Scale:** 5 seconds → 3 seconds; simple → complex positions.
-
-### K4 · Mate or not?
-- **Format:** quick yes/no: is there a mate in one? 8 positions in 3 minutes.
-- **Feedback:** instant answer; track speed and accuracy separately.
-- **Scale:** add "mate in two" and near-miss positions.
-
-### K5 · Woodpecker loop
-- **Format:** keep a small set of 10–20 puzzles he got wrong, and redo them on later days, aiming to recognise them faster each time. (The "Woodpecker Method" repeats a fixed puzzle set in faster cycles; see `social.md`.)
-- **Feedback:** compare recognition time and accuracy across repeats.
-
----
-
-## Area 4 · Numbers and data
+## Area 2 · Numbers and data
 
 **The point:** find the rule, the odd one out, or the real trend, and always say why.
 
@@ -195,7 +135,7 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 
 ---
 
-## Area 5 · Systems and events
+## Area 3 · Systems and events
 
 **The point:** spot the loops, test the assumptions, and say what would change your mind.
 
@@ -225,7 +165,7 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 - **Scale:** beliefs he feels strongly about.
 
 ### S5 · Signposts
-- **Format:** pick a developing story (news, a market theme, a local change). Cyrus lists 2–3 signs that would show which way it's going.
+- **Format:** pick a developing story (news, a local change, a public project). Cyrus lists 2–3 signs that would show which way it's going.
 - **Feedback:** are the signs observable and checkable later? Review them in a week.
 - **Scale:** vaguer situations.
 
@@ -246,7 +186,7 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 
 ---
 
-## Area 6 · Everyday patterns (incentives, framing, decisions and daily life)
+## Area 4 · Everyday patterns (incentives, framing, decisions and daily life)
 
 **The point:** notice the hidden pattern in ordinary choices: who gains, what the wording does, and whether a result is just a return to normal.
 
@@ -286,7 +226,7 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 
 ---
 
-## Area 7 · Hidden signals (what most people walk past)
+## Area 5 · Hidden signals (what most people walk past)
 
 **The point:** notice what is missing, who is absent from the picture, and small early hints, then check before you conclude.
 
@@ -317,14 +257,13 @@ This copies the recipe behind perceptual-learning training: many short trials, a
 ---
 
 ## Weekly mix (for Signal)
-- Rotate areas so each week touches all seven, but weight toward Cyrus's picks.
+- Rotate areas so each week touches all five, but weight toward Cyrus's picks.
 - Mix drill types within a session (interleaving), and bring back misses after 1, 3, 7 days (spacing). See `plan.md`.
 
 ## Words to own
 
 - **Baseline:** how someone or something normally behaves. *Say it:* "What's their baseline? I need that before I read a change."
 - **Cluster:** several cues pointing the same way. *Say it:* "One cue's nothing; that's a cluster, though."
-- **Structure (on a chart):** the shape of highs and lows: trend, range or transition. *Say it:* "The structure's a range until it breaks out."
 - **Outlier:** a value far from the rest. *Say it:* "That week's an outlier; let's check why before we count it."
 - **Signpost:** an early sign that shows which way something is going. *Say it:* "A signpost would be stock levels falling."
 - **Key assumption:** something your view depends on being true. *Say it:* "My key assumption is that demand holds; if not, I'm wrong."

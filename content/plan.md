@@ -5,9 +5,9 @@
 ## Before day 1 (2 minutes)
 
 **The point:** pick your order, then it's five minutes a day. Two minutes to set up.
-- Cyrus picks his **focus order**. Default: people → chess and puzzles → numbers and data → systems and events → everyday patterns → hidden signals.
+- Cyrus picks his **focus order**. Default: Spot It → people → numbers and data → systems and events → everyday patterns → hidden signals.
 - Signal takes a **baseline**: 2 quick drills in each area (12 mini-calls). Record accuracy; this is the starting line, not a grade.
-- Optional: open the three starters in `courses.md` (Lichess Puzzles, Candlestick Pattern Trainer, CIA *Psychology of Intelligence Analysis*).
+- Optional: open the three starters in `courses.md` (CIA *Psychology of Intelligence Analysis*, Gapminder test, Read the Room).
 
 ## The daily routine (about 5 minutes)
 
@@ -26,7 +26,7 @@ If a day is missed, just carry on. Don't double up.
 ### Week 1 · Learn the loop (days 1–7)
 | Day | Area | Drill |
 |---|---|---|
-| 1 | Chess and puzzles | K1 Five Lichess puzzles (easy) |
+| 1 | Spot It | T1 Signs of wear |
 | 2 | People | P1 Baseline snapshot |
 | 3 | Everyday patterns | E1 Hidden incentives |
 | 4 | Numbers and data | N1 What comes next? |
@@ -39,7 +39,7 @@ Goal: build the habit and learn to commit *before* the reveal.
 ### Week 2 · Build chunks (days 8–14)
 | Day | Area | Drill |
 |---|---|---|
-| 8 | Chess and puzzles | K2 Theme sort |
+| 8 | Everyday patterns | E2 Subtext and avoided questions |
 | 9 | Hidden signals | G2 Survivorship bias |
 | 10 | People | P3 Cluster or single cue? |
 | 11 | Review of misses | redo 5 misses from week 1 (spacing) |
@@ -52,7 +52,7 @@ Goal: name the patterns in his own words; start a personal "chunk list" (one lin
 ### Week 3 · Mix it up (days 15–21)
 | Day | Area | Drill |
 |---|---|---|
-| 15 | Mixed | Interleaved reps across the six areas |
+| 15 | Mixed | Interleaved reps across Spot It and the other areas |
 | 16 | People | P4 Muted clip |
 | 17 | Everyday patterns | E3 Anchoring and framing |
 | 18 | Systems and events | S2 Same pattern, different field |
@@ -65,7 +65,7 @@ Goal: interleaving. Mixed types force him to work out *which kind* of pattern he
 ### Week 4 · Harder and real-world (days 22–30)
 | Day | Area | Drill |
 |---|---|---|
-| 22 | Chess and puzzles | K5 Woodpecker loop on past misses |
+| 22 | Numbers and data | N2 Odd one out |
 | 23 | Hidden signals | G1 at L3 (missing expected signs) |
 | 24 | People | P6 Room read in 30 seconds |
 | 25 | Systems and events | S7 Forecast and score |
@@ -89,7 +89,7 @@ Goal: handle noise and "nothing here" cases, and see progress against day 0.
 
 > **Say it better**
 > **Quick version:** did ok this week
-> **Clearer version:** I hit 6 out of 7 days; charts were 70% right, people 50%, so next week I'll weight people.
+> **Clearer version:** I hit 6 out of 7 days; numbers were 70% right, people 50%, so next week I'll weight people.
 > **Why:** Name the specific thing. Numbers plus one decision make the review useful.
 
 ## How Signal tracks progress
@@ -99,13 +99,13 @@ Keep a simple log (a table or file such as `progress.csv`; not yet created). One
 | Field | Example |
 |---|---|
 | date | 2026-12-17 |
-| area | charts |
-| drill | C1 |
+| area | numbers |
+| drill | N1 |
 | level | L1 |
 | result | ✅ / ❌ / 🤔 |
 | cues_named | yes / no |
 | seconds | 25 |
-| note | "called range, missed lower high" |
+| note | "called a trend, missed the usual ups and downs" |
 
 **Measures that matter**
 - **Accuracy per area**, over rolling windows of 20+ calls. Don't read single days.
@@ -140,19 +140,19 @@ Keep a simple log (a table or file such as `progress.csv`; not yet created). One
 ## Added by Signal · 16 Dec 2026: method summary, links to other bots, drill bank and levelling
 
 ### The method in one paragraph
-Drills copy the recipe behind Kellman's perceptual-learning modules: many short trials, a call, instant feedback, and adaptive repeats ([Kellman & Garrigan 2009](https://kellmanlab.psych.ucla.edu/wp-content/uploads/sites/357/2025/09/kellman_garrigan_2009.pdf); [Wise & Kellman](https://pmc.ncbi.nlm.nih.gov/articles/PMC6474667/)). They target the kind of pattern recognition chess masters build up as "chunks" ([Chase & Simon 1973](https://doi.org/10.1016/0010-0285(73)90004-2)). Practice is deliberate: a clear target, full attention and feedback ([Ericsson, Krampe & Tesch-Römer 1993](https://doi.org/10.1037/0033-295X.100.3.363)). Sessions mix areas and pattern types (interleaving: [Rohrer & Taylor 2007](https://doi.org/10.1007/s11251-007-9015-8); [Rohrer 2012](https://doi.org/10.1007/s10648-012-9201-3)), and misses come back after gaps (spacing: [Cepeda et al. 2006](https://doi.org/10.1037/0033-2909.132.3.354)). Answering from memory before the reveal is itself practice ([Roediger & Karpicke 2006](https://pubmed.ncbi.nlm.nih.gov/16507066/)). Full detail and ratings are in `science.md`.
+Drills copy the recipe behind Kellman's perceptual-learning modules: many short trials, a call, instant feedback, and adaptive repeats ([Kellman & Garrigan 2009](https://kellmanlab.psych.ucla.edu/wp-content/uploads/sites/357/2025/09/kellman_garrigan_2009.pdf); [Wise & Kellman](https://pmc.ncbi.nlm.nih.gov/articles/PMC6474667/)). They target the kind of pattern recognition experts build up as "chunks" ([Chase & Simon 1973](https://doi.org/10.1016/0010-0285(73)90004-2)). Practice is deliberate: a clear target, full attention and feedback ([Ericsson, Krampe & Tesch-Römer 1993](https://doi.org/10.1037/0033-295X.100.3.363)). Sessions mix areas and pattern types (interleaving: [Rohrer & Taylor 2007](https://doi.org/10.1007/s11251-007-9015-8); [Rohrer 2012](https://doi.org/10.1007/s10648-012-9201-3)), and misses come back after gaps (spacing: [Cepeda et al. 2006](https://doi.org/10.1037/0033-2909.132.3.354)). Answering from memory before the reveal is itself practice ([Roediger & Karpicke 2006](https://pubmed.ncbi.nlm.nih.gov/16507066/)). Full detail and ratings are in `science.md`.
 
 ### How each area links to Cyrus's other bots
 | Signal area | Linked bot / site | How they fit |
 |---|---|---|
 | People | Read the Room (https://mhccog.github.io/read-the-room/), Read Anyone, Read & Connect | Those sites teach *what* to look for; Signal drills *seeing* it quickly. Reads are guesses to check, never lie detection. Read & Connect content uses only Chase Hughes' work, so Signal doesn't mix other teachers into it. Soma's science notes add the evidence caveats. |
 | Systems and events | Bedrock (`/workspace/bedrock/`) | Bedrock explains how things work (its framework and domains map); Signal drills spotting repeating patterns such as feedback loops and cycles. |
-| Chess and puzzles, numbers and data | none specific | Standalone training grounds with clear right answers. |
+| Numbers and data | none specific | Standalone training ground with clear right answers. |
 | Everyday patterns | none specific | Drills incentives, sunk costs, framing, base rates, avoided questions, friction, pressure and regression to the mean. |
 | Hidden signals | none specific | Drills missing expected signs, survivorship bias, detail mismatches, weak early signals, connector gaps and asymmetric bets. |
 
 ### Drill bank and tracker (new files)
-- `drills/drills.json` and `drills/README.md`: 51 ready-to-send drill items (8 people, 10 chess, 9 numbers, 8 systems, 8 everyday patterns, 8 hidden signals) with answers and explanations. Each item names the `drills.md` drill type it belongs to. Charts were removed from the live bank.
+- `drills/drills.json` and `drills/README.md`: 61 ready-to-send drill items (20 Spot It, 8 people, 9 numbers, 8 systems, 8 everyday patterns, 8 hidden signals) with answers and explanations. Each item names the `drills.md` drill type it belongs to. Charts and chess were removed from the live bank.
 - `progress.json`: empty tracker (date, drill_id, area, level, correct, response_time_seconds, cues_named, note) plus level rules. `progress.csv` is the same log as a table, with a header row only.
 
 ### Levelling rule used by the tracker
@@ -163,6 +163,6 @@ Drills copy the recipe behind Kellman's perceptual-learning modules: many short 
 ## Words to own
 
 - **Rep:** one round of look, call, reveal. *Say it:* "Just five reps today, but each one scored."
-- **Level up:** moving to harder drills once you're accurate. *Say it:* "I'm at 80% on charts, so let's level up."
+- **Level up:** moving to harder drills once you're accurate. *Say it:* "I'm at 80% on numbers, so let's level up."
 - **Streak:** days in a row you've practised. *Say it:* "I'm on a ten-day streak; I don't want to break it."
 - **Debrief:** a short look back at what happened. *Say it:* "Quick debrief: what I noticed, what I assumed, what I'd ask next time."

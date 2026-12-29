@@ -94,7 +94,62 @@ def render_markdown(text: str) -> str:
     )
     rendered = rendered.replace("<table>", '<div class="table-scroll"><table>')
     rendered = rendered.replace("</table>", "</table></div>")
+    rendered = lead_with_visual(rendered)
+    rendered = fold_long_sections(rendered)
     return rendered
+
+
+PAGE_VISUALS = {
+    "Signal · 30-day starter plan": "Thirty days, five minutes, look then call.",
+    "Signal · The science of spotting patterns": "Look, notice, then check the pattern.",
+    "Signal · Courses and resources for learning to spot patterns": "Short reps beat long reading.",
+    "Signal · Open-source GitHub repos": "Building blocks, not a ready-made trainer.",
+    "Signal · Social media and community sources": "Community colour, not proof.",
+    "Signal · Drill library": "The picture is the question.",
+    "Signal": "See the pattern.",
+}
+
+
+def lead_with_visual(rendered: str) -> str:
+    title = ""
+    match = re.search(r"<h1[^>]*>(.*?)</h1>", rendered)
+    if match:
+        title = re.sub(r"<[^>]+>", "", match.group(1))
+    caption = PAGE_VISUALS.get(title, "Look first, then read.")
+    banner = (
+        '<div class="page-visual" aria-hidden="true">'
+        '<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="360" height="120" fill="#E7F0F8"/>'
+        '<circle cx="72" cy="60" r="22" fill="#1F5A9A"/>'
+        '<rect x="112" y="38" width="200" height="16" rx="8" fill="#C9D8E8"/>'
+        '<rect x="112" y="66" width="148" height="16" rx="8" fill="#D4E4F2"/>'
+        f'<text x="180" y="108" text-anchor="middle" fill="#1D1D1F" font-size="12" '
+        f'font-family="-apple-system,BlinkMacSystemFont,sans-serif">{html.escape(caption)}</text>'
+        "</svg></div>"
+    )
+    if match:
+        return rendered[: match.end()] + "\n" + banner + rendered[match.end() :]
+    return banner + rendered
+
+
+def fold_long_sections(rendered: str) -> str:
+    parts = re.split(r"(<h2\b[^>]*>.*?</h2>)", rendered)
+    if len(parts) < 3:
+        return rendered
+    out = [parts[0]]
+    index = 1
+    first = True
+    while index < len(parts):
+        heading = parts[index]
+        body = parts[index + 1] if index + 1 < len(parts) else ""
+        if first or "words-to-own" in heading or "Words to own" in heading:
+            out.append(heading)
+            out.append(body)
+            first = False
+        else:
+            out.append(f"<details><summary>{heading}</summary>\n{body}\n</details>")
+        index += 2
+    return "".join(out)
 
 
 def textify(fragment: str) -> str:

@@ -45,8 +45,8 @@ const VISUALS = {
   "PPL-01": () => svg(`
     ${card(16, 28, 136, 112, SOFT)}
     ${card(168, 28, 136, 112)}
-    ${text(84, 52, "Baseline", 'text-anchor="middle" font-weight="700"')}
-    ${text(236, 52, "This moment", 'text-anchor="middle" font-weight="700"')}
+    ${text(84, 52, "Usual", 'text-anchor="middle" font-weight="700"')}
+    ${text(236, 52, "Now", 'text-anchor="middle" font-weight="700"')}
     <circle cx="84" cy="86" r="16" fill="${ACCENT}"/>
     <circle cx="236" cy="86" r="16" fill="${SLATE}"/>
     ${muted(84, 124, "relaxed normal", 'text-anchor="middle"')}
@@ -177,7 +177,7 @@ const VISUALS = {
     <rect class="cue" x="188" y="36" width="56" height="96" rx="6" fill="${ACCENT}"/>
     ${text(120, 150, "81%", 'text-anchor="middle"')}
     ${text(216, 150, "84%", 'text-anchor="middle"')}
-    ${text(250, 28, "axis starts at 80", 'text-anchor="end"')}
+    ${text(250, 28, "score", 'text-anchor="end"')}
   `, "Misleading bar chart with axis starting at 80"),
 
   "NUM-07": () => svg(`
@@ -209,7 +209,7 @@ const VISUALS = {
       const y = 132 - (n - 40) * 1.5;
       return `<circle class="${n === 95 ? "cue" : ""}" cx="${x}" cy="${y}" r="${n === 95 ? 7 : 5}" fill="${n === 95 ? BAD : ACCENT}"/>`;
     }).join("")}
-    ${text(204, 28, "95 stands apart", 'text-anchor="middle"')}
+    ${text(204, 28, "daily coffees", 'text-anchor="middle"')}
   `, "Scatter plot with one outlier at 95"),
 
   "SYS-01": () => svg(`
@@ -379,8 +379,8 @@ const VISUALS = {
     ${[[92, 78], [118, 84], [206, 80], [232, 76], [150, 128], [172, 136]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${BAD}"/>`).join("")}
     <circle class="cue" cx="160" cy="36" r="16" fill="none" stroke="${ACCENT}" stroke-dasharray="3 2"/>
     <circle class="cue" cx="160" cy="86" r="14" fill="none" stroke="${ACCENT}" stroke-dasharray="3 2"/>
-    ${muted(160, 160, "hits on wings and tail · blank engines and cockpit", 'text-anchor="middle"')}
-  `, "Wald bomber hit map with blank engines and cockpit"),
+    ${muted(160, 160, "hits marked on the planes that came back", 'text-anchor="middle"')}
+  `, "Wald bomber hit map of planes that came back"),
 
   "SIG-03": () => svg(`
     ${card(16, 28, 140, 112)}
@@ -412,8 +412,8 @@ const VISUALS = {
     <path d="M86 70 H96 M108 60 V84" stroke="${ACCENT}" stroke-width="2"/>
     <path d="M234 70 H224 M212 60 V84" stroke="${ACCENT}" stroke-width="2"/>
     <path class="cue" d="M124 70 H196" stroke="${ACCENT}" stroke-width="2.4" stroke-dasharray="5 4"/>
-    ${muted(160, 140, "two clusters, missing bridge", 'text-anchor="middle"')}
-  `, "Structural hole network with a missing bridge"),
+    ${muted(160, 140, "two groups, a gap between them", 'text-anchor="middle"')}
+  `, "Two groups with a gap between them"),
 
   "SIG-06": () => svg(`
     <rect x="70" y="108" width="56" height="28" rx="8" fill="${SLATE}"/>
@@ -439,21 +439,33 @@ const VISUALS = {
       ${muted(38 + (n - 1) * 40, 74, "list", 'text-anchor="middle"')}
     `).join("")}
     <rect class="cue" x="222" y="48" width="72" height="44" rx="6" fill="#fff" stroke="${BAD}" stroke-dasharray="4 3"/>
-    ${text(258, 74, "none", 'text-anchor="middle"')}
-    ${muted(160, 128, "five Decembers with a list, then a gap", 'text-anchor="middle"')}
+    ${text(258, 74, "?", 'text-anchor="middle"')}
+    ${muted(160, 128, "five Decembers, then this year", 'text-anchor="middle"')}
   `, "Expected Christmas list missing this year"),
 };
 
+import { createdScene } from "./scenes.js";
+
 export function visualFor(drill) {
-  if (!drill || drill.area === "chess") return null;
+  if (!drill) return null;
+  if (drill.photo && drill.photo.src) {
+    return {
+      photo: drill.photo,
+      caption: "Look first. Tap the detail that matters.",
+    };
+  }
+  if (drill.scene) {
+    const svg = createdScene(drill.scene);
+    if (svg) return { svg, caption: "Look first. Tap the detail that matters." };
+  }
   const draw = VISUALS[drill.id];
   if (!draw) return null;
   return {
     svg: draw(),
-    caption: "Look first. The picture is the pattern.",
+    caption: drill.format === "hotspot" ? "Look first. Tap the detail that matters." : "Look first. The picture is the question.",
   };
 }
 
 export function hasVisual(drill) {
-  return Boolean(drill && drill.area !== "chess" && VISUALS[drill.id]);
+  return Boolean(visualFor(drill));
 }

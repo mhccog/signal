@@ -1,16 +1,16 @@
 /* Bump CACHE on every deploy so the next visit refreshes offline files. */
-const CACHE = "signal-v4";
+const CACHE = "signal-v6";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./css/app.css",
   "./js/app.js",
-  "./js/board.js",
   "./js/dom.js",
   "./js/player.js",
   "./js/progress.js",
   "./js/schedule.js",
+  "./js/scenes.js",
   "./js/select.js",
   "./js/visuals.js",
   "./data/drills.json",
@@ -22,6 +22,12 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
+  "./media/desire-line.jpg",
+  "./media/spar-to-let.jpg",
+  "./media/bexhill-empty.jpg",
+  "./media/walsham-empty.jpg",
+  "./media/pickworth-steps.jpg",
+  "./media/tivoli-menu.jpg",
 ].map((path) => new URL(path, self.location).href);
 
 self.addEventListener("install", (event) => {

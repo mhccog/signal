@@ -35,8 +35,8 @@ const ICONS = {
 };
 
 const AREA_ICONS = {
+  spot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M16 16.2 20.2 20.4"/><path d="M11 8.2v5.6M8.2 11h5.6"/></svg>',
   people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5S14 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2 .3 3.6 1.6 4.2 4.4"/></svg>',
-  chess: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h8"/><path d="M9 20v-2.2c0-1 .6-1.6 1.4-2.1L12 14.6l1.6 1.1c.8.5 1.4 1.1 1.4 2.1V20"/><path d="M10 12.4c-1.6-.4-2.6-1.7-2.6-3.3 0-2.4 2-4.1 4.6-4.1 1.4 0 2.4.4 3.2 1.2L17 8.2l-1.4.4.6 1.6-2 .4.4 1.8H10z"/></svg>',
   numbers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V9"/><path d="M10 19V5"/><path d="M15 19v-7"/><path d="M20 19V8"/><path d="M4 19h17"/></svg>',
   systems: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="7" r="2.2"/><circle cx="17.5" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8.4 8.4 10.6 15"/><path d="M15.6 8.4 13.4 15"/><path d="M8.7 7h6.6"/></svg>',
   everyday: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6.05 6.05l1.27 1.27M16.68 16.68l1.27 1.27M17.95 6.05l-1.27 1.27M7.32 16.68l-1.27 1.27"/></svg>',
@@ -177,9 +177,8 @@ function areaCard(area, wide = false) {
 }
 
 function appendAreaCards(grid) {
-  AREAS.forEach((area, index) => {
-    const lastOdd = AREAS.length % 2 === 1 && index === AREAS.length - 1;
-    grid.append(areaCard(area, lastOdd));
+  AREAS.filter((area) => area !== "spot").forEach((area) => {
+    grid.append(areaCard(area));
   });
 }
 
@@ -203,8 +202,8 @@ function viewHome() {
     el("button", {
       class: "btn btn-primary",
       type: "button",
-      text: "Start a drill",
-      onClick: () => go("#/play"),
+      text: "Spot It",
+      onClick: () => go("#/play/spot"),
     }),
     el("p", { class: "muted", text: "Progress stays on this phone." }),
   ]));
@@ -217,7 +216,7 @@ function viewHome() {
         el("strong", { text: "The point:" }),
         " pick your order, then it's five minutes a day. Two minutes to set up.",
       ]),
-      el("p", { text: "Default: people → chess and puzzles → numbers and data → systems and events → everyday patterns → hidden signals." }),
+      el("p", { text: "Default: Spot It → people → numbers and data → systems and events → everyday patterns → hidden signals." }),
       el("div", { class: "stack-btns" }, [
         el("button", {
           class: "btn btn-primary",
@@ -265,13 +264,22 @@ function viewHome() {
 
   const grid = el("div", { class: "area-grid" });
   grid.append(el("button", {
+    class: "area-card wide spot-hero",
+    type: "button",
+    onClick: () => go("#/play/spot"),
+  }, [
+    iconTile("spot"),
+    el("strong", { text: "Spot It" }),
+    el("span", { text: "Look at the scene. Tap what is worth a second look." }),
+  ]));
+  grid.append(el("button", {
     class: "area-card wide",
     type: "button",
     onClick: () => go("#/play/eye"),
   }, [
     iconTile("eye"),
     el("strong", { text: "Visual Eye" }),
-    el("span", { text: "Five quick visual spots. A live pace bar keeps the sprint punchy." }),
+    el("span", { text: "Quick visual spots. A live pace bar keeps the sprint punchy." }),
   ]));
   grid.append(el("button", {
     class: "area-card wide",
@@ -340,9 +348,18 @@ function viewPicker() {
   root.append(el("section", { class: "page-head" }, [
     el("p", { class: "kicker", text: "Drill" }),
     el("h1", { class: "display", text: "Pick an area." }),
-    el("p", { class: "lede", text: "Mixed interleaves the six areas. Each area stays at your current level." }),
+    el("p", { class: "lede", text: "Mixed interleaves Spot It with the other five areas. Each area stays at your current level." }),
   ]));
   const grid = el("div", { class: "area-grid" });
+  grid.append(el("button", {
+    class: "area-card wide spot-hero",
+    type: "button",
+    onClick: () => go("#/play/spot"),
+  }, [
+    iconTile("spot"),
+    el("strong", { text: "Spot It" }),
+    el("span", { text: "Tap the detail in the scene." }),
+  ]));
   grid.append(el("button", {
     class: "area-card wide",
     type: "button",
@@ -350,7 +367,7 @@ function viewPicker() {
   }, [
     iconTile("eye"),
     el("strong", { text: "Visual Eye" }),
-    el("span", { text: "Five-drill sprint with a live pace bar." }),
+    el("span", { text: "Visual sprint with a live pace bar." }),
   ]));
   grid.append(el("button", {
     class: "area-card wide",
@@ -726,7 +743,7 @@ function viewMore() {
     ["Courses", "#/doc/courses", "What to start with. Nothing gets bought without Cyrus's OK."],
     ["Repos", "#/doc/repos", "Open-source building blocks."],
     ["Social", "#/doc/social", "Community colour, not proof."],
-    ["Drill types", "#/doc/drills", "The six areas and the loop."],
+    ["Drill types", "#/doc/drills", "Spot It and the other areas."],
     ["About", "#/doc/about", "What Signal is."],
   ];
   const root = el("div", { class: "view stack" });

@@ -1,12 +1,12 @@
-export const AREAS = ["people", "chess", "numbers", "systems", "everyday", "signals"];
+export const AREAS = ["spot", "people", "numbers", "systems", "everyday", "signals"];
 
-/** Old chart reps stay readable so a stored progress file still loads. */
-export const LEGACY_AREAS = ["charts"];
+/** Old chart and chess reps stay readable so a stored progress file still loads. */
+export const LEGACY_AREAS = ["charts", "chess"];
 export const STORED_AREAS = AREAS.concat(LEGACY_AREAS);
 
 export const AREA_TITLE = {
+  spot: "Spot It",
   people: "People",
-  chess: "Chess and puzzles",
   numbers: "Numbers and data",
   systems: "Systems and events",
   everyday: "Everyday patterns",
@@ -16,7 +16,6 @@ export const AREA_TITLE = {
 export const STORAGE_KEY = "signal.progress.v1";
 
 export const PEOPLE_RULE = "People drills are guesses to check, never lie detection.";
-export const CHART_RULE = "Chart drills are practice, not trade advice.";
 
 export function londonToday(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", {
@@ -41,7 +40,7 @@ export function daysBetween(earlier, later) {
 export function emptyProgress() {
   return {
     plan_started: null,
-    current_level: { people: 1, chess: 1, numbers: 1, systems: 1, everyday: 1, signals: 1 },
+    current_level: { spot: 1, people: 1, numbers: 1, systems: 1, everyday: 1, signals: 1 },
     entries: [],
     chunk_list: "",
     more_area: null,
@@ -85,6 +84,9 @@ export function nextLevel(entries, area, level) {
 }
 
 export function applyLevel(progress, area) {
+  if (!AREAS.includes(area)) {
+    return { level: 1, ready: false, correct: 0, cues: 0, n: 0, reason: "stay" };
+  }
   const change = nextLevel(progress.entries, area, progress.current_level[area]);
   progress.current_level[area] = change.level;
   return change;

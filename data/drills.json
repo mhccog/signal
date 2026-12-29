@@ -3,8 +3,8 @@
   "version": 1,
   "created": "2026-12-16",
   "areas": {
+    "spot": "Spot out-of-the-ordinary details in everyday scenes",
     "people": "Reading people and body language",
-    "chess": "Chess and puzzles",
     "numbers": "Numbers and data",
     "systems": "How systems and events repeat",
     "everyday": "Everyday patterns (incentives, framing, decisions and daily life)",
@@ -17,15 +17,16 @@
   },
   "rules": [
     "People drills are guesses to check, never lie detection.",
+    "A single clue about a person or a business is a guess to check, not proof.",
     "Nothing gets bought without Cyrus's OK."
   ],
   "counts": {
     "people": 8,
-    "chess": 10,
     "numbers": 9,
     "systems": 8,
     "everyday": 8,
-    "signals": 8
+    "signals": 8,
+    "spot": 20
   },
   "drills": [
     {
@@ -33,7 +34,7 @@
       "area": "people",
       "level": 1,
       "format": "short_answer",
-      "prompt": "Before you read someone, what's the first thing to notice? Name it in one or two words, and say why it matters.",
+      "prompt": "Look first. What do you need before you read this person?",
       "answer": "Their baseline: how they normally look, sound and move when relaxed.",
       "explanation": "A cue only means something as a change from that person's own normal. The same crossed arms might be comfort for one person and a cold room for another, so without a baseline you're comparing them with a stereotype, not with themselves.",
       "source": "Soma science notes for Read the Room (/workspace/soma/science-notes-for-read-the-room.md): 'Baseline first · clusters of 3+ · context'.",
@@ -45,7 +46,7 @@
       "area": "people",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "In a 2006 review of 206 studies, how often did people with no special training correctly judge whether someone was lying or telling the truth?",
+      "prompt": "Untrained lie calls: how often were they right?",
       "choices": [
         "A) About 75%",
         "B) About 54%",
@@ -63,7 +64,7 @@
       "area": "people",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "Which of these is the most reliable way to judge whether someone is lying?",
+      "prompt": "Which check is the most reliable here?",
       "choices": [
         "A) Watching for gaze aversion (looking away)",
         "B) Watching for fidgeting or touching the face",
@@ -81,7 +82,7 @@
       "area": "people",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "You're chatting with a new contact at an event. Which set of observations is the strongest sign they are engaged in the conversation?",
+      "prompt": "Which cluster is the strongest sign of engagement?",
       "choices": [
         "A) Body and feet turned towards you, they build on what you said, and they ask a follow-up question",
         "B) They crossed their arms once",
@@ -99,7 +100,7 @@
       "area": "people",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "A colleague who was chatty all morning goes quiet and gives short answers right after their manager mentions redundancies. They also lean back and stop making eye contact. What's the best next step?",
+      "prompt": "They were chatty, then this. Best next step?",
       "choices": [
         "A) Decide they are hiding something",
         "B) Notice the shift, hold a few possible reasons, and later ask a kind, open question such as 'How are you feeling about the news?'",
@@ -116,7 +117,7 @@
       "area": "people",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Someone you're talking to crosses their arms. Give two possible reasons other than 'defensive', and say what else you'd look for.",
+      "prompt": "Arms crossed. Two ordinary reasons, and what else you'd look for.",
       "answer": "Any two non-emotional or ordinary reasons, e.g. they're cold, the arms are comfortable or resting, habit, holding a drink or bag awkwardly, or listening closely. Look for a cluster of changes from their baseline, the context, and timing.",
       "explanation": "One cue has many possible causes, so a single gesture can't carry a fixed meaning. Checking the baseline, looking for several cues that agree, and considering the setting stops you over-reading.",
       "source": "Read the Room caveat: 'Baseline first · clusters of 3+ · context' (Soma notes).",
@@ -128,7 +129,7 @@
       "area": "people",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "During a video call, the other person's answers get shorter and they look away from the camera more often after you ask about budget. Which reading is the most careful?",
+      "prompt": "Video call, after the budget question. Most careful reading?",
       "choices": [
         "A) They're lying about the budget",
         "B) They're bored of you",
@@ -145,7 +146,7 @@
       "area": "people",
       "level": 3,
       "format": "short_answer",
-      "prompt": "You notice someone at a networking event standing alone near the edge, checking their phone, and glancing towards groups. Write one warm, low-pressure opener, and say what you noticed versus what you assumed.",
+      "prompt": "What did you notice, what did you assume, and one warm opener?",
       "answer": "Example opener: 'Hi, I'm Cyrus. How are you finding the event so far?' Noticed: standing alone at the edge, checking phone, glancing at groups. Assumed (a guess): they might welcome someone to talk to, or they might just be waiting for someone or taking a break.",
       "explanation": "Separating what you saw from what you assumed keeps the read a hypothesis. A light, open question gives the other person an easy way in or out, which fits leading with warmth and a calm single ask.",
       "source": "Cyrus's 'Who I'm Becoming' principles (warmth, curiosity, calm single asks).",
@@ -153,121 +154,11 @@
       "drill_type": "P5 Networking debrief"
     },
     {
-      "id": "CHS-01",
-      "area": "chess",
-      "level": 1,
-      "format": "short_answer",
-      "prompt": "White to move.\n\n8 r n . q k . . r\n7 p p p . . p p .\n6 . b . . . n . p\n5 . . . . N . . .\n4 . . . P . . . B\n3 . Q N . . . . .\n2 P P . . b P P P\n1 R . . . K . . R\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: rn1qk2r/ppp2pp1/1b3n1p/4N3/3P3B/1QN5/PP2bPPP/R3K2R w KQkq - 0 13\n\nWhite has mate in one. Which move?",
-      "answer": "Qxf7#",
-      "explanation": "The queen on b3 takes the pawn on f7 and gives check. The f7-pawn was only defended by the black king, and the knight on e5 protects f7, so the king can't capture the queen; it also can't escape. This is the classic weak f7/f2 point, attacked by queen and bishop together.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle kvnyI: https://lichess.org/training/kvnyI",
-      "drill_type": "K4 Mate or not?"
-    },
-    {
-      "id": "CHS-02",
-      "area": "chess",
-      "level": 1,
-      "format": "short_answer",
-      "prompt": "White to move.\n\n8 r n . q k b . r\n7 p p . . p p p p\n6 . . p . . n . .\n5 . . . p . b . .\n4 . . . P . B . .\n3 . . . B P . . .\n2 P P P . . P P P\n1 R N . Q K . N R\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: rn1qkb1r/pp2pppp/2p2n2/3p1b2/3P1B2/3BP3/PPP2PPP/RN1QK1NR w KQkq - 0 5\n\nWhite can win material in one move. Which move?",
-      "answer": "Bxf5",
-      "explanation": "Black's bishop on f5 is attacked by White's bishop on d3 and isn't defended by any piece. Taking an undefended piece is the simplest pattern to train first: always scan for loose pieces before looking for clever tactics.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle c8OsF: https://lichess.org/training/c8OsF",
-      "drill_type": "K1 Five Lichess puzzles"
-    },
-    {
-      "id": "CHS-03",
-      "area": "chess",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "White to move.\n\n8 r n . . k b . r\n7 p p . . . p p p\n6 . . . . . B . .\n5 . . p . p . . .\n4 . . . . . . Q .\n3 . . P P . . . N\n2 P . . . . P P P\n1 q N . . K B . R\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: rn2kb1r/pp3ppp/5B2/2p1p3/6Q1/2PP3N/P4PPP/qN2KB1R w Kkq - 0 12\n\nBlack's queen has just taken on a1. White has mate in one. Which move?",
-      "answer": "Qc8#",
-      "explanation": "The queen goes to c8, right next to the black king on e8. The queen covers d7, d8 and e7, and Black's own pieces block the other escape squares, so the king is trapped on the back rank by its own army.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle 6T345: https://lichess.org/training/6T345",
-      "drill_type": "K4 Mate or not?"
-    },
-    {
-      "id": "CHS-04",
-      "area": "chess",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "White to move.\n\n8 . . . Q . . . .\n7 p . . . . k p p\n6 . . . p . . . .\n5 . . . P . . . .\n4 . . . . . q . .\n3 . . . . . N . b\n2 P P . . . r P .\n1 . . . . . . R K\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: 3Q4/p4kpp/3p4/3P4/5q2/5N1b/PP3rP1/6RK w - - 2 27\n\nWhite to move and win material with a knight fork. What is the first move, and what does White win?",
-      "answer": "Ng5+ , then after ...Kg6 White plays Nxh3, winning the bishop.",
-      "explanation": "A fork is one piece attacking two targets at once. Ng5+ checks the king on f7 and also attacks the bishop on h3; Black must deal with the check first (...Kg6), and then Nxh3 collects the bishop.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle pq4Sr: https://lichess.org/training/pq4Sr",
-      "drill_type": "K2 Theme sort"
-    },
-    {
-      "id": "CHS-05",
-      "area": "chess",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "White to move.\n\n8 . . . . Q . . .\n7 . . . . . n k .\n6 p . . . p . . p\n5 . p . p . n . .\n4 . P . . . N . .\n3 . . . . . P q .\n2 . . . . . . . .\n1 . . . . . K . .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: 4Q3/5nk1/p3p2p/1p1p1n2/1P3N2/5Pq1/8/5K2 w - - 8 50\n\nBlack's queen on g3 is attacking. Find White's best move: a knight check that wins the queen.",
-      "answer": "Nh5+ , then after ...Kg6 White plays Nxg3.",
-      "explanation": "The knight on f4 jumps to h5, checking the king on g7 and attacking the queen on g3 at the same time. When the king steps to g6, Nxg3 wins the queen; every other White move loses badly, according to the engine.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle 84iBD: https://lichess.org/training/84iBD",
-      "drill_type": "K2 Theme sort"
-    },
-    {
-      "id": "CHS-06",
-      "area": "chess",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "Black to move.\n\n8 r . b q k . . r\n7 p p . . p p . .\n6 . . . p . . . p\n5 . . p . b . p .\n4 . . B . P . . .\n3 . . N P . . . .\n2 P P P Q . P P P\n1 . . K R . . . R\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: r1bqk2r/pp2pp2/3p3p/2p1b1p1/2B1P3/2NP4/PPPQ1PPP/2KR3R b kq - 1 13\n\nBlack to move. Find the move that wins White's queen.",
-      "answer": "Bf4",
-      "explanation": "The bishop moves from e5 to f4, attacking the queen on d2 along the diagonal f4–e3–d2–c1, with White's king on c1 behind it. The queen is pinned to its king, and the only piece defending f4 is the queen itself, so if Qxf4 the queen is lost anyway. That's the power of a pin: the pinned piece can't freely do its job.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle JPZ7P: https://lichess.org/training/JPZ7P",
-      "drill_type": "K2 Theme sort"
-    },
-    {
-      "id": "CHS-07",
-      "area": "chess",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "White to move.\n\n8 r . . . . b . r\n7 p . . . k p p p\n6 . . . q . n . .\n5 . B . . p Q . .\n4 . . . . P . . .\n3 . P . P . . . .\n2 . B . K . P P P\n1 R . . . . . . .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: r4b1r/p3kppp/3q1n2/1B2pQ2/4P3/1P1P4/1B1K1PPP/R7 w - - 1 18\n\nWhite to move. Find the quiet bishop move that wins Black's queen.",
-      "answer": "Ba3",
-      "explanation": "The bishop on b2 moves to a3 and pins Black's queen on d6 to the king on e7 along the diagonal a3–b4–c5–d6–e7. Because the queen can't step off the line without exposing its king, it is lost. Look for lines where a queen or rook stands in front of its king.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle rtmVq: https://lichess.org/training/rtmVq",
-      "drill_type": "K2 Theme sort"
-    },
-    {
-      "id": "CHS-08",
-      "area": "chess",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "White to move.\n\n8 r . . . . r k .\n7 . b . n . p p p\n6 . p . . p . . .\n5 p . . q . . . .\n4 . . . P . . . .\n3 . . . B P P N .\n2 . . . . Q . P P\n1 R R . . . . K .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: r4rk1/1b1n1ppp/1p2p3/p2q4/3P4/3BPPN1/4Q1PP/RR4K1 w - - 1 23\n\nWhite to move. Find the move that attacks Black's queen and wins the bishop behind it.",
-      "answer": "Be4 , then ...Qd6 Bxb7.",
-      "explanation": "A skewer attacks a valuable piece that stands in front of a less valuable one on the same line. Be4 attacks the queen on d5; when the queen moves (for example ...Qd6), Bxb7 takes the bishop that was behind it.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle O12WD: https://lichess.org/training/O12WD",
-      "drill_type": "K2 Theme sort"
-    },
-    {
-      "id": "CHS-09",
-      "area": "chess",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "Black to move.\n\n8 . . . r . . . k\n7 . . . . . . p p\n6 . p . . . . . .\n5 p . p . P . . .\n4 . . q n . P . .\n3 . . . . . . P .\n2 P B . R . Q . P\n1 . . . . . . K .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: 3r3k/6pp/1p6/p1p1P3/2qn1P2/6P1/PB1R1Q1P/6K1 b - - 1 40\n\nBlack to move. Find the knight move that wins material through a discovered attack.",
-      "answer": "Nf3+ , then after Qxf3 Black plays Rxd2.",
-      "explanation": "The knight on d4 jumps to f3 with check, and moving it opens the d-file so Black's rook on d8 attacks White's rook on d2. White must answer the check (Qxf3), and then Rxd2 wins the rook. A discovered attack uses one piece moving away to unleash another.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle 8MIc5: https://lichess.org/training/8MIc5",
-      "drill_type": "K2 Theme sort"
-    },
-    {
-      "id": "CHS-10",
-      "area": "chess",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "White to move.\n\n8 . . . b . . . k\n7 . . . . q P . p\n6 p p . . Q . . .\n5 . . p . . . . .\n4 . . P . . P . .\n3 . P . . . . P .\n2 P . . . . . . K\n1 . . . . . . . .\n  a b c d e f g h\n\n(UPPERCASE = White pieces, lowercase = black pieces, . = empty)\nFEN: 3b3k/4qP1p/pp2Q3/2p5/2P2P2/1P4P1/P6K/8 w - - 1 35\n\nWhite to move. Find the mate in two (hint: a queen sacrifice).",
-      "answer": "Qe5+ , then after ...Qxe5 White plays f8=Q#.",
-      "explanation": "White offers the queen with check on e5 to drag Black's queen away from defending f8. After ...Qxe5, the pawn on f7 promotes to a queen with checkmate. This is deflection: forcing a defender away from its duty.",
-      "source": "Lichess puzzle database (CC0), https://database.lichess.org/#puzzles; solution checked with Stockfish 17 on the box, 16 Dec 2026. Puzzle 6pZby: https://lichess.org/training/6pZby",
-      "drill_type": "K4 Mate or not?"
-    },
-    {
       "id": "NUM-01",
       "area": "numbers",
       "level": 1,
       "format": "short_answer",
-      "prompt": "What comes next, and what's the rule? 2, 3, 5, 9, 17, ?",
+      "prompt": "What comes next, and what's the rule?",
       "answer": "33. Rule: double the number and subtract 1 (17 × 2 − 1 = 33). The gaps also double each time: +1, +2, +4, +8, so next +16.",
       "explanation": "Looking at the differences between terms often reveals the rule faster than looking at the terms. Always state the rule as well as the number, because more than one rule can fit a short sequence.",
       "drill_type": "N1 What comes next?"
@@ -276,18 +167,57 @@
       "id": "NUM-02",
       "area": "numbers",
       "level": 1,
-      "format": "short_answer",
-      "prompt": "Odd one out, and why? 4, 9, 16, 25, 30",
-      "answer": "30. The others are perfect squares: 2², 3², 4², 5².",
+      "format": "hotspot",
+      "prompt": "Tap the odd one out.",
+      "answer": "30",
       "explanation": "When items look like a sequence, test a shared property (squares, primes, multiples) rather than the size of the steps. Other answers can be defended if well explained, e.g. 30 is the only multiple of 3.",
-      "drill_type": "N2 Odd one out"
+      "drill_type": "N2 Odd one out",
+      "hotspots": [
+        {
+          "id": "4",
+          "x": 8,
+          "y": 28,
+          "w": 16,
+          "h": 36
+        },
+        {
+          "id": "9",
+          "x": 26,
+          "y": 28,
+          "w": 16,
+          "h": 36
+        },
+        {
+          "id": "16",
+          "x": 44,
+          "y": 28,
+          "w": 16,
+          "h": 36
+        },
+        {
+          "id": "25",
+          "x": 62,
+          "y": 28,
+          "w": 16,
+          "h": 36
+        },
+        {
+          "id": "30",
+          "x": 80,
+          "y": 28,
+          "w": 16,
+          "h": 36
+        }
+      ],
+      "visual": "created",
+      "answer_text": "30. The others are perfect squares: 2², 3², 4², 5²."
     },
     {
       "id": "NUM-03",
       "area": "numbers",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "A price rises from £100 to £150, then falls 50% from £150. What is the final price?",
+      "prompt": "£100 → £150, then 50% off. Final price?",
       "choices": [
         "A) £100",
         "B) £75",
@@ -303,7 +233,7 @@
       "area": "numbers",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "UK inflation was 2.0% in one year and 3.0% the next. Inflation rose by…",
+      "prompt": "Inflation 2.0% then 3.0%. It rose by…",
       "choices": [
         "A) 1%, and that's the same as 1 percentage point",
         "B) 1 percentage point (a 50% relative increase)",
@@ -320,7 +250,7 @@
       "area": "numbers",
       "level": 2,
       "format": "short_answer",
-      "prompt": "UK CPI inflation, annual averages (ONS): 2019: 1.8% · 2020: 0.9% · 2021: 2.6% · 2022: 9.1% · 2023: 7.3% · 2024: 2.5% · 2025: 3.4%. Describe the pattern in one or two sentences. Did prices fall in 2023?",
+      "prompt": "Describe the pattern. Did prices fall in 2023?",
       "answer": "Inflation was low until 2021, jumped sharply in 2022, then fell back in 2023 and 2024, with a small rise in 2025. No: in 2023 prices still rose, just more slowly (7.3% instead of 9.1%).",
       "explanation": "Falling inflation (disinflation) means prices are rising more slowly, not that prices are going down. Spotting the difference between a level, a rate and a change in the rate is a core numbers pattern.",
       "source": "ONS CPI annual rate, series D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
@@ -330,24 +260,49 @@
       "id": "NUM-06",
       "area": "numbers",
       "level": 2,
-      "format": "multiple_choice",
-      "prompt": "A bar chart compares two products' satisfaction scores: 81% and 84%. The vertical axis starts at 80%, so one bar looks about four times taller than the other. What's going on?",
+      "format": "hotspot",
+      "prompt": "Tap what is going on with this chart.",
       "choices": [
         "A) Nothing; the bars show the true proportions",
         "B) The axis doesn't start at zero, which exaggerates the difference",
         "C) The chart must be using fake data",
         "D) Bar charts can't show percentages"
       ],
-      "answer": "B",
+      "answer": "axis",
       "explanation": "Starting the axis above zero magnifies small differences, so the picture looks dramatic while the real gap is only 3 percentage points. Always check where the axis starts before trusting the visual impression.",
-      "drill_type": "N5 Chart lie-detector"
+      "drill_type": "N5 Chart lie-detector",
+      "hotspots": [
+        {
+          "id": "axis",
+          "x": 4,
+          "y": 8,
+          "w": 18,
+          "h": 78
+        },
+        {
+          "id": "bar-a",
+          "x": 28,
+          "y": 58,
+          "w": 20,
+          "h": 28
+        },
+        {
+          "id": "bar-b",
+          "x": 56,
+          "y": 18,
+          "w": 20,
+          "h": 68
+        }
+      ],
+      "visual": "created",
+      "answer_text": "The axis doesn't start at zero, which exaggerates the difference."
     },
     {
       "id": "NUM-07",
       "area": "numbers",
       "level": 3,
       "format": "short_answer",
-      "prompt": "Hospital A: routine cases 900 of 1,000 succeed (90%); serious cases 280 of 400 succeed (70%). Hospital B: routine cases 190 of 200 succeed (95%); serious cases 600 of 800 succeed (75%). Which hospital has the better success rate in each type of case, and which has the better overall rate?",
+      "prompt": "Who wins each case type, and who wins overall?",
       "answer": "Hospital B is better in both routine cases (95% vs 90%) and serious cases (75% vs 70%), but Hospital A has the better overall rate: 1,180/1,400 ≈ 84% vs 790/1,000 = 79%.",
       "explanation": "This is Simpson's paradox: the combined result reverses because the two hospitals treat very different mixes of cases, and A handles mostly easier routine cases. Always check whether groups being compared are alike before trusting a total.",
       "source": "Simpson's paradox overview: https://en.wikipedia.org/wiki/Simpson%27s_paradox (figures here are illustrative, not real hospital data).",
@@ -358,7 +313,7 @@
       "area": "numbers",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "Over several years, sales of ice cream and the number of sunburn cases both rise and fall together. What's the best conclusion?",
+      "prompt": "Ice cream and sunburn rise together. Best conclusion?",
       "choices": [
         "A) Ice cream causes sunburn",
         "B) Sunburn causes ice cream sales",
@@ -374,18 +329,36 @@
       "id": "NUM-09",
       "area": "numbers",
       "level": 3,
-      "format": "short_answer",
-      "prompt": "Daily coffees sold at a stall: 48, 52, 50, 47, 51, 95, 49, 53. Which value is the outlier, and give two different possible explanations.",
-      "answer": "95. Possible explanations: a real event (a nearby festival or office order) or a data error (e.g. a double entry or typo).",
+      "format": "hotspot",
+      "prompt": "Tap the outlier.",
+      "answer": "95",
       "explanation": "An outlier is a value far from the usual spread; here the others cluster between 47 and 53. Before explaining it, check whether it's real, because the cause decides whether to act on it or correct it.",
-      "drill_type": "N4 Spot the outlier"
+      "drill_type": "N4 Spot the outlier",
+      "hotspots": [
+        {
+          "id": "cluster",
+          "x": 8,
+          "y": 48,
+          "w": 62,
+          "h": 28
+        },
+        {
+          "id": "95",
+          "x": 68,
+          "y": 12,
+          "w": 18,
+          "h": 28
+        }
+      ],
+      "visual": "created",
+      "answer_text": "95. Possible explanations: a real event (a nearby festival or office order) or a data error (e.g. a double entry or typo)."
     },
     {
       "id": "SYS-01",
       "area": "systems",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "A café becomes popular → queues get longer → some customers stop coming. What kind of feedback loop is this?",
+      "prompt": "Café popular → queues → some leave. What kind of loop?",
       "choices": [
         "A) Reinforcing loop",
         "B) Balancing loop",
@@ -402,7 +375,7 @@
       "area": "systems",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "More people deposit savings in a bank → the bank pays more interest → more people want to save there. And the reverse: rumours of trouble → people withdraw → others panic and withdraw too. What kind of loop is this?",
+      "prompt": "Savings in, interest up, more savers. What kind of loop?",
       "choices": [
         "A) Reinforcing loop",
         "B) Balancing loop",
@@ -419,7 +392,7 @@
       "area": "systems",
       "level": 2,
       "format": "multiple_choice",
-      "prompt": "You turn on a hot shower, it feels cold, so you turn it hotter; moments later it becomes too hot. Which systems idea explains the overshoot?",
+      "prompt": "Shower cold, then too hot. Which systems idea?",
       "choices": [
         "A) Reinforcing loop only",
         "B) No feedback",
@@ -436,7 +409,7 @@
       "area": "systems",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Match the pattern: (1) a thermostat keeps a room near 20°C; (2) compound interest makes savings grow faster as they grow; (3) a crowd claps, more people join in, and the applause swells. Which are balancing and which are reinforcing?",
+      "prompt": "Thermostat, compound interest, applause. Balancing or reinforcing?",
       "answer": "(1) Balancing. (2) Reinforcing. (3) Reinforcing.",
       "explanation": "Balancing loops counteract change to hold a target, like a thermostat. Reinforcing loops feed on themselves, making growth or decline speed up. The same two loop types appear across money, biology and crowds.",
       "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
@@ -447,7 +420,7 @@
       "area": "systems",
       "level": 2,
       "format": "short_answer",
-      "prompt": "UK CPI inflation, annual averages (ONS): 2019: 1.8% · 2020: 0.9% · 2021: 2.6% · 2022: 9.1% · 2023: 7.3% · 2024: 2.5% · 2025: 3.4%. The Bank of England's inflation target is 2%. Describe the cycle in this series, and name two possible explanations for the 2022 jump without picking one.",
+      "prompt": "Describe the cycle. Two possible reasons for the 2022 jump.",
       "answer": "Low and stable inflation, then a sharp rise peaking in 2022, then a fall back towards (but still above) target by 2024–2025. Possible explanations include energy and commodity price shocks, supply-chain disruption after the pandemic, strong demand, or currency moves. A good answer lists more than one and says what evidence would tell them apart.",
       "explanation": "Economic cycles often show a build-up, a peak and a slow return. Listing competing explanations before choosing one protects against picking the story you already believe.",
       "source": "ONS CPI annual rate D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23 ; Bank of England 2% target: https://www.bankofengland.co.uk/monetary-policy/inflation",
@@ -458,7 +431,7 @@
       "area": "systems",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "A shop's sales fall this month. Possible explanations: seasonal dip, a new competitor, or a recent price rise. Which question best helps you tell them apart?",
+      "prompt": "Sales fell. Which question best tells the explanations apart?",
       "choices": [
         "A) Which explanation sounds most likely to me?",
         "B) Did sales also fall in the same month last year, and what happened to competitors' prices and footfall?",
@@ -475,7 +448,7 @@
       "area": "systems",
       "level": 3,
       "format": "short_answer",
-      "prompt": "A town builds a new road to ease traffic. At first traffic flows better, but over a few years more people choose to drive and new housing appears along the road, and congestion returns. What pattern is this, and what kind of loop is at work?",
+      "prompt": "New road, then congestion returns. What pattern, what loop?",
       "answer": "It's an unintended consequence (sometimes called induced demand): the fix eases the problem briefly, then a reinforcing response (more driving, more development) fills the new capacity, while the balancing effect of congestion weakens. A good answer names the delay too.",
       "explanation": "In systems, fixes can be absorbed by feedback loops, so the original problem returns or moves elsewhere. Looking for who responds to a change, and how long they take, helps predict this.",
       "source": "Systems idea of policy resistance / fixes that fail: Donella Meadows, https://donellameadows.org/systems-thinking-resources/ (example described generically).",
@@ -486,7 +459,7 @@
       "area": "systems",
       "level": 3,
       "format": "short_answer",
-      "prompt": "Pick a pattern you've seen in one area (for example, a 'false break' on a chart, or a queue that grows then shrinks) and name a similar pattern in a completely different area. Then say one way the comparison might be stretched.",
+      "prompt": "Same shape in another field? Name the stretch in the comparison.",
       "answer": "Open answer. Example: a false breakout on a chart (price pokes past a level, then reverses) resembles a rumour that spreads fast then fades when facts arrive. Stretched if you assume both reverse for the same reason, or at the same speed.",
       "explanation": "Transferring patterns across fields is powerful, but analogies can mislead when the underlying causes differ. Always name the limit of the comparison.",
       "source": "Signal drills.md S2 · Same pattern, different field.",
@@ -497,7 +470,7 @@
       "area": "everyday",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "A mechanic says your car needs a new part straight away. He's paid a bonus for every extra repair he sells. What should you check first?",
+      "prompt": "He's paid a bonus for extra repairs. What should you check first?",
       "choices": [
         "A) Whether he seems friendly and confident",
         "B) Who gains if you say yes, and whether a second opinion agrees",
@@ -515,7 +488,7 @@
       "area": "everyday",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "You paid £60 for a course you now find dull and out of date. A friend says, \"Finish it, or the £60 is wasted.\" What's the clearest way to decide?",
+      "prompt": "£60 already spent. Clearest way to decide?",
       "choices": [
         "A) Finish it, because you've already paid",
         "B) Ask whether the remaining hours are worth it from today, ignoring the £60",
@@ -532,7 +505,7 @@
       "area": "everyday",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "The same yoghurt is labelled two ways.\nLabel 1: \"90% fat free\"\nLabel 2: \"Contains 10% fat\"\n\nThe facts are identical. Why might Label 1 appeal more?",
+      "prompt": "Same yoghurt, two labels. Why might Label 1 appeal more?",
       "choices": [
         "A) Label 1 means less fat than Label 2",
         "B) Label 1 frames the same fact as a gain, and wording changes how a choice feels (framing)",
@@ -549,7 +522,7 @@
       "area": "everyday",
       "level": 2,
       "format": "short_answer",
-      "prompt": "Made-up figures for practice: a town has 1,000 new small businesses. 10 are truly exceptional. A local guide marks exceptional businesses \"top pick\", and it gets 8 of those 10 right. But it also wrongly marks 99 ordinary businesses as \"top pick\".\n\nA business is marked \"top pick\". Roughly, what's the chance it's truly exceptional? And what's the trap?",
+      "prompt": "A 'top pick' mark. Roughly what chance it's exceptional, and what's the trap?",
       "answer": "About 8 in 107, roughly 7%. The trap is judging by how reliable the guide sounds and ignoring how rare exceptional businesses are (base-rate neglect).",
       "explanation": "Start from how common the thing is (**base rate**). About 8 exceptional businesses get marked, plus 99 ordinary ones, so about 8 of 107 \"top picks\" are exceptional. A label can be right most of the time on exceptional cases and still be wrong most of the time when it appears. Kahneman and Tversky (1973) showed people often underweight base rates.",
       "source": "Kahneman, D. & Tversky, A. (1973). On the psychology of prediction. Psychological Review 80(4), 237–251. https://doi.org/10.1037/h0034747 . All figures are made up for practice.",
@@ -561,7 +534,7 @@
       "area": "everyday",
       "level": 2,
       "format": "short_answer",
-      "prompt": "You ask a shop owner: \"Are you thinking of selling the business in the next few years?\"\nShe replies: \"Ha, everyone's asking me things today. Have you seen the new bakery down the road?\"\n\nWhat did you notice, and what's one fair way to follow up?",
+      "prompt": "You ask: \"Are you thinking of selling?\" She replies: \"Have you seen the new bakery?\" What did you notice, and one fair follow-up?",
       "answer": "She didn't answer the question; she changed the subject. One possibility is that the topic is sensitive, but she may just be busy or distracted. A fair follow-up: \"No pressure at all. I was only curious how long you've been here.\"",
       "explanation": "The meaning under what someone says or skips (**subtext**) often sits in the question they avoid. An avoided question is a cue to note, not a verdict. It could mean discomfort, privacy, or simply distraction. Notice it, don't push, and offer an easy way back in.",
       "source": "Illustrative scenario. Reads are hypotheses to check, in line with the baseline, cluster and context approach used by Read the Room.",
@@ -573,7 +546,7 @@
       "area": "everyday",
       "level": 2,
       "format": "short_answer",
-      "prompt": "At a busy independent café, you watch for ten minutes. Three customers ask for oat milk and are told \"sorry, we don't do it.\" Two people leave because the card machine is down. One regular asks, \"Do you still do the lunch deal?\" and is told it ended.\n\nWhat's the pattern, and why is it worth noticing?",
+      "prompt": "Ten minutes in the café. What's the pattern, and why notice it?",
       "answer": "Repeated small hassles (friction points) show needs the café isn't meeting: oat milk, card payment, and a known lunch deal. Each one is a clue to an unmet need, worth checking before assuming it's an opportunity.",
       "explanation": "Where people struggle or give up, there's often a need nobody is serving (**friction point**). One complaint is noise. The same hassle repeating is a pattern. Ask the owner or customers whether it really bothers them before treating it as a business idea.",
       "source": "Illustrative scenario. No external figures used.",
@@ -584,7 +557,7 @@
       "area": "everyday",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "You're selling a bike. A buyer messages: \"I can collect today, cash, but only if you take £40 off. I've got another one to see at 6.\" It's 4pm, and two other buyers asked sensible questions yesterday. What's most worth noticing?",
+      "prompt": "\"£40 off, collect today, another buyer at 6.\" Most worth noticing?",
       "choices": [
         "A) He's keen, so he's probably the best buyer",
         "B) The deadline and rival buyer create time pressure, which may be real or a tactic, so slow down and compare",
@@ -601,7 +574,7 @@
       "area": "everyday",
       "level": 3,
       "format": "short_answer",
-      "prompt": "A café has its best week ever after the owner posts one new photo online. She decides the photo caused it and plans everything around photos. The next two weeks are good, but back near the usual level.\n\nWhat's a likely explanation that doesn't involve the photo? What would you check?",
+      "prompt": "Best week after one photo, then back near usual. Other explanation? What to check?",
       "answer": "An extreme week is often followed by more ordinary ones (regression to the mean), whatever you do next. Check several weeks before and after, and whether anything else changed, like weather, a local event or a holiday.",
       "explanation": "After an unusually high or low result, the next one tends to be closer to average (**regression to the mean**). Kahneman described flight instructors who thought praise backfired and criticism worked, when extreme performances were simply drifting back towards normal. One great week after a change doesn't prove the change worked.",
       "source": "Kahneman, D. (2011). Thinking, Fast and Slow. Regression to the mean and the flight-instructor story (see https://en.wikipedia.org/wiki/Regression_toward_the_mean). Scenario and figures are illustrative.",
@@ -612,7 +585,7 @@
       "area": "signals",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "In the Sherlock Holmes story \"Silver Blaze\", a guard dog didn't bark when the horse was taken at night. Why did Holmes find that curious?",
+      "prompt": "The dog didn't bark. Why was that curious?",
       "choices": [
         "A) The dog was ill",
         "B) A silent dog suggested the horse was taken by someone the dog knew",
@@ -629,7 +602,7 @@
       "area": "signals",
       "level": 1,
       "format": "multiple_choice",
-      "prompt": "In World War II, the military studied bullet damage on bombers that came back, to decide where to add armour. The statistician Abraham Wald's insight was about which planes?",
+      "prompt": "Wald studied returning bombers. Which planes was the insight about?",
       "choices": [
         "A) The planes that came back with the most damage",
         "B) The planes that were shot down and never came back, so their damage couldn't be seen",
@@ -646,7 +619,7 @@
       "area": "signals",
       "level": 2,
       "format": "short_answer",
-      "prompt": "A man tells you, \"That's my car, I've had it for years.\" A minute later he flicks cigarette ash onto the passenger seat. The car is spotless inside, with a dealer tag still hanging from the mirror.\n\nWhich details don't line up, and what's one innocent explanation?",
+      "prompt": "\"Had it for years.\" Which details don't line up, and one innocent explanation?",
       "answer": "He says the car is his and years old, yet it looks showroom-new, with a dealer tag, and he drops ash on the seat without a thought. Innocent explanation: he just had it valeted, or the dealer tag is a service reminder. Ask casually rather than assume.",
       "explanation": "Two ordinary facts that clash (**contradiction**) are worth a second look. Gary Klein describes a young police officer who saw his partner flick ash onto the seat of a brand new car and realised it was stolen. A mismatch is a prompt to ask, not proof of anything.",
       "source": "Klein, G. (2015). Seeing What Others Don't: The Remarkable Ways We Gain Insights. PublicAffairs. Scenario is illustrative.",
@@ -658,7 +631,7 @@
       "area": "signals",
       "level": 2,
       "format": "short_answer",
-      "prompt": "On a street you've walked for months, you notice three small changes over six weeks:\n- a long-standing shoe repair shop now has a \"stock clearance\" sign\n- the unit next door has a \"lease for sale\" board\n- a new coffee van has started parking outside on weekdays\n\nWhat's the possible pattern, and what would you check next?",
+      "prompt": "Three small changes in six weeks. Possible pattern, and what to check?",
       "answer": "Possible early signs of a shift (weak signals): a business winding down, a unit changing hands, and new trade moving in. Check by asking the shop owner or neighbours what's changing, and watch whether more units change over the next month.",
       "explanation": "Small, early hints of change (**weak signals**) show up before the change is obvious. Igor Ansoff (1975) wrote about responding to weak signals to manage strategic surprise. Three hints pointing the same way are more interesting than one, but they can still be coincidence. Check before you conclude.",
       "source": "Ansoff, H. I. (1975). Managing strategic surprise by response to weak signals. California Management Review 18(2). https://doi.org/10.2307/41164635 . Scenario is illustrative.",
@@ -669,7 +642,7 @@
       "area": "signals",
       "level": 2,
       "format": "short_answer",
-      "prompt": "You meet two people in the same town, a week apart.\n- A 68-year-old picture framer says: \"My customers have been with me for decades. My children aren't interested in taking over.\"\n- A 30-year-old framer says: \"I'm skilled, but I can't find steady clients or a workshop I can afford.\"\n\nWhat's the pattern, and what could you do with it?",
+      "prompt": "Two framers, a week apart. What's the pattern, and what could you do?",
       "answer": "Two separate people hold opposite halves of the same problem: one has loyal clients and a workshop but no successor, the other has skill but no clients or workshop. The gap between them (a structural hole) is a bridge a connector could offer to build, by asking each if they'd like an introduction.",
       "explanation": "Look for two sides that each have what the other lacks (**structural hole**). Ronald Burt describes a structural hole as a gap between people with complementary information or resources. This is the heart of connecting people who don't know they need each other. Offer the introduction; don't assume either side wants it.",
       "source": "Burt, R. S. Structural holes: a gap between two individuals who have complementary sources of information (see https://en.wikipedia.org/wiki/Structural_holes). Scenario is illustrative and reflects Cyrus's retiring-founder idea.",
@@ -680,7 +653,7 @@
       "area": "signals",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "A local bookshop owner offers you a free Saturday table to display old maps you own, and says you can keep whatever you sell. Your only cost is a day of your time. Which description fits best?",
+      "prompt": "Free Saturday table, keep what you sell. Which description fits?",
       "choices": [
         "A) High risk, because anything free is suspicious",
         "B) Small, limited downside with a larger possible upside (asymmetry)",
@@ -697,7 +670,7 @@
       "area": "signals",
       "level": 3,
       "format": "short_answer",
-      "prompt": "\"90% of people who followed this market trader's morning routine now run profitable stalls.\"\n\nWhat's missing from this claim, and what would you want to know?",
+      "prompt": "\"90% who followed this routine now run profitable stalls.\" What's missing?",
       "answer": "The people who followed the same routine and failed or quit (survivorship bias). You'd want to know how many started, how many are still trading, and whether stalls without that routine did just as well.",
       "explanation": "Success stories only show the survivors. Looking only at those who made it (**survivorship bias**) can make a routine look like the cause of success. Wald's work on bombers that returned is the classic case of the missing data mattering. Ask \"where are the ones who didn't make it?\"",
       "source": "Wald, A. (1943), Statistical Research Group, Columbia University; CNA reprint: https://www.cna.org/analyses/1980/a-method-of-estimating-plane-vulnerability ; https://en.wikipedia.org/wiki/Survivorship_bias . The claim quoted is made up for practice.",
@@ -709,7 +682,7 @@
       "area": "signals",
       "level": 3,
       "format": "multiple_choice",
-      "prompt": "Every December for five years, a family-run bakery has put a handwritten \"Christmas orders\" list in the window by 1 December. This year, on 3 December, there's no list. Which is the best first response?",
+      "prompt": "3 December, no Christmas list. Best first response?",
       "choices": [
         "A) Conclude the bakery is closing down",
         "B) Note the missing list as a question, then look for other changes before deciding what it means",
@@ -721,6 +694,780 @@
       "source": "Heuer, R. J. Psychology of Intelligence Analysis, Chapter 10, \"Biases in Evaluation of Evidence\", section \"Absence of Evidence\": https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/ . Scenario is illustrative.",
       "note": "Level 3: the right call is to notice and check, not to jump to a story.",
       "drill_type": "G1 The dog that didn't bark"
+    },
+    {
+      "id": "SPT-01",
+      "area": "spot",
+      "level": 1,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "step",
+      "scene": "worn-step",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "step",
+          "x": 32,
+          "y": 72,
+          "w": 18,
+          "h": 12
+        },
+        {
+          "id": "sign",
+          "x": 22,
+          "y": 24,
+          "w": 40,
+          "h": 12
+        },
+        {
+          "id": "bin",
+          "x": 82,
+          "y": 60,
+          "w": 10,
+          "h": 14
+        }
+      ],
+      "explanation": "A hollow worn into a step is a sign of repeated use. You can spot the same wear on a shop threshold or a church door.",
+      "answer_text": "The worn dip in the step.",
+      "drill_type": "T1 Signs of wear"
+    },
+    {
+      "id": "SPT-02",
+      "area": "spot",
+      "level": 1,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "gap",
+      "scene": "shadow-board",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "gap",
+          "x": 10,
+          "y": 48,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "id": "hammer",
+          "x": 8,
+          "y": 16,
+          "w": 12,
+          "h": 32
+        },
+        {
+          "id": "bench",
+          "x": 10,
+          "y": 76,
+          "w": 46,
+          "h": 16
+        }
+      ],
+      "explanation": "An empty outline on a shadow board is an absence of something expected. Look for the same gap on a workshop wall or a kitchen rail.",
+      "answer_text": "The empty tool outline.",
+      "drill_type": "T2 Absence of the expected"
+    },
+    {
+      "id": "SPT-03",
+      "area": "spot",
+      "level": 1,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "was-now",
+      "scene": "menu-frame",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "was-now",
+          "x": 54,
+          "y": 32,
+          "w": 38,
+          "h": 22
+        },
+        {
+          "id": "soup",
+          "x": 10,
+          "y": 26,
+          "w": 36,
+          "h": 12
+        },
+        {
+          "id": "tea",
+          "x": 10,
+          "y": 58,
+          "w": 36,
+          "h": 12
+        }
+      ],
+      "explanation": "A 'was' price that matches the 'now' price is framing, not a real cut. Check the same trick on a café board or a shop ticket.",
+      "answer_text": "The was/now pie price that did not change.",
+      "drill_type": "T3 Pricing and menu framing"
+    },
+    {
+      "id": "SPT-04",
+      "area": "spot",
+      "level": 1,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "mismatch",
+      "scene": "oat-mismatch",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "mismatch",
+          "x": 54,
+          "y": 16,
+          "w": 38,
+          "h": 32
+        },
+        {
+          "id": "menu",
+          "x": 6,
+          "y": 10,
+          "w": 42,
+          "h": 48
+        },
+        {
+          "id": "cup",
+          "x": 18,
+          "y": 68,
+          "w": 16,
+          "h": 14
+        }
+      ],
+      "explanation": "The menu lists an oat latte, and the counter sign says there is no oat milk. Two details that don't match are worth a check, not a verdict.",
+      "answer_text": "The no-oat sign beside an oat latte on the menu.",
+      "drill_type": "T4 Two details that don't match"
+    },
+    {
+      "id": "SPT-05",
+      "area": "spot",
+      "level": 2,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "path",
+      "scene": "desire-path",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "path",
+          "x": 18,
+          "y": 38,
+          "w": 42,
+          "h": 42
+        },
+        {
+          "id": "pave",
+          "x": 0,
+          "y": 78,
+          "w": 100,
+          "h": 16
+        },
+        {
+          "id": "shop",
+          "x": 64,
+          "y": 34,
+          "w": 32,
+          "h": 40
+        }
+      ],
+      "explanation": "A worn shortcut across grass is a desire path: people making a workaround around the longer paved route. Look for the same line on a green or beside a car park.",
+      "answer_text": "The shortcut worn across the grass.",
+      "drill_type": "T5 Desire paths and workarounds"
+    },
+    {
+      "id": "SPT-06",
+      "area": "spot",
+      "level": 2,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "cluster",
+      "scene": "street-change",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "cluster",
+          "x": 4,
+          "y": 24,
+          "w": 92,
+          "h": 52
+        },
+        {
+          "id": "tree",
+          "x": 4,
+          "y": 46,
+          "w": 10,
+          "h": 18
+        },
+        {
+          "id": "bin",
+          "x": 82,
+          "y": 60,
+          "w": 10,
+          "h": 12
+        }
+      ],
+      "explanation": "A clearance sign, a to-let board and a new coffee van are three small changes pointing the same way. Check with the owners before you treat it as a settled story.",
+      "answer_text": "The cluster of small street changes.",
+      "drill_type": "T6 Changes over time on a street"
+    },
+    {
+      "id": "SPT-07",
+      "area": "spot",
+      "level": 2,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "cake",
+      "scene": "receipt-mismatch",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "cake",
+          "x": 54,
+          "y": 40,
+          "w": 38,
+          "h": 12
+        },
+        {
+          "id": "filter",
+          "x": 54,
+          "y": 30,
+          "w": 38,
+          "h": 10
+        },
+        {
+          "id": "board",
+          "x": 6,
+          "y": 8,
+          "w": 42,
+          "h": 84
+        }
+      ],
+      "explanation": "The board says cake £3.10 and the receipt says £3.80. A mismatch is a prompt to ask, not proof of a trick.",
+      "answer_text": "The cake price on the receipt.",
+      "drill_type": "T4 Two details that don't match"
+    },
+    {
+      "id": "SPT-08",
+      "area": "spot",
+      "level": 2,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "axis",
+      "scene": "axis-bars",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "axis",
+          "x": 4,
+          "y": 8,
+          "w": 16,
+          "h": 74
+        },
+        {
+          "id": "short",
+          "x": 28,
+          "y": 62,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "id": "tall",
+          "x": 56,
+          "y": 18,
+          "w": 20,
+          "h": 62
+        }
+      ],
+      "explanation": "The axis starts at 80, so a 3-point gap looks huge. Check where a chart starts before you trust the picture.",
+      "answer_text": "The axis that starts at 80.",
+      "drill_type": "T7 Misleading numbers"
+    },
+    {
+      "id": "SPT-09",
+      "area": "spot",
+      "level": 2,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "pair",
+      "scene": "two-framers",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "pair",
+          "x": 4,
+          "y": 8,
+          "w": 92,
+          "h": 84
+        },
+        {
+          "id": "left",
+          "x": 4,
+          "y": 8,
+          "w": 42,
+          "h": 84
+        },
+        {
+          "id": "right",
+          "x": 54,
+          "y": 8,
+          "w": 42,
+          "h": 84
+        }
+      ],
+      "explanation": "One framer has a shop and clients; the other is looking for work. The gap between them may be a bridge, if both want an introduction. A guess to check.",
+      "answer_text": "The pair of complementary gaps.",
+      "note": "A guess to check, never a verdict.",
+      "drill_type": "T8 Connector gaps"
+    },
+    {
+      "id": "SPT-10",
+      "area": "spot",
+      "level": 3,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look, or say nothing unusual.",
+      "answer": "nothing",
+      "nothing": true,
+      "scene": "quiet-street",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "bakery",
+          "x": 6,
+          "y": 22,
+          "w": 28,
+          "h": 50
+        },
+        {
+          "id": "chemist",
+          "x": 36,
+          "y": 22,
+          "w": 28,
+          "h": 50
+        },
+        {
+          "id": "post",
+          "x": 68,
+          "y": 22,
+          "w": 28,
+          "h": 50
+        }
+      ],
+      "explanation": "Open shops, people walking, ordinary clutter. Nothing here is out of the ordinary. Not every scene hides a pattern.",
+      "answer_text": "Nothing unusual.",
+      "drill_type": "Scene"
+    },
+    {
+      "id": "SPT-11",
+      "area": "spot",
+      "level": 3,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look, or say nothing unusual.",
+      "answer": "nothing",
+      "nothing": true,
+      "scene": "quiet-workshop",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "tools",
+          "x": 6,
+          "y": 8,
+          "w": 56,
+          "h": 60
+        },
+        {
+          "id": "bench",
+          "x": 10,
+          "y": 74,
+          "w": 50,
+          "h": 18
+        },
+        {
+          "id": "cabinet",
+          "x": 66,
+          "y": 16,
+          "w": 28,
+          "h": 68
+        }
+      ],
+      "explanation": "The tools match the board, and the bench is ordinary clutter. Nothing meaningful is off.",
+      "answer_text": "Nothing unusual.",
+      "drill_type": "Scene"
+    },
+    {
+      "id": "SPT-12",
+      "area": "spot",
+      "level": 3,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "handle",
+      "scene": "door-wear",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "handle",
+          "x": 48,
+          "y": 64,
+          "w": 12,
+          "h": 14
+        },
+        {
+          "id": "fascia",
+          "x": 26,
+          "y": 18,
+          "w": 48,
+          "h": 12
+        },
+        {
+          "id": "step",
+          "x": 10,
+          "y": 76,
+          "w": 16,
+          "h": 10
+        }
+      ],
+      "explanation": "A polished ring around a door handle is a quiet sign of use. Look for the same shine on a shop door or a workshop latch.",
+      "answer_text": "The worn ring around the door handle.",
+      "drill_type": "T1 Signs of wear"
+    },
+    {
+      "id": "SPT-13",
+      "area": "spot",
+      "level": 3,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "soup",
+      "scene": "price-outlier",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "tea",
+          "x": 10,
+          "y": 8,
+          "w": 80,
+          "h": 14
+        },
+        {
+          "id": "coffee",
+          "x": 10,
+          "y": 25,
+          "w": 80,
+          "h": 14
+        },
+        {
+          "id": "cake",
+          "x": 10,
+          "y": 42,
+          "w": 80,
+          "h": 14
+        },
+        {
+          "id": "soup",
+          "x": 10,
+          "y": 58,
+          "w": 80,
+          "h": 14
+        },
+        {
+          "id": "toast",
+          "x": 10,
+          "y": 75,
+          "w": 80,
+          "h": 14
+        }
+      ],
+      "explanation": "Soup at £8.90 sits far from the other prices near £2. An outlier is worth checking before you explain it.",
+      "answer_text": "Soup at £8.90.",
+      "drill_type": "T10 Outliers"
+    },
+    {
+      "id": "SPT-14",
+      "area": "spot",
+      "level": 3,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look, or say nothing unusual.",
+      "answer": "nothing",
+      "nothing": true,
+      "scene": "quiet-cafe",
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "menu",
+          "x": 6,
+          "y": 10,
+          "w": 42,
+          "h": 48
+        },
+        {
+          "id": "cup",
+          "x": 54,
+          "y": 18,
+          "w": 14,
+          "h": 22
+        },
+        {
+          "id": "till",
+          "x": 68,
+          "y": 22,
+          "w": 12,
+          "h": 18
+        }
+      ],
+      "explanation": "The menu, cups and counter look ordinary. Nothing here needs a story.",
+      "answer_text": "Nothing unusual.",
+      "drill_type": "Scene"
+    },
+    {
+      "id": "SPT-15",
+      "area": "spot",
+      "level": 1,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "path",
+      "visual": "photo",
+      "photo": {
+        "src": "./media/desire-line.jpg",
+        "author": "Alan Stanton",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Desire_Line.jpg"
+      },
+      "hotspots": [
+        {
+          "id": "path",
+          "x": 8,
+          "y": 52,
+          "w": 42,
+          "h": 28
+        },
+        {
+          "id": "lodge",
+          "x": 52,
+          "y": 12,
+          "w": 44,
+          "h": 58
+        },
+        {
+          "id": "cars",
+          "x": 2,
+          "y": 42,
+          "w": 38,
+          "h": 18
+        }
+      ],
+      "explanation": "Feet have cut a muddy line across the green, away from the paved edge. That desire path is a workaround you can spot on other UK greens.",
+      "answer_text": "The muddy path across the grass.",
+      "drill_type": "T5 Desire paths and workarounds"
+    },
+    {
+      "id": "SPT-16",
+      "area": "spot",
+      "level": 1,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "tolet",
+      "visual": "photo",
+      "photo": {
+        "src": "./media/spar-to-let.jpg",
+        "author": "Jaggery",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Former_Bassaleg_Road_Spar_shop_to_let,_Newport_-_geograph.org.uk_-_3882693.jpg"
+      },
+      "hotspots": [
+        {
+          "id": "tolet",
+          "x": 22,
+          "y": 38,
+          "w": 52,
+          "h": 16
+        },
+        {
+          "id": "boards",
+          "x": 24,
+          "y": 50,
+          "w": 48,
+          "h": 22
+        },
+        {
+          "id": "cars",
+          "x": 8,
+          "y": 52,
+          "w": 70,
+          "h": 22
+        }
+      ],
+      "explanation": "The shopfront is boarded and the boards say to let. A closed traditional unit is a change worth noticing on a local parade.",
+      "answer_text": "The to-let boards on the closed shop.",
+      "drill_type": "T6 Changes over time on a street"
+    },
+    {
+      "id": "SPT-17",
+      "area": "spot",
+      "level": 2,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "sale",
+      "visual": "photo",
+      "photo": {
+        "src": "./media/bexhill-empty.jpg",
+        "author": "Bill Johnson",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Empty_shop_premises,_Bexhill-on-Sea_-_geograph.org.uk_-_640453.jpg"
+      },
+      "hotspots": [
+        {
+          "id": "sale",
+          "x": 28,
+          "y": 48,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "id": "glass",
+          "x": 8,
+          "y": 22,
+          "w": 78,
+          "h": 48
+        },
+        {
+          "id": "road",
+          "x": 0,
+          "y": 78,
+          "w": 100,
+          "h": 20
+        }
+      ],
+      "explanation": "A for-sale sign sits in an otherwise empty shop window. Absence of stock and a sale board are worth a second look on a high street.",
+      "answer_text": "The for-sale sign in the empty window.",
+      "drill_type": "T2 Absence of the expected"
+    },
+    {
+      "id": "SPT-18",
+      "area": "spot",
+      "level": 2,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "boarded",
+      "visual": "photo",
+      "photo": {
+        "src": "./media/walsham-empty.jpg",
+        "author": "Hugh Venables",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Empty_shops,_North_Walsham_-_geograph.org.uk_-_5310376.jpg"
+      },
+      "hotspots": [
+        {
+          "id": "boarded",
+          "x": 40,
+          "y": 42,
+          "w": 20,
+          "h": 32
+        },
+        {
+          "id": "phone",
+          "x": 16,
+          "y": 28,
+          "w": 24,
+          "h": 16
+        },
+        {
+          "id": "flowers",
+          "x": 62,
+          "y": 38,
+          "w": 16,
+          "h": 18
+        }
+      ],
+      "explanation": "One shop is boarded and blank while its neighbours still trade. That contrast on a street is a change to check, not a conclusion.",
+      "answer_text": "The boarded shop among open neighbours.",
+      "drill_type": "T6 Changes over time on a street"
+    },
+    {
+      "id": "SPT-19",
+      "area": "spot",
+      "level": 2,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "wear",
+      "visual": "photo",
+      "photo": {
+        "src": "./media/pickworth-steps.jpg",
+        "author": "Bob Harvey",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Church_of_St_Andrew,_Pickworth,_Worn_Steps_-_geograph.org.uk_-_4561283.jpg"
+      },
+      "hotspots": [
+        {
+          "id": "wear",
+          "x": 28,
+          "y": 36,
+          "w": 48,
+          "h": 22
+        },
+        {
+          "id": "tape",
+          "x": 18,
+          "y": 68,
+          "w": 64,
+          "h": 12
+        },
+        {
+          "id": "door",
+          "x": 0,
+          "y": 8,
+          "w": 22,
+          "h": 70
+        }
+      ],
+      "explanation": "The middle of the stone step is hollowed by feet. Wear like this is a sign of long use, on church steps and shop thresholds alike.",
+      "answer_text": "The hollow worn into the step.",
+      "drill_type": "T1 Signs of wear"
+    },
+    {
+      "id": "SPT-20",
+      "area": "spot",
+      "level": 3,
+      "format": "hotspot",
+      "prompt": "Tap what is worth a second look.",
+      "answer": "toast",
+      "visual": "photo",
+      "photo": {
+        "src": "./media/tivoli-menu.jpg",
+        "author": "Andy Li",
+        "licence": "CC0 1.0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Breakfast_menu_of_Tivoli_Cafe_2025-09-17.jpg"
+      },
+      "hotspots": [
+        {
+          "id": "toast",
+          "x": 52,
+          "y": 16,
+          "w": 22,
+          "h": 42
+        },
+        {
+          "id": "breakfast",
+          "x": 40,
+          "y": 16,
+          "w": 14,
+          "h": 42
+        },
+        {
+          "id": "bench",
+          "x": 4,
+          "y": 72,
+          "w": 36,
+          "h": 22
+        }
+      ],
+      "explanation": "The toast column is priced well below the breakfast plates. A cheaper neighbour on a menu is a framing and pricing pattern you can check in other cafés.",
+      "answer_text": "The cheaper On Toast column.",
+      "drill_type": "T3 Pricing and menu framing"
     }
   ]
 }

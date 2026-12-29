@@ -1,9 +1,7 @@
-import { fenFromPrompt, parseFen, pieceGlyph } from "./board.js";
 import { el, copyBlock } from "./dom.js";
 import { visualFor } from "./visuals.js";
 import {
   AREA_TITLE,
-  CHART_RULE,
   PEOPLE_RULE,
   applyLevel,
   londonToday,
@@ -12,38 +10,50 @@ import {
 } from "./progress.js";
 import { choiceIsAnswer, drillTypeCode, pickNext } from "./select.js";
 
-const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
-
-function renderBoard(fen) {
-  const parsed = parseFen(fen);
-  if (!parsed) return null;
-  const wrap = el("div", { class: "board-wrap" });
-  if (parsed.turn === "w") wrap.append(el("p", { class: "board-turn", text: "White to move" }));
-  if (parsed.turn === "b") wrap.append(el("p", { class: "board-turn", text: "Black to move" }));
-  const board = el("div", { class: "board", role: "img", "aria-label": "Chess position from the FEN" });
-  parsed.grid.forEach((rank, rankIndex) => {
-    board.append(el("div", { class: "rank-label", text: String(8 - rankIndex) }));
-    rank.forEach((piece, fileIndex) => {
-      const dark = (rankIndex + fileIndex) % 2 === 1;
-      const square = el("div", {
-        class: dark ? "sq dark" : "sq light",
-        text: pieceGlyph(piece),
-      });
-      if (piece && piece === piece.toUpperCase()) square.classList.add("white-piece");
-      board.append(square);
-    });
-  });
-  board.append(el("div", { class: "rank-label" }));
-  FILES.forEach((file) => board.append(el("div", { class: "file-label", text: file })));
-  wrap.append(board);
-  return wrap;
-}
-
-function visualNode(drill, reveal) {
+function visualNode(drill, reveal, onHotspot) {
   const visual = visualFor(drill);
   if (!visual) return null;
   const wrap = el("div", { class: reveal ? "visual reveal" : "visual" });
-  wrap.innerHTML = visual.svg;
+  const stage = el("div", { class: "scene-stage" });
+  if (visual.photo) {
+    const img = el("img", {
+      src: visual.photo.src,
+      alt: "Scene to inspect",
+    });
+    stage.append(img);
+  } else {
+    stage.innerHTML = visual.svg;
+  }
+  if (Array.isArray(drill.hotspots)) {
+    for (const spot of drill.hotspots) {
+      const hit = drill.answer === spot.id;
+      const btn = el("button", {
+        class: reveal && hit ? "hotspot hit" : "hotspot",
+        type: "button",
+        "aria-label": "Scene detail",
+        style: `left:${spot.x}%;top:${spot.y}%;width:${spot.w}%;height:${spot.h}%`,
+      });
+      if (!reveal && onHotspot) {
+        btn.addEventListener("click", () => onHotspot(spot.id));
+      } else {
+        btn.disabled = true;
+      }
+      stage.append(btn);
+    }
+  }
+  wrap.append(stage);
+  if (visual.photo) {
+    wrap.append(el("p", { class: "credit" }, [
+      `${visual.photo.author} · ${visual.photo.licence} · `,
+    ]));
+    const credit = wrap.querySelector(".credit");
+    const link = document.createElement("a");
+    link.href = visual.photo.source;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "source";
+    credit.append(link);
+  }
   wrap.append(el("p", { class: "cap", text: reveal ? "Cue highlighted. Now check your call." : visual.caption }));
   return wrap;
 }
@@ -67,7 +77,7 @@ function paceNode(session) {
 
 function honestyNode(drill) {
   if (drill.area === "people") return el("p", { class: "honesty", text: PEOPLE_RULE });
-  if (drill.area === "charts") return el("p", { class: "honesty", text: CHART_RULE });
+  if (drill.area === "spot") return el("p", { class: "honesty", text: "A single clue is a guess to check, not proof." });
   return null;
 }
 
@@ -222,6 +232,8 @@ export function mountPlayer(root, ctx) {
     if (isMc) {
       const right = choiceIsAnswer(session.picked, drill.answer);
       correct = session.wrongReason ? "right_answer_wrong_reason" : right;
+    } else if (drill.format === "hotspot") {
+      correct = session.picked === drill.answer;
     }
     const entry = {
       date: londonToday(),
@@ -282,15 +294,21 @@ export function mountPlayer(root, ctx) {
   function feedbackBody() {
     const drill = session.drill;
     const isMc = drill.format === "multiple_choice" && Array.isArray(drill.choices);
-    const pickedRight = isMc && choiceIsAnswer(session.picked, drill.answer);
-    const marked = isMc
+    const isHot = drill.format === "hotspot";
+    const pickedRight = isMc
+      ? choiceIsAnswer(session.picked, drill.answer)
+      : isHot
+        ? session.picked === drill.answer
+        : false;
+    const marked = (isMc || isHot)
       ? (session.wrongReason ? "right_answer_wrong_reason" : pickedRight)
       : session.grade;
     const banner = el("div", {
       class: `result ${marked === true ? "good" : marked === "right_answer_wrong_reason" ? "warn" : "bad"}`,
       text: resultLabel(marked),
     });
-    const blocks = [banner, el("h3", { class: "section-label", text: "Answer" }), copyBlock("copy", isMc ? drill.answer : drill.answer)];
+    const shownAnswer = drill.answer_text || drill.answer;
+    const blocks = [banner, el("h3", { class: "section-label", text: "Answer" }), copyBlock("copy", shownAnswer)];
     if (isMc) {
       const match = drill.choices.find((choice) => choiceIsAnswer(choice, drill.answer));
       if (match) blocks.push(copyBlock("copy answer-line", match));
@@ -299,7 +317,7 @@ export function mountPlayer(root, ctx) {
     if (drill.source) {
       blocks.push(el("h3", { class: "section-label", text: "Source" }), copyBlock("copy source", drill.source));
     }
-    if (drill.note && drill.note !== PEOPLE_RULE && drill.note !== CHART_RULE) {
+    if (drill.note && drill.note !== PEOPLE_RULE) {
       blocks.push(el("h3", { class: "section-label", text: "Note" }), copyBlock("copy", drill.note));
     }
     if (isMc && pickedRight) {
@@ -314,7 +332,7 @@ export function mountPlayer(root, ctx) {
         },
       }));
     }
-    if (!isMc) {
+    if (!isMc && !isHot) {
       blocks.push(el("p", { class: "section-label", text: "How did the call go?" }));
       const grades = el("div", { class: "grade-row" });
       const options = [
@@ -369,7 +387,7 @@ export function mountPlayer(root, ctx) {
       el("span", { text: "Note, optional" }),
       note,
     ]));
-    const ready = session.cues !== null && (isMc || session.grade !== null);
+    const ready = session.cues !== null && (isMc || isHot || session.grade !== null);
     blocks.push(el("button", {
       class: "btn btn-primary",
       type: "button",
@@ -389,8 +407,22 @@ export function mountPlayer(root, ctx) {
   function answerBody() {
     const drill = session.drill;
     const isMc = drill.format === "multiple_choice" && Array.isArray(drill.choices) && drill.choices.length;
+    const isHot = drill.format === "hotspot";
     const parts = [];
-    if (!isMc) {
+    if (isHot) {
+      parts.push(el("button", {
+        class: "btn btn-secondary",
+        type: "button",
+        text: "Nothing unusual",
+        onClick: () => {
+          if (session.phase !== "answer") return;
+          session.picked = "nothing";
+          freezeClock();
+          session.phase = "feedback";
+          render();
+        },
+      }));
+    } else if (!isMc) {
       const field = el("textarea", { "data-note": "1", rows: "3", placeholder: "Say the call before you look" });
       field.value = session.note;
       parts.push(el("label", { class: "field" }, [
@@ -504,7 +536,6 @@ export function mountPlayer(root, ctx) {
     }
 
     const drill = session.drill;
-    const fen = fenFromPrompt(drill.prompt);
     const shell = el("article", { class: "drill" });
     const meter = el("div", { class: "drill-progress", "aria-hidden": "true" });
     meter.append(el("i", { style: `width:${Math.round(sessionRatio(session, spec) * 100)}%` }));
@@ -513,13 +544,15 @@ export function mountPlayer(root, ctx) {
     if (spec.eye) shell.append(paceNode(session));
     const honest = honestyNode(drill);
     if (honest) shell.append(honest);
-    if (fen) {
-      const board = renderBoard(fen);
-      if (board) shell.append(board);
-    }
-    const visual = visualNode(drill, session.phase !== "answer");
+    const visual = visualNode(drill, session.phase !== "answer", (id) => {
+      if (session.phase !== "answer") return;
+      session.picked = id;
+      freezeClock();
+      session.phase = "feedback";
+      render();
+    });
     if (visual) shell.append(visual);
-    shell.append(copyBlock(drill.area === "chess" ? "prompt mono" : "prompt", drill.prompt));
+    if (drill.prompt) shell.append(copyBlock("prompt", drill.prompt));
     if (session.phase === "answer") {
       for (const node of answerBody()) shell.append(node);
     } else {
