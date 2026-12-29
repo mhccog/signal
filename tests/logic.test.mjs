@@ -91,10 +91,16 @@ test("every drill can be answered as written", () => {
     assert.ok(String(drill.answer).trim());
     assert.ok(drill.explanation.trim());
     assert.ok([1, 2, 3].includes(drill.level));
-    if (drill.format === "multiple_choice") {
-      const hits = drill.choices.filter((choice) => choiceIsAnswer(choice, drill.answer));
-      assert.equal(hits.length, 1, drill.id);
-    } else if (drill.format === "hotspot") {
+    if (drill.format === "pick_option") {
+      assert.ok(Array.isArray(drill.options) && drill.options.length >= 2, drill.id);
+      assert.ok(drill.options.some((option) => option.id === drill.answer), drill.id);
+    } else if (drill.format === "sort_groups") {
+      assert.ok(drill.items.length >= 2 && drill.groups.length >= 2, drill.id);
+    } else if (drill.format === "order_steps") {
+      assert.deepEqual([...drill.answer].sort(), drill.items.map((item) => item.id).sort(), drill.id);
+    } else if (drill.format === "tap_phrase") {
+      assert.ok(drill.lines || drill.message || drill.quote, drill.id);
+    } else if (["hotspot", "tap_region", "tap_regions_multi", "pick_panel", "tap_chart_element"].includes(drill.format)) {
       assert.ok(Array.isArray(drill.hotspots), drill.id);
       if (drill.nothing) {
         assert.equal(drill.answer, "nothing", drill.id);
@@ -108,8 +114,9 @@ test("every drill can be answered as written", () => {
         assert.ok(spot.x >= 0 && spot.y >= 0 && spot.x + spot.w <= 100 && spot.y + spot.h <= 100, drill.id);
       }
     } else {
-      assert.equal(drill.format, "short_answer", drill.id);
+      assert.fail(`${drill.id} has no playable format`);
     }
+    assert.notEqual(drill.format, "short_answer", drill.id);
   }
 });
 
@@ -352,8 +359,9 @@ test("rendered pages keep anchors, hedges and citations", () => {
   const leadClose = science.indexOf("</details>", leadOpen);
   const firstSection = science.indexOf('id="the-60-second-version"');
   assert.ok(leadClose > leadOpen && firstSection > leadClose);
-  assert.equal(bank.drills.find((drill) => drill.id === "NUM-06").format, "multiple_choice");
-  assert.equal(bank.drills.find((drill) => drill.id === "EVD-01").image, undefined);
+  assert.equal(bank.drills.find((drill) => drill.id === "NUM-06").format, "tap_chart_element");
+  assert.equal(bank.drills.filter((drill) => drill.format === "short_answer").length, 0);
+  assert.equal(bank.drills.find((drill) => drill.id === "EVD-01").image.src, "./media/evd-01.webp");
   assert.doesNotMatch(pages.plan.html, /Lichess/);
   assert.doesNotMatch(pages.courses.html, /Candlestick Pattern Trainer/);
   assert.doesNotMatch(pages.repos.html, /Stockfish/);

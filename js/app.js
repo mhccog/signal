@@ -124,6 +124,25 @@ function renderTabs(name) {
   }
 }
 
+function photoCredit(author, licence, licenceUrl, sourceUrl) {
+  const line = el("p", { class: "credit" });
+  line.append(`${author} · `);
+  const licenceLink = document.createElement("a");
+  licenceLink.href = licenceUrl;
+  licenceLink.target = "_blank";
+  licenceLink.rel = "noopener noreferrer";
+  licenceLink.textContent = licence;
+  line.append(licenceLink);
+  line.append(" · ");
+  const source = document.createElement("a");
+  source.href = sourceUrl;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = "source";
+  line.append(source);
+  return line;
+}
+
 function iconTile(kind) {
   const tile = el("span", { class: "qi", "aria-hidden": "true" });
   tile.innerHTML = AREA_ICONS[kind] || AREA_ICONS.mixed;
@@ -306,7 +325,7 @@ function viewHome() {
     type: "button",
     onClick: () => go("#/play/eye"),
   }, [
-    iconTile("eye"),
+    el("img", { class: "area-thumb wide-thumb", src: "./media/spt-10.webp", alt: "" }),
     el("strong", { text: "Visual Eye" }),
     el("span", { text: "Quick visual spots. A live pace bar keeps the sprint punchy." }),
   ]));
@@ -315,7 +334,7 @@ function viewHome() {
     type: "button",
     onClick: () => go("#/play/mixed"),
   }, [
-    iconTile("mixed"),
+    el("img", { class: "area-thumb wide-thumb", src: "./media/extra-social-yard.webp", alt: "" }),
     el("strong", { text: "Mixed" }),
     el("span", { text: "Interleaved. A different kind of pattern each rep." }),
   ]));
@@ -385,7 +404,7 @@ function viewPicker() {
     type: "button",
     onClick: () => go("#/play/spot"),
   }, [
-    iconTile("spot"),
+    el("img", { class: "area-thumb wide-thumb", src: "./media/spt-01.webp", alt: "" }),
     el("strong", { text: "Spot It" }),
     el("span", { text: "Tap the detail in the scene." }),
   ]));
@@ -394,7 +413,7 @@ function viewPicker() {
     type: "button",
     onClick: () => go("#/play/eye"),
   }, [
-    iconTile("eye"),
+    el("img", { class: "area-thumb wide-thumb", src: "./media/spt-10.webp", alt: "" }),
     el("strong", { text: "Visual Eye" }),
     el("span", { text: "Visual sprint with a live pace bar." }),
   ]));
@@ -403,7 +422,7 @@ function viewPicker() {
     type: "button",
     onClick: () => go("#/play/mixed"),
   }, [
-    iconTile("mixed"),
+    el("img", { class: "area-thumb wide-thumb", src: "./media/extra-social-yard.webp", alt: "" }),
     el("strong", { text: "Mixed" }),
     el("span", { text: "Interleaved reps." }),
   ]));
@@ -492,6 +511,8 @@ function viewPlan() {
     el("p", { class: "kicker", text: "30-day plan" }),
     el("h1", { class: "display", text: "Five minutes a day." }),
   ]));
+  root.append(el("img", { class: "screen-photo", src: "./media/extra-plan-shoe-repairs.webp", alt: "A shoe repairs stall inside Cardiff Market." }));
+  root.append(photoCredit("Sionk", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Shoe_Repairs_Cardiff_Market.jpg"));
   const strip = el("div", { class: "day-grid" });
   for (const day of SCHEDULE) {
     const classes = ["day-chip"];
@@ -541,6 +562,8 @@ function viewProgress(rest) {
     el("h1", { class: "display", text: run ? `${run}-day streak` : "No streak yet" }),
     el("p", { class: "lede", text: "Scores stay on this device. Nothing is uploaded." }),
   ]));
+  root.append(el("img", { class: "screen-photo", src: "./media/extra-drills-ironmonger.webp", alt: "The crowded interior of a traditional ironmonger." }));
+  root.append(photoCredit("Peter Facey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Interior_detail_of_Streets_Ironmongers,_Brockenhurst_-_geograph.org.uk_-_170725.jpg"));
 
   const stats = el("div", { class: "stat-grid" });
   stats.append(el("div", { class: "card stat" }, [
@@ -781,6 +804,8 @@ function viewMore() {
     el("p", { class: "kicker", text: "Library" }),
     el("h1", { class: "display", text: "Read it, then drill it." }),
   ]));
+  root.append(el("img", { class: "screen-photo", src: "./media/extra-courses-bookshop.webp", alt: "Wenlock Books, an old timber-framed bookshop." }));
+  root.append(photoCredit("MichaelMaggs", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Bookshop_in_Much_Wenlock.jpg"));
   for (const [label, hash, detail] of links) {
     const button = el("button", { class: "list-link", type: "button", onClick: () => go(hash) }, [
       el("span", {}, [

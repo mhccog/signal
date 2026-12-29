@@ -8,7 +8,8 @@ import {
   resultLabel,
   saveProgress,
 } from "./progress.js";
-import { choiceIsAnswer, drillTypeCode, pickNext } from "./select.js";
+import { drillTypeCode, pickNext } from "./select.js";
+import { chartFor } from "./charts.js";
 
 function padSpot(spot, generous) {
   const floor = generous ? 16 : 14;
@@ -25,12 +26,45 @@ function padSpot(spot, generous) {
   };
 }
 
-function answerIds(drill) {
-  return Array.isArray(drill.answer) ? drill.answer : [drill.answer];
+function answerIds(step) {
+  return Array.isArray(step.answer) ? step.answer : [step.answer];
 }
 
-function hotspotCorrect(drill, picked) {
-  return answerIds(drill).includes(picked);
+function sameSet(picked, answer) {
+  const left = [...new Set(picked || [])].sort();
+  const right = [...new Set(answerIds({ answer }))].sort();
+  return left.length === right.length && left.every((id, i) => id === right[i]);
+}
+
+function stepCorrect(step, picked) {
+  if (step.answer_mode === "any") return answerIds(step).includes(picked);
+  if (step.answer_mode === "all" || step.multi) return sameSet(picked, step.answer);
+  if (step.interaction === "sort_groups" || step.format === "sort_groups") {
+    const groups = step.groups || [];
+    return groups.every((group) => sameSet((picked || {})[group.id] || [], (step.answer || {})[group.id] || []));
+  }
+  if (step.interaction === "order_steps" || step.format === "order_steps") {
+    const want = answerIds(step);
+    return Array.isArray(picked) && picked.length === want.length && picked.every((id, i) => id === want[i]);
+  }
+  return picked === step.answer || answerIds(step).includes(picked);
+}
+
+function currentStep(drill, session) {
+  if (!session.step) {
+    return {
+      interaction: drill.format,
+      prompt: drill.prompt,
+      answer: drill.answer,
+      answer_mode: drill.answer_mode,
+      multi: drill.multi,
+      options: drill.options,
+      items: drill.items,
+      groups: drill.groups,
+      hotspots: drill.hotspots,
+    };
+  }
+  return drill.steps[session.step - 1];
 }
 
 function creditNode(photo) {
@@ -57,8 +91,8 @@ function creditNode(photo) {
   return line;
 }
 
-function visualNode(drill, reveal, onHotspot) {
-  const visual = visualFor(drill);
+function visualNode(drill, reveal, onHotspot, hotspots) {
+  const visual = visualFor(drill, reveal);
   if (!visual) return null;
   const wrap = el("div", { class: reveal ? "visual reveal" : "visual" });
   const stage = el("div", { class: "scene-stage" });
@@ -71,14 +105,16 @@ function visualNode(drill, reveal, onHotspot) {
   } else {
     stage.innerHTML = visual.svg;
   }
-  if (Array.isArray(drill.hotspots)) {
-    for (const spot of drill.hotspots) {
-      const box = padSpot(spot, drill.area === "spot");
-      const hit = hotspotCorrect(drill, spot.id);
+  const spots = hotspots || drill.hotspots;
+  if (Array.isArray(spots)) {
+    for (const spot of spots) {
+      const box = padSpot(spot, drill.area === "spot" || Boolean(drill.image));
+      const hit = Array.isArray(drill.answer) ? drill.answer.includes(spot.id) : drill.answer === spot.id;
       const btn = el("button", {
         class: reveal && hit ? "hotspot hit" : "hotspot",
         type: "button",
         "aria-label": "Scene detail",
+        "data-spot": spot.id,
         style: `left:${box.x}%;top:${box.y}%;width:${box.w}%;height:${box.h}%`,
       });
       if (!reveal && onHotspot) {
@@ -165,6 +201,12 @@ export function mountPlayer(root, ctx) {
     t0: 0,
     elapsed: null,
     picked: null,
+    chosen: [],
+    placed: {},
+    order: [],
+    selected: null,
+    step: 0,
+    stepOk: [],
     wrongReason: false,
     grade: null,
     cues: null,
@@ -230,6 +272,12 @@ export function mountPlayer(root, ctx) {
     }
     session.phase = "answer";
     session.picked = null;
+    session.chosen = [];
+    session.placed = {};
+    session.order = [];
+    session.selected = null;
+    session.step = 0;
+    session.stepOk = [];
     session.wrongReason = false;
     session.grade = null;
     session.cues = null;
@@ -274,14 +322,7 @@ export function mountPlayer(root, ctx) {
 
   function logCurrent() {
     const drill = session.drill;
-    const isMc = drill.format === "multiple_choice" && Array.isArray(drill.choices);
-    let correct = session.grade;
-    if (isMc) {
-      const right = choiceIsAnswer(session.picked, drill.answer);
-      correct = session.wrongReason ? "right_answer_wrong_reason" : right;
-    } else if (drill.format === "hotspot") {
-      correct = hotspotCorrect(drill, session.picked);
-    }
+    const correct = session.stepOk.length ? session.stepOk.every(Boolean) : session.grade;
     const entry = {
       date: londonToday(),
       drill_id: drill.id,
@@ -338,42 +379,17 @@ export function mountPlayer(root, ctx) {
 
   function feedbackBody() {
     const drill = session.drill;
-    const isMc = drill.format === "multiple_choice" && Array.isArray(drill.choices);
-    const isHot = drill.format === "hotspot";
-    const pickedRight = isMc
-      ? choiceIsAnswer(session.picked, drill.answer)
-      : isHot
-        ? hotspotCorrect(drill, session.picked)
-        : false;
-    const marked = (isMc || isHot)
-      ? (session.wrongReason ? "right_answer_wrong_reason" : pickedRight)
-      : session.grade;
+    const marked = session.stepOk.length ? session.stepOk.every(Boolean) : false;
     const banner = el("div", {
-      class: `result ${marked === true ? "good" : marked === "right_answer_wrong_reason" ? "warn" : "bad"}`,
+      class: `result ${marked ? "good" : "bad"}`,
       text: resultLabel(marked),
     });
-    const shownAnswer = drill.answer_text || drill.answer;
-    const ready = isMc || isHot || session.grade !== null;
-    const next = el("button", {
-      class: "btn btn-primary",
-      type: "button",
-      text: "Next",
-      disabled: ready ? null : "disabled",
-      onClick: () => {
-        if (!ready || session.savedThis) return;
-        session.savedThis = true;
-        if (isMc || isHot) session.cues = pickedRight === true;
-        logCurrent();
-        afterSave();
-      },
-    });
     const blocks = [banner];
-    if (isMc || isHot) blocks.push(next);
     if (drill.pattern) blocks.push(el("p", { class: "pattern-name", text: drill.pattern }));
-    blocks.push(copyBlock("copy answer-line", shownAnswer));
+    blocks.push(copyBlock("copy answer-line", drill.answer_text || String(drill.answer)));
     blocks.push(copyBlock("copy", drill.explanation));
     if (drill.spot_in_life) blocks.push(copyBlock("copy", drill.spot_in_life));
-    if (drill.source && !drill.source.startsWith("Created illustration")) {
+    if (drill.source && !String(drill.source).startsWith("Created illustration")) {
       blocks.push(copyBlock("copy source", drill.source));
     }
     const caveat = honestyNode(drill);
@@ -381,84 +397,252 @@ export function mountPlayer(root, ctx) {
       caveat.classList.add("caveat");
       blocks.push(caveat);
     }
-    if (!isMc && !isHot) {
-      const grades = el("div", { class: "grade-row" });
-      for (const [label, value] of [["Right", true], ["Wrong", false]]) {
-        grades.append(el("button", {
-          class: session.grade === value ? "btn btn-primary" : "btn btn-secondary",
-          type: "button",
-          text: label,
-          onClick: () => {
-            session.grade = value;
-            session.cues = value === true;
-            render();
-          },
-        }));
+    if (drill.id === "PPL-02") {
+      const grid = chartFor(drill, true);
+      if (grid && grid.svg) {
+        const fig = el("div", { class: "visual reveal" });
+        fig.innerHTML = grid.svg;
+        blocks.push(fig);
       }
-      blocks.push(grades);
-      blocks.push(next);
     }
+    blocks.push(el("button", {
+      class: "btn btn-primary",
+      type: "button",
+      text: "Next",
+      onClick: () => {
+        if (session.savedThis) return;
+        session.savedThis = true;
+        session.cues = marked;
+        logCurrent();
+        afterSave();
+      },
+    }));
     return el("section", { class: "card feedback", "aria-live": "polite" }, blocks);
+  }
+
+  function finishStep(picked) {
+    const drill = session.drill;
+    const step = currentStep(drill, session);
+    session.stepOk.push(stepCorrect(step, picked));
+    const steps = drill.steps || [];
+    if (session.step < steps.length) {
+      session.step += 1;
+      session.picked = null;
+      session.chosen = [];
+      session.placed = {};
+      session.order = [];
+      session.selected = null;
+      render();
+      return;
+    }
+    freezeClock();
+    session.phase = "feedback";
+    render();
   }
 
   function answerBody() {
     const drill = session.drill;
-    const isMc = drill.format === "multiple_choice" && Array.isArray(drill.choices) && drill.choices.length;
-    const isHot = drill.format === "hotspot";
+    const step = currentStep(drill, session);
     const parts = [];
-    if (isHot) {
-      if (drill.area === "spot") {
-        parts.push(el("button", {
-          class: "btn btn-secondary",
-          type: "button",
-          text: "Nothing unusual",
-          onClick: () => {
-            if (session.phase !== "answer") return;
-            session.picked = "nothing";
-            freezeClock();
-            session.phase = "feedback";
-            render();
-          },
-        }));
-      }
-    } else if (!isMc) {
-      const field = el("textarea", { "data-note": "1", rows: "3", placeholder: "Your answer" });
-      field.value = session.note;
-      parts.push(el("label", { class: "field" }, [
-        el("span", { text: "Your call" }),
-        field,
-      ]));
+    if (session.step > 0) parts.push(copyBlock("prompt", step.prompt));
+    if (drill.area === "people") {
+      parts.push(el("p", { class: "honesty caveat", text: PEOPLE_RULE }));
+    }
+    const kind = step.interaction || drill.format;
+    if (drill.area === "spot" && drill.format === "hotspot") {
       parts.push(el("button", {
-        class: "btn btn-primary",
+        class: "btn btn-secondary",
         type: "button",
-        text: "Reveal answer",
+        text: "Nothing unusual",
         onClick: () => {
           if (session.phase !== "answer") return;
-          session.note = currentNote();
-          freezeClock();
-          session.phase = "feedback";
-          render();
+          finishStep("nothing");
         },
       }));
-    } else {
+      return parts;
+    }
+    if (kind === "pick_option" || (step.options && !step.multi)) {
       const list = el("div", { class: "choices" });
-      for (const choice of drill.choices) {
+      for (const option of step.options || []) {
         list.append(el("button", {
           class: "choice",
           type: "button",
-          text: choice,
+          text: option.label,
+          onClick: () => finishStep(option.id),
+        }));
+      }
+      parts.push(list);
+    } else if (kind === "pick_option" && step.multi) {
+      const list = el("div", { class: "choices" });
+      for (const option of step.options || []) {
+        const on = session.chosen.includes(option.id);
+        list.append(el("button", {
+          class: on ? "choice on" : "choice",
+          type: "button",
+          text: option.label,
           onClick: () => {
-            if (session.phase !== "answer") return;
-            session.picked = choice;
-            freezeClock();
-            session.phase = "feedback";
+            session.chosen = on ? session.chosen.filter((id) => id !== option.id) : session.chosen.concat(option.id);
             render();
           },
         }));
       }
       parts.push(list);
+      parts.push(el("button", {
+        class: "btn btn-primary",
+        type: "button",
+        text: "Check",
+        onClick: () => finishStep(session.chosen),
+      }));
+    } else if (kind === "sort_groups") {
+      parts.push(sortNode(step));
+    } else if (kind === "order_steps") {
+      parts.push(orderNode(step));
+    } else if (kind === "tap_phrase") {
+      parts.push(phraseNode(drill, step));
+    } else if (step.multi || drill.multi) {
+      parts.push(el("button", {
+        class: "btn btn-primary",
+        type: "button",
+        text: "Check",
+        onClick: () => finishStep(session.chosen),
+      }));
     }
     return parts;
+  }
+
+  function sortNode(step) {
+    const wrap = el("div", { class: "sort" });
+    const pool = el("div", { class: "sort-pool" });
+    const placed = session.placed || {};
+    const used = new Set(Object.values(placed).flat());
+    for (const item of step.items || []) {
+      if (used.has(item.id)) continue;
+      pool.append(el("button", {
+        class: session.selected === item.id ? "sort-card on" : "sort-card",
+        type: "button",
+        text: item.label,
+        onClick: () => {
+          session.selected = session.selected === item.id ? null : item.id;
+          render();
+        },
+      }));
+    }
+    wrap.append(pool);
+    for (const group of step.groups || []) {
+      const bin = el("button", {
+        class: "sort-bin",
+        type: "button",
+        onClick: () => {
+          if (!session.selected) return;
+          const next = { ...(session.placed || {}) };
+          for (const key of Object.keys(next)) next[key] = next[key].filter((id) => id !== session.selected);
+          next[group.id] = (next[group.id] || []).concat(session.selected);
+          session.placed = next;
+          session.selected = null;
+          render();
+        },
+      });
+      bin.append(el("strong", { text: group.label }));
+      for (const id of placed[group.id] || []) {
+        const item = (step.items || []).find((entry) => entry.id === id);
+        bin.append(el("span", { class: "sort-chip", text: item ? item.label : id }));
+      }
+      wrap.append(bin);
+    }
+    const total = (step.items || []).length;
+    if (used.size === total) {
+      wrap.append(el("button", {
+        class: "btn btn-primary",
+        type: "button",
+        text: "Check",
+        onClick: () => finishStep(session.placed),
+      }));
+    } else {
+      wrap.append(el("p", { class: "muted", text: "Tap a card, then tap the group where it belongs." }));
+    }
+    return wrap;
+  }
+
+  function orderNode(step) {
+    const wrap = el("div", { class: "sort" });
+    const pool = el("div", { class: "sort-pool" });
+    for (const item of step.items || []) {
+      if (session.order.includes(item.id)) continue;
+      pool.append(el("button", {
+        class: "sort-card",
+        type: "button",
+        text: item.label,
+        onClick: () => {
+          session.order = session.order.concat(item.id);
+          render();
+        },
+      }));
+    }
+    wrap.append(pool);
+    const slots = el("div", { class: "order-slots" });
+    (step.items || []).forEach((_, index) => {
+      const id = session.order[index];
+      const item = (step.items || []).find((entry) => entry.id === id);
+      slots.append(el("button", {
+        class: "order-slot",
+        type: "button",
+        text: item ? `${index + 1}. ${item.label}` : `${index + 1}.`,
+        onClick: () => {
+          if (!id) return;
+          session.order = session.order.filter((entry) => entry !== id);
+          render();
+        },
+      }));
+    });
+    wrap.append(slots);
+    if (session.order.length === (step.items || []).length) {
+      wrap.append(el("button", {
+        class: "btn btn-primary",
+        type: "button",
+        text: "Check",
+        onClick: () => finishStep(session.order),
+      }));
+    } else {
+      wrap.append(el("p", { class: "muted", text: "Tap the cards in order, earliest first." }));
+    }
+    return wrap;
+  }
+
+  function phraseNode(drill, step) {
+    const wrap = el("div", { class: "talk" });
+    const lines = drill.lines || (drill.message ? [{ speaker: drill.message.speaker, parts: drill.message.parts }] : null);
+    const quote = drill.quote;
+    const blocks = lines || (quote ? [{ speaker: "", parts: quote.parts }] : []);
+    for (const line of blocks) {
+      const bubble = el("p", { class: "bubble" });
+      if (line.speaker) bubble.append(el("strong", { text: `${line.speaker}: ` }));
+      for (const part of line.parts) {
+        const on = session.chosen.includes(part.id);
+        bubble.append(el("button", {
+          class: on ? "phrase on" : "phrase",
+          type: "button",
+          text: part.text,
+          onClick: () => {
+            if (step.multi || drill.multi) {
+              session.chosen = on ? session.chosen.filter((id) => id !== part.id) : session.chosen.concat(part.id);
+              render();
+            } else {
+              finishStep(part.id);
+            }
+          },
+        }));
+      }
+      wrap.append(bubble);
+    }
+    if (step.multi || drill.multi) {
+      wrap.append(el("button", {
+        class: "btn btn-primary",
+        type: "button",
+        text: "Check",
+        onClick: () => finishStep(session.chosen),
+      }));
+    }
+    return wrap;
   }
 
   function choiceReview() {
@@ -541,20 +725,26 @@ export function mountPlayer(root, ctx) {
     shell.append(meter);
     shell.append(header());
     if (spec.eye) shell.append(paceNode(session));
+    const step = currentStep(drill, session);
+    const chart = chartFor(drill, session.phase !== "answer");
+    const hotspots = (chart && chart.hotspots) || step.hotspots || drill.hotspots;
     const visual = visualNode(drill, session.phase !== "answer", (id) => {
       if (session.phase !== "answer") return;
-      session.picked = id;
-      freezeClock();
-      session.phase = "feedback";
-      render();
-    });
+      const multi = step.multi || (session.step === 0 && (drill.multi || drill.answer_mode === "all"));
+      if (multi) {
+        session.chosen = session.chosen.includes(id)
+          ? session.chosen.filter((item) => item !== id)
+          : session.chosen.concat(id);
+        render();
+        return;
+      }
+      finishStep(id);
+    }, session.step === 0 ? hotspots : null);
     if (visual) shell.append(visual);
-    if (drill.prompt && session.phase === "answer") shell.append(copyBlock("prompt", drill.prompt));
+    if (drill.prompt && session.phase === "answer" && session.step === 0) shell.append(copyBlock("prompt", drill.prompt));
     if (session.phase === "answer") {
       for (const node of answerBody()) shell.append(node);
     } else {
-      const review = choiceReview();
-      if (review) shell.append(review);
       shell.append(feedbackBody());
     }
     if (session.phase === "answer") {

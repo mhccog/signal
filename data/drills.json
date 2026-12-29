@@ -29,720 +29,6 @@
   },
   "drills": [
     {
-      "id": "PPL-01",
-      "area": "people",
-      "level": 1,
-      "format": "short_answer",
-      "prompt": "You are about to read the person shown. What do you need before you read them?",
-      "answer": "Their baseline: how they normally look, sound and move when relaxed.",
-      "explanation": "A cue only means something as a change from that person's own normal. The same crossed arms might be comfort for one person and a cold room for another, so without a baseline you're comparing them with a stereotype, not with themselves.",
-      "source": "Soma science notes for Read the Room: 'Baseline first · clusters of 3+ · context'.",
-      "note": "People drills are guesses to check, never lie detection.",
-      "drill_type": "P1 Baseline snapshot"
-    },
-    {
-      "id": "PPL-02",
-      "area": "people",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "In a 2006 review of 206 studies, how often did untrained people correctly judge a lie or the truth?",
-      "choices": [
-        "A) About 75%",
-        "B) About 54%",
-        "C) About 90%",
-        "D) About 35%"
-      ],
-      "answer": "B",
-      "explanation": "Bond & DePaulo (2006) found average accuracy of about 54%, only a little better than a coin flip. That's why Signal treats body-language reads as guesses to check with a kind question, not as lie detection.",
-      "source": "Bond & DePaulo (2006), Accuracy of deception judgments, Personality and Social Psychology Review 10, 214–234. https://pubmed.ncbi.nlm.nih.gov/16859438/",
-      "note": "People drills are guesses to check, never lie detection.",
-      "drill_type": "P3 Cluster or single cue?"
-    },
-    {
-      "id": "PPL-03",
-      "area": "people",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "Which check is the most reliable way to judge whether someone is lying?",
-      "choices": [
-        "A) Watching for gaze aversion (looking away)",
-        "B) Watching for fidgeting or touching the face",
-        "C) Listening to the content: asking for detail and checking it against known facts",
-        "D) Watching for arms crossing"
-      ],
-      "answer": "C",
-      "explanation": "Research finds no single behaviour reliably reveals lying, and popular cues like gaze aversion are weak. Asking for detail and checking it against known facts (a verbal, content-based approach) gives more to go on than watching the body, though it still isn't certain. Even then, treat it as a question to check, not a verdict.",
-      "source": "Bond & DePaulo (2006) https://pubmed.ncbi.nlm.nih.gov/16859438/ ; DePaulo et al. (2003), Cues to deception, Psychological Bulletin 129, 74–118, https://doi.org/10.1037/0033-2909.129.1.74 ; Hartwig & Bond (2011), Why do lie-catchers fail?, Psychological Bulletin, https://doi.org/10.1037/a0023589",
-      "note": "People drills are guesses to check, never lie detection. Hartwig & Bond found people's lie judgements rely on cues that are only weakly linked to deception.",
-      "drill_type": "P3 Cluster or single cue?"
-    },
-    {
-      "id": "PPL-04",
-      "area": "people",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "You are chatting with a new contact. Which set of observations is the strongest sign they are engaged?",
-      "choices": [
-        "A) Body and feet turned towards you, they build on what you said, and they ask a follow-up question",
-        "B) They crossed their arms once",
-        "C) They looked at their phone for a second",
-        "D) They smiled when you arrived"
-      ],
-      "answer": "A",
-      "explanation": "Engagement is best read from a cluster of cues that point the same way, not one cue. Turning the body and feet towards you, keeping the thread going and asking follow-ups all suggest interest; any single cue could have another cause.",
-      "source": "Read the Room / Soma guidance: clusters of 3+ cues, context (coach's guidance, not a tested law).",
-      "note": "People drills are guesses to check, never lie detection.",
-      "drill_type": "P3 Cluster or single cue?"
-    },
-    {
-      "id": "PPL-05",
-      "area": "people",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "A colleague was chatty all morning, then went quiet with short answers after redundancies were mentioned. Best next step?",
-      "choices": [
-        "A) Decide they are hiding something",
-        "B) Notice the shift, hold a few possible reasons, and later ask a kind, open question such as 'How are you feeling about the news?'",
-        "C) Ignore it, because body language means nothing",
-        "D) Tell others they seem guilty"
-      ],
-      "answer": "B",
-      "explanation": "This is a cluster of changes from their own baseline, tied to a clear moment, so it's worth noticing. But a change shows something shifted, not why: worry, thinking, tiredness or disagreement could all fit. A gentle, open check-in lets them tell you, instead of you deciding for them.",
-      "note": "People drills are guesses to check, never lie detection.",
-      "drill_type": "P2 Spot the shift"
-    },
-    {
-      "id": "PPL-06",
-      "area": "people",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "The person you are talking to crosses their arms. Give two ordinary reasons, and what else you would look for.",
-      "answer": "Any two non-emotional or ordinary reasons, e.g. they're cold, the arms are comfortable or resting, habit, holding a drink or bag awkwardly, or listening closely. Look for a cluster of changes from their baseline, the context, and timing.",
-      "explanation": "One cue has many possible causes, so a single gesture can't carry a fixed meaning. Checking the baseline, looking for several cues that agree, and considering the setting stops you over-reading.",
-      "source": "Read the Room caveat: 'Baseline first · clusters of 3+ · context' (Soma notes).",
-      "note": "People drills are guesses to check, never lie detection.",
-      "drill_type": "P3 Cluster or single cue?"
-    },
-    {
-      "id": "PPL-07",
-      "area": "people",
-      "level": 3,
-      "format": "multiple_choice",
-      "prompt": "On a video call, their answers get shorter and they look away after you ask about budget. Most careful reading?",
-      "choices": [
-        "A) They're lying about the budget",
-        "B) They're bored of you",
-        "C) They're definitely uncomfortable, so drop the topic",
-        "D) Something may have changed, but there are several possible reasons (notes, thinking, connection lag); ask a simple clarifying question"
-      ],
-      "answer": "D",
-      "explanation": "On video, looking away can simply mean reading notes or a second screen, and short answers can mean they're thinking or unsure. The change is worth noticing, but the setting adds extra explanations, so the careful move is to ask, not conclude.",
-      "note": "People drills are guesses to check, never lie detection.",
-      "drill_type": "P2 Spot the shift"
-    },
-    {
-      "id": "PPL-08",
-      "area": "people",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "At a networking event, someone stands alone at the edge, checks their phone, and glances at groups. What did you notice, what did you assume, and one warm opener?",
-      "answer": "Example opener: 'Hi, how are you finding the event so far?' Noticed: standing alone at the edge, checking phone, glancing at groups. Assumed (a guess): they might welcome someone to talk to, or they might just be waiting for someone or taking a break.",
-      "explanation": "Separating what you saw from what you assumed keeps the read a hypothesis. A light, open question gives the other person an easy way in or out, which fits leading with warmth and a calm single ask.",
-      "source": "Who I'm Becoming principles (warmth, curiosity, calm single asks).",
-      "note": "People drills are guesses to check, never lie detection.",
-      "drill_type": "P5 Networking debrief"
-    },
-    {
-      "id": "NUM-01",
-      "area": "numbers",
-      "level": 1,
-      "format": "short_answer",
-      "prompt": "What comes next, and what is the rule? The sequence is on the picture.",
-      "answer": "33. Rule: double the number and subtract 1 (17 × 2 − 1 = 33). The gaps also double each time: +1, +2, +4, +8, so next +16.",
-      "explanation": "Looking at the differences between terms often reveals the rule faster than looking at the terms. Always state the rule as well as the number, because more than one rule can fit a short sequence.",
-      "drill_type": "N1 What comes next?"
-    },
-    {
-      "id": "NUM-02",
-      "area": "numbers",
-      "level": 1,
-      "format": "hotspot",
-      "prompt": "Tap the odd one out.",
-      "answer": "30",
-      "explanation": "When items look like a sequence, test a shared property (squares, primes, multiples) rather than the size of the steps. Other answers can be defended if well explained, e.g. 30 is the only multiple of 3.",
-      "drill_type": "N2 Odd one out",
-      "hotspots": [
-        {
-          "id": "4",
-          "x": 6.9,
-          "y": 28.6,
-          "w": 15.0,
-          "h": 38.1
-        },
-        {
-          "id": "9",
-          "x": 25.0,
-          "y": 28.6,
-          "w": 15.0,
-          "h": 38.1
-        },
-        {
-          "id": "16",
-          "x": 43.1,
-          "y": 28.6,
-          "w": 15.0,
-          "h": 38.1
-        },
-        {
-          "id": "25",
-          "x": 61.3,
-          "y": 28.6,
-          "w": 15.0,
-          "h": 38.1
-        },
-        {
-          "id": "30",
-          "x": 79.4,
-          "y": 28.6,
-          "w": 15.0,
-          "h": 38.1
-        }
-      ],
-      "visual": "created",
-      "answer_text": "30. The others are perfect squares: 2², 3², 4², 5².",
-      "nothing": false
-    },
-    {
-      "id": "NUM-03",
-      "area": "numbers",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "A price rises from £100 to £150, then falls 50% from £150. What is the final price?",
-      "choices": [
-        "A) £100",
-        "B) £75",
-        "C) £125",
-        "D) £50"
-      ],
-      "answer": "B",
-      "explanation": "A 50% rise and a 50% fall don't cancel, because the fall is taken from the bigger number. 50% of £150 is £75, so the price ends at £75, lower than where it started.",
-      "drill_type": "N1 What comes next?"
-    },
-    {
-      "id": "NUM-04",
-      "area": "numbers",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "UK inflation was 2.0% one year and 3.0% the next. Inflation rose by…",
-      "choices": [
-        "A) 1%, and that's the same as 1 percentage point",
-        "B) 1 percentage point (a 50% relative increase)",
-        "C) 50 percentage points",
-        "D) 3 percentage points"
-      ],
-      "answer": "B",
-      "explanation": "The difference between two percentages is measured in percentage points: 3.0 − 2.0 = 1.0 percentage point. As a relative change, 3.0% is 50% higher than 2.0%, so both can be said, but they mean different things and news reports often mix them up.",
-      "source": "ONS CPI annual rate series: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23 (e.g. 2024 annual average 2.5%, 2025 3.4%).",
-      "drill_type": "N5 Chart lie-detector"
-    },
-    {
-      "id": "NUM-05",
-      "area": "numbers",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "UK CPI inflation: 2019 1.8%, 2020 0.9%, 2021 2.6%, 2022 9.1%, 2023 7.3%, 2024 2.5%, 2025 3.4%. Describe the pattern. Did prices fall in 2023?",
-      "answer": "Inflation was low until 2021, jumped sharply in 2022, then fell back in 2023 and 2024, with a small rise in 2025. No: in 2023 prices still rose, just more slowly (7.3% instead of 9.1%).",
-      "explanation": "Falling inflation (disinflation) means prices are rising more slowly, not that prices are going down. Spotting the difference between a level, a rate and a change in the rate is a core numbers pattern.",
-      "source": "ONS CPI annual rate, series D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
-      "drill_type": "N3 Trend or noise?"
-    },
-    {
-      "id": "NUM-06",
-      "area": "numbers",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "Two scores, 81% and 84%. What is going on with this chart?",
-      "choices": [
-        "A) Nothing; the bars show the true proportions",
-        "B) The axis doesn't start at zero, which exaggerates the difference",
-        "C) The chart must be using fake data",
-        "D) Bar charts can't show percentages"
-      ],
-      "answer": "B",
-      "explanation": "Starting the axis above zero magnifies small differences, so the picture looks dramatic while the real gap is only 3 percentage points. Always check where the axis starts before trusting the visual impression.",
-      "drill_type": "N5 Chart lie-detector",
-      "visual": "created",
-      "answer_text": "The axis doesn't start at zero, which exaggerates the difference."
-    },
-    {
-      "id": "NUM-07",
-      "area": "numbers",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "Hospital A: routine 90%, serious 70%, overall 84%. Hospital B: routine 95%, serious 75%, overall 79%. Who wins each case type, and who wins overall?",
-      "answer": "Hospital B is better in both routine cases (95% vs 90%) and serious cases (75% vs 70%), but Hospital A has the better overall rate: 1,180/1,400 ≈ 84% vs 790/1,000 = 79%.",
-      "explanation": "This is Simpson's paradox: the combined result reverses because the two hospitals treat very different mixes of cases, and A handles mostly easier routine cases. Always check whether groups being compared are alike before trusting a total.",
-      "source": "Simpson's paradox overview: https://en.wikipedia.org/wiki/Simpson%27s_paradox (figures here are illustrative, not real hospital data).",
-      "drill_type": "N3 Trend or noise?"
-    },
-    {
-      "id": "NUM-08",
-      "area": "numbers",
-      "level": 3,
-      "format": "multiple_choice",
-      "prompt": "Ice cream sales and sunburn cases rise and fall together. Best conclusion?",
-      "choices": [
-        "A) Ice cream causes sunburn",
-        "B) Sunburn causes ice cream sales",
-        "C) A third factor, like sunny weather, may drive both",
-        "D) The data must be wrong"
-      ],
-      "answer": "C",
-      "explanation": "Two series moving together can share a common cause, here sunny weather, without one causing the other. Correlation alone never proves causation; look for confounders and test the idea.",
-      "source": "Spurious correlations examples: https://www.tylervigen.com/spurious-correlations",
-      "drill_type": "N3 Trend or noise?"
-    },
-    {
-      "id": "NUM-09",
-      "area": "numbers",
-      "level": 3,
-      "format": "hotspot",
-      "prompt": "Daily coffees: 48, 52, 50, 47, 51, 95, 49, 53. Tap the outlier.",
-      "answer": "95",
-      "explanation": "An outlier is a value far from the usual spread; here the others cluster between 47 and 53. Before explaining it, check whether it's real, because the cause decides whether to act on it or correct it.",
-      "drill_type": "N4 Spot the outlier",
-      "hotspots": [
-        {
-          "id": "48",
-          "x": 9.4,
-          "y": 63.1,
-          "w": 8.8,
-          "h": 16.7
-        },
-        {
-          "id": "52",
-          "x": 19.4,
-          "y": 59.5,
-          "w": 8.8,
-          "h": 16.7
-        },
-        {
-          "id": "50",
-          "x": 29.4,
-          "y": 61.3,
-          "w": 8.8,
-          "h": 16.7
-        },
-        {
-          "id": "47",
-          "x": 39.4,
-          "y": 64.0,
-          "w": 8.8,
-          "h": 16.7
-        },
-        {
-          "id": "51",
-          "x": 49.4,
-          "y": 60.4,
-          "w": 8.8,
-          "h": 16.7
-        },
-        {
-          "id": "95",
-          "x": 59.4,
-          "y": 21.1,
-          "w": 8.8,
-          "h": 16.7
-        },
-        {
-          "id": "49",
-          "x": 69.4,
-          "y": 62.2,
-          "w": 8.8,
-          "h": 16.7
-        },
-        {
-          "id": "53",
-          "x": 79.4,
-          "y": 58.6,
-          "w": 8.8,
-          "h": 16.7
-        }
-      ],
-      "visual": "created",
-      "answer_text": "95. Possible explanations: a real event (a nearby festival or office order) or a data error (e.g. a double entry or typo).",
-      "nothing": false
-    },
-    {
-      "id": "SYS-01",
-      "area": "systems",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "A café becomes popular, queues get longer, then some customers stop coming. What kind of loop is this?",
-      "choices": [
-        "A) Reinforcing loop",
-        "B) Balancing loop",
-        "C) No loop, one-way cause",
-        "D) Random noise"
-      ],
-      "answer": "B",
-      "explanation": "A balancing loop pushes back against change and keeps things in check: more popularity leads to queues, which reduces popularity. A reinforcing loop would amplify the change instead, like word of mouth bringing even more customers.",
-      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
-      "drill_type": "S1 Find the loop"
-    },
-    {
-      "id": "SYS-02",
-      "area": "systems",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "More savings bring more interest, which draws more savers. The reverse can empty a bank. What kind of loop is this?",
-      "choices": [
-        "A) Reinforcing loop",
-        "B) Balancing loop",
-        "C) A delay with no feedback",
-        "D) A fixed limit"
-      ],
-      "answer": "A",
-      "explanation": "A reinforcing loop amplifies change in the same direction, which can drive growth (compound interest) or collapse (a bank run). Spotting which way a loop pushes tells you whether a system will settle or run away.",
-      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/ ; Bedrock framework, Layer A question 5.",
-      "drill_type": "S1 Find the loop"
-    },
-    {
-      "id": "SYS-03",
-      "area": "systems",
-      "level": 2,
-      "format": "multiple_choice",
-      "prompt": "The shower feels cold, you turn it hotter, and moments later it is too hot. Which systems idea explains the overshoot?",
-      "choices": [
-        "A) Reinforcing loop only",
-        "B) No feedback",
-        "C) A delay in the feedback",
-        "D) Random noise"
-      ],
-      "answer": "C",
-      "explanation": "A delay between an action and its effect means you keep adjusting before the earlier change has arrived, so you overshoot. Delays are common in heating, stock ordering, and economies, and they cause oscillations.",
-      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
-      "drill_type": "S1 Find the loop"
-    },
-    {
-      "id": "SYS-04",
-      "area": "systems",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "Classify each loop: a thermostat, bank interest on savings, and applause that draws more applause.",
-      "answer": "(1) Balancing. (2) Reinforcing. (3) Reinforcing.",
-      "explanation": "Balancing loops counteract change to hold a target, like a thermostat. Reinforcing loops feed on themselves, making growth or decline speed up. The same two loop types appear across money, biology and crowds.",
-      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
-      "drill_type": "S2 Same pattern, different field"
-    },
-    {
-      "id": "SYS-05",
-      "area": "systems",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "Inflation jumped, then moved back toward the 2% target. What kind of pattern is this?",
-      "answer": "Low and stable inflation, then a sharp rise peaking in 2022, then a fall back towards (but still above) target by 2024–2025. Possible explanations include energy and commodity price shocks, supply-chain disruption after the pandemic, strong demand, or currency moves. A good answer lists more than one and says what evidence would tell them apart.",
-      "explanation": "Economic cycles often show a build-up, a peak and a slow return. Listing competing explanations before choosing one protects against picking the story you already believe.",
-      "source": "ONS CPI annual rate D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23 ; Bank of England 2% target: https://www.bankofengland.co.uk/monetary-policy/inflation",
-      "drill_type": "S3 Competing explanations"
-    },
-    {
-      "id": "SYS-06",
-      "area": "systems",
-      "level": 3,
-      "format": "multiple_choice",
-      "prompt": "A shop's sales fell. Season, a new rival, or a price rise: what would you ask to tell them apart?",
-      "choices": [
-        "A) Which explanation sounds most likely to me?",
-        "B) Did sales also fall in the same month last year, and what happened to competitors' prices and footfall?",
-        "C) How can I show the price rise was the cause?",
-        "D) Are sales usually good?"
-      ],
-      "answer": "B",
-      "explanation": "Testing competing explanations means looking for evidence that would differ between them, and for evidence against your favourite. Comparing with the same month last year checks seasonality; competitor and price data check the others.",
-      "source": "CIA, A Tradecraft Primer: Structured Analytic Techniques (analysis of competing hypotheses): https://www.cia.gov/resources/csi/books-monographs/a-tradecraft-primer/",
-      "drill_type": "S3 Competing explanations"
-    },
-    {
-      "id": "SYS-07",
-      "area": "systems",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "A new road makes the trip easier, more cars come, and congestion returns. What pattern is this?",
-      "answer": "It's an unintended consequence (sometimes called induced demand): the fix eases the problem briefly, then a reinforcing response (more driving, more development) fills the new capacity, while the balancing effect of congestion weakens. A good answer names the delay too.",
-      "explanation": "In systems, fixes can be absorbed by feedback loops, so the original problem returns or moves elsewhere. Looking for who responds to a change, and how long they take, helps predict this.",
-      "source": "Systems idea of policy resistance / fixes that fail: Donella Meadows, https://donellameadows.org/systems-thinking-resources/ (example described generically).",
-      "drill_type": "S6 Before and after"
-    },
-    {
-      "id": "SYS-08",
-      "area": "systems",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "The same shape shows up in two different fields. What should you check before treating them as the same cause?",
-      "answer": "Open answer. Example: a false breakout on a chart (price pokes past a level, then reverses) resembles a rumour that spreads fast then fades when facts arrive. Stretched if you assume both reverse for the same reason, or at the same speed.",
-      "explanation": "Transferring patterns across fields is powerful, but analogies can mislead when the underlying causes differ. Always name the limit of the comparison.",
-      "source": "Signal drills.md S2 · Same pattern, different field.",
-      "drill_type": "S2 Same pattern, different field"
-    },
-    {
-      "id": "EVD-01",
-      "area": "everyday",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "A mechanic says you need a repair. If you say yes, the repair is sold and a bonus is paid. Who gains, and what should you check?",
-      "choices": [
-        "A) Whether he seems friendly and confident",
-        "B) Who gains if you say yes, and whether a second opinion agrees",
-        "C) Whether the garage has good online reviews",
-        "D) Nothing. A professional wouldn't overstate a problem"
-      ],
-      "answer": "B",
-      "explanation": "Follow the reward. What someone gains from your choice (**incentive**) often shapes the advice they give. Charlie Munger put it as \"Show me the incentive and I will show you the outcome.\" An incentive doesn't prove he's wrong. It tells you to check, so ask for the old part back or get a second opinion.",
-      "source": "Charlie Munger, \"Show me the incentive and I will show you the outcome,\" quoted in Poor Charlie's Almanack (via Munger Archive: https://mungerarchive.com/quotes/). Scenario is illustrative.",
-      "note": "An incentive is a reason to check, not proof of bad intent.",
-      "drill_type": "E1 Hidden incentives"
-    },
-    {
-      "id": "EVD-02",
-      "area": "everyday",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "You paid £60 for a course you now find dull. A friend says finish it or the £60 is wasted. Clearest way to decide?",
-      "choices": [
-        "A) Finish it, because you've already paid",
-        "B) Ask whether the remaining hours are worth it from today, ignoring the £60",
-        "C) Finish it, because quitting looks bad",
-        "D) Buy the advanced course too, to get more from what you spent"
-      ],
-      "answer": "B",
-      "explanation": "The £60 is gone whether you finish or not. Money or time already spent and unrecoverable (**sunk cost**) shouldn't decide the next step. Ask only what the remaining hours cost you and give you from today. Arkes and Blumer (1985) found sunk costs pull people into continuing.",
-      "source": "Arkes, H. R. & Blumer, C. (1985). The psychology of sunk cost. Organizational Behavior and Human Decision Processes. https://doi.org/10.1016/0749-5978(85)90049-4 . Scenario is illustrative.",
-      "drill_type": "E5 Sunk-cost traps"
-    },
-    {
-      "id": "EVD-03",
-      "area": "everyday",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "The same yoghurt is labelled \"90% fat free\" and \"Contains 10% fat\". Why might the first label appeal more?",
-      "choices": [
-        "A) Label 1 means less fat than Label 2",
-        "B) Label 1 frames the same fact as a gain, and wording changes how a choice feels (framing)",
-        "C) Label 2 is a misprint",
-        "D) Shoppers always read labels carefully and compare"
-      ],
-      "answer": "B",
-      "explanation": "Same fact, different feel. How a choice is worded (**framing**) can shift decisions even when the facts don't change. Tversky and Kahneman (1981) showed this with the \"Asian disease\" problem: people chose differently when outcomes were worded as lives saved versus deaths. A close cousin is anchoring, where a first number, like a crossed-out \"was\" price, pulls your judgement. Restate any offer in the opposite frame before you decide.",
-      "source": "Tversky, A. & Kahneman, D. (1981). The framing of decisions and the psychology of choice. Science 211(4481), 453–458. https://doi.org/10.1126/science.7455683 . Anchoring: Tversky & Kahneman (1974), Science 185(4157), 1124–1131. Scenario is illustrative.",
-      "drill_type": "E3 Anchoring and framing"
-    },
-    {
-      "id": "EVD-04",
-      "area": "everyday",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "1,000 businesses, 10 truly exceptional. A guide marks 8 of those, and also wrongly marks 99 ordinary ones. A \"top pick\": roughly what chance it is exceptional, and what is the trap?",
-      "answer": "About 8 in 107, roughly 7%. The trap is judging by how reliable the guide sounds and ignoring how rare exceptional businesses are (base-rate neglect).",
-      "explanation": "Start from how common the thing is (**base rate**). About 8 exceptional businesses get marked, plus 99 ordinary ones, so about 8 of 107 \"top picks\" are exceptional. A label can be right most of the time on exceptional cases and still be wrong most of the time when it appears. Kahneman and Tversky (1973) showed people often underweight base rates.",
-      "source": "Kahneman, D. & Tversky, A. (1973). On the psychology of prediction. Psychological Review 80(4), 237–251. https://doi.org/10.1037/h0034747 . All figures are made up for practice.",
-      "note": "Illustrative made-up figures.",
-      "drill_type": "E4 Base rates and everyday stats"
-    },
-    {
-      "id": "EVD-05",
-      "area": "everyday",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "You ask a shop owner if they are thinking of selling. They reply: \"Have you seen the new bakery?\" What did you notice, and one fair follow-up?",
-      "answer": "She didn't answer the question; she changed the subject. One possibility is that the topic is sensitive, but she may just be busy or distracted. A fair follow-up: \"No pressure at all. I was only curious how long you've been here.\"",
-      "explanation": "The meaning under what someone says or skips (**subtext**) often sits in the question they avoid. An avoided question is a cue to note, not a verdict. It could mean discomfort, privacy, or simply distraction. Notice it, don't push, and offer an easy way back in.",
-      "source": "Illustrative scenario. Reads are hypotheses to check, in line with the baseline, cluster and context approach used by Read the Room.",
-      "note": "A guess to check, never mind-reading.",
-      "drill_type": "E2 Subtext and avoided questions"
-    },
-    {
-      "id": "EVD-06",
-      "area": "everyday",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "In ten minutes at this café: oat milk refused three times, two people leave because the card machine is down, and the lunch deal has ended. What is the pattern, and why notice it?",
-      "answer": "Repeated small hassles (friction points) show needs the café isn't meeting: oat milk, card payment, and a known lunch deal. Each one is a clue to an unmet need, worth checking before assuming it's an opportunity.",
-      "explanation": "Where people struggle or give up, there's often a need nobody is serving (**friction point**). One complaint is noise. The same hassle repeating is a pattern. Ask the owner or customers whether it really bothers them before treating it as a business idea.",
-      "source": "Illustrative scenario. No external figures used.",
-      "drill_type": "E6 Friction points and unmet needs",
-      "image": {
-        "src": "./media/extra-evd-06-cafe.webp",
-        "alt": "A busy independent café, with customers at the counter and others seated."
-      },
-      "visual": "created"
-    },
-    {
-      "id": "EVD-07",
-      "area": "everyday",
-      "level": 3,
-      "format": "multiple_choice",
-      "prompt": "A bike buyer offers £40 less, cash today, and says they have another bike to see at 6. It is 4pm. What is most worth noticing?",
-      "choices": [
-        "A) He's keen, so he's probably the best buyer",
-        "B) The deadline and rival buyer create time pressure, which may be real or a tactic, so slow down and compare",
-        "C) Cash today means you should accept straight away",
-        "D) Nothing. Speed always means a serious buyer"
-      ],
-      "answer": "B",
-      "explanation": "Urgency can be real, but it can also be used to stop you thinking (**time pressure**). A deadline plus a rival option pushes you to decide before comparing. Ask for the offer in writing, check it against yesterday's buyers, and see if the deadline moves. Treat the pressure as a cue to slow down, not proof of a trick.",
-      "source": "Illustrative scenario. No external figures used.",
-      "drill_type": "E7 Timing and pressure tells"
-    },
-    {
-      "id": "EVD-08",
-      "area": "everyday",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "A café's best week follows one new photo, then the next weeks sit near the usual level. What else could explain it, and what would you check?",
-      "answer": "An extreme week is often followed by more ordinary ones (regression to the mean), whatever you do next. Check several weeks before and after, and whether anything else changed, like weather, a local event or a holiday.",
-      "explanation": "After an unusually high or low result, the next one tends to be closer to average (**regression to the mean**). Kahneman described flight instructors who thought praise backfired and criticism worked, when extreme performances were simply drifting back towards normal. One great week after a change doesn't prove the change worked.",
-      "source": "Kahneman, D. (2011). Thinking, Fast and Slow. Regression to the mean and the flight-instructor story (see https://en.wikipedia.org/wiki/Regression_toward_the_mean). Scenario and figures are illustrative.",
-      "drill_type": "E8 Regression to the mean"
-    },
-    {
-      "id": "SIG-01",
-      "area": "signals",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "In Silver Blaze, a guard dog did not bark when the horse was taken at night. Why was that curious?",
-      "choices": [
-        "A) The dog was ill",
-        "B) A silent dog suggested the horse was taken by someone the dog knew",
-        "C) Dogs never bark at night",
-        "D) It proved the stable boy did it"
-      ],
-      "answer": "B",
-      "explanation": "Sometimes what's missing is the clue. The absence of something you'd expect (**negative evidence**) can tell you as much as what's there. Holmes took the silence to mean the dog knew the intruder. In real life, ask \"what would I expect to see here, and is it missing?\" Then treat the answer as a hypothesis to check.",
-      "source": "Arthur Conan Doyle, \"The Adventure of Silver Blaze\" (1892): \"The dog did nothing in the night-time.\" \"That was the curious incident.\" https://en.wikipedia.org/wiki/The_Adventure_of_Silver_Blaze",
-      "drill_type": "G1 The dog that didn't bark"
-    },
-    {
-      "id": "SIG-02",
-      "area": "signals",
-      "level": 1,
-      "format": "multiple_choice",
-      "prompt": "Wald studied bullet holes on bombers that came back. Which planes was the insight about?",
-      "choices": [
-        "A) The planes that came back with the most damage",
-        "B) The planes that were shot down and never came back, so their damage couldn't be seen",
-        "C) Only new planes straight from the factory",
-        "D) Planes that were never sent on missions"
-      ],
-      "answer": "B",
-      "explanation": "Look at who's missing from the picture. Judging only by those that made it through (**survivorship bias**) hides the failures you can't see. Wald worked on estimating how vulnerable parts of a plane were from the damage on planes that returned. The popular lesson: damage missing from returning planes may be where the lost planes were hit. Ask \"who isn't in this data?\"",
-      "source": "Wald, A. (1943). A Method of Estimating Plane Vulnerability Based on Damage of Survivors. Statistical Research Group, Columbia University. CNA reprint CRC 432 (1980): https://www.cna.org/analyses/1980/a-method-of-estimating-plane-vulnerability ; https://en.wikipedia.org/wiki/Survivorship_bias",
-      "drill_type": "G2 Survivorship bias"
-    },
-    {
-      "id": "SIG-03",
-      "area": "signals",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "Someone says they have had the car for years, then drops ash on a spotless seat with a dealer tag still hanging. Which details do not line up, and one innocent explanation?",
-      "answer": "He says the car is his and years old, yet it looks showroom-new, with a dealer tag, and he drops ash on the seat without a thought. Innocent explanation: he just had it valeted, or the dealer tag is a service reminder. Ask casually rather than assume.",
-      "explanation": "Two ordinary facts that clash (**contradiction**) are worth a second look. Gary Klein describes a young police officer who saw his partner flick ash onto the seat of a brand new car and realised it was stolen. A mismatch is a prompt to ask, not proof of anything.",
-      "source": "Klein, G. (2015). Seeing What Others Don't: The Remarkable Ways We Gain Insights. PublicAffairs. Scenario is illustrative.",
-      "note": "A guess to check, never an accusation.",
-      "drill_type": "G3 Detail mismatches"
-    },
-    {
-      "id": "SIG-04",
-      "area": "signals",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "On a street you know: the shoe repair shop has a stock-clearance sign, the unit next door is for lease, and a coffee van now parks outside on weekdays. Possible pattern, and what to check?",
-      "answer": "Possible early signs of a shift (weak signals): a business winding down, a unit changing hands, and new trade moving in. Check by asking the shop owner or neighbours what's changing, and watch whether more units change over the next month.",
-      "explanation": "Small, early hints of change (**weak signals**) show up before the change is obvious. Igor Ansoff (1975) wrote about responding to weak signals to manage strategic surprise. Three hints pointing the same way are more interesting than one, but they can still be coincidence. Check before you conclude.",
-      "source": "Ansoff, H. I. (1975). Managing strategic surprise by response to weak signals. California Management Review 18(2). https://doi.org/10.2307/41164635 . Scenario is illustrative.",
-      "drill_type": "G4 Weak early signals",
-      "image": {
-        "src": "./media/extra-sig-04-cobbler-shop.webp",
-        "alt": "The Cobblers Bench shopfront on a street in Melksham."
-      },
-      "visual": "photo",
-      "photo": {
-        "src": "./media/extra-sig-04-cobbler-shop.webp",
-        "author": "Jaggery",
-        "licence": "CC BY-SA 2.0",
-        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:The_Cobblers_Bench_in_Melksham_-_geograph.org.uk_-_4231579.jpg"
-      }
-    },
-    {
-      "id": "SIG-05",
-      "area": "signals",
-      "level": 2,
-      "format": "short_answer",
-      "prompt": "One framer has loyal customers and no successor. Another is skilled but cannot find clients or a workshop. What is the pattern, and what could you do?",
-      "answer": "Two separate people hold opposite halves of the same problem: one has loyal clients and a workshop but no successor, the other has skill but no clients or workshop. The gap between them (a structural hole) is a bridge a connector could offer to build, by asking each if they'd like an introduction.",
-      "explanation": "Look for two sides that each have what the other lacks (**structural hole**). Ronald Burt describes a structural hole as a gap between people with complementary information or resources. This is the heart of connecting people who don't know they need each other. Offer the introduction; don't assume either side wants it.",
-      "source": "Burt, R. S. Structural holes: a gap between two individuals who have complementary sources of information (see https://en.wikipedia.org/wiki/Structural_holes). Scenario is illustrative and reflects a retiring-founder connector idea.",
-      "drill_type": "G5 Connector and bridge patterns",
-      "image": {
-        "src": "./media/extra-sig-05-framing.webp",
-        "alt": "A picture-framing workshop with frames, mouldings and a press."
-      },
-      "visual": "created"
-    },
-    {
-      "id": "SIG-06",
-      "area": "signals",
-      "level": 3,
-      "format": "multiple_choice",
-      "prompt": "A bookshop offers you a free Saturday table to sell old maps. Your only cost is a day of your time. Which description fits?",
-      "choices": [
-        "A) High risk, because anything free is suspicious",
-        "B) Small, limited downside with a larger possible upside (asymmetry)",
-        "C) No risk and guaranteed profit",
-        "D) A sunk cost, because the maps are already bought"
-      ],
-      "answer": "B",
-      "explanation": "Compare the most you can lose with the most you could gain (**asymmetry**). Here the downside is capped at a day of your time, while the upside includes sales, contacts and learning what sells. That doesn't make it a sure win. Check the details, like who handles payment and whether there's a hidden fee.",
-      "source": "Illustrative scenario. No external figures used.",
-      "drill_type": "G6 Asymmetric risk and upside",
-      "image": {
-        "src": "./media/extra-sig-06-bookshop.webp",
-        "alt": "The inside of a small bookshop, with shelves, a table and an armchair."
-      },
-      "visual": "created"
-    },
-    {
-      "id": "SIG-07",
-      "area": "signals",
-      "level": 3,
-      "format": "short_answer",
-      "prompt": "\"90% of people who followed this trader's morning routine now run profitable stalls.\" What is missing?",
-      "answer": "The people who followed the same routine and failed or quit (survivorship bias). You'd want to know how many started, how many are still trading, and whether stalls without that routine did just as well.",
-      "explanation": "Success stories only show the survivors. Looking only at those who made it (**survivorship bias**) can make a routine look like the cause of success. Wald's work on bombers that returned is the classic case of the missing data mattering. Ask \"where are the ones who didn't make it?\"",
-      "source": "Wald, A. (1943), Statistical Research Group, Columbia University; CNA reprint: https://www.cna.org/analyses/1980/a-method-of-estimating-plane-vulnerability ; https://en.wikipedia.org/wiki/Survivorship_bias . The claim quoted is made up for practice.",
-      "note": "Illustrative made-up claim.",
-      "drill_type": "G2 Survivorship bias"
-    },
-    {
-      "id": "SIG-08",
-      "area": "signals",
-      "level": 3,
-      "format": "multiple_choice",
-      "prompt": "For five Decembers a bakery put a Christmas orders list in the window by 1 December. On 3 December this year there is no list. Best first response?",
-      "choices": [
-        "A) Conclude the bakery is closing down",
-        "B) Note the missing list as a question, then look for other changes before deciding what it means",
-        "C) Ignore it, because missing things never mean anything",
-        "D) Conclude the owner is unwell"
-      ],
-      "answer": "B",
-      "explanation": "A missing expected sign is worth noticing, but it isn't an answer. Richards Heuer wrote that analysts seldom take the absence of evidence into account, and should ask what relevant evidence is lacking. The list could be online now, delayed, or a sign of change. Look for a cluster of other changes, like shorter hours or a sale sign, before you read much into it.",
-      "source": "Heuer, R. J. Psychology of Intelligence Analysis, Chapter 10, \"Biases in Evaluation of Evidence\", section \"Absence of Evidence\": https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/ . Scenario is illustrative.",
-      "note": "Level 3: the right call is to notice and check, not to jump to a story.",
-      "drill_type": "G1 The dog that didn't bark"
-    },
-    {
       "id": "SPT-01",
       "area": "spot",
       "level": 1,
@@ -1403,6 +689,2487 @@
         "source": "https://commons.wikimedia.org/wiki/File:Menu_of_Crocodile_Cafe,_Saltdean_(5)_2024-08-20.jpg"
       },
       "source": "Andy Li, CC0 1.0, Wikimedia Commons."
+    },
+    {
+      "id": "PPL-01",
+      "area": "people",
+      "level": 1,
+      "drill_type": "P1 Baseline snapshot",
+      "format": "pick_panel",
+      "prompt": "Tap the panel that shows how she usually is when relaxed.",
+      "pattern": "Baseline first",
+      "answer": "left",
+      "answer_text": "The left panel: leaning back, smiling, shoulders loose.",
+      "explanation": "A baseline is how someone normally looks and acts when relaxed. The right panel only means something as a change from that, and even then it has several possible causes.",
+      "spot_in_life": "In the first minutes with someone new, notice how they are when nothing is at stake.",
+      "source": "Soma science notes for Read the Room: 'Baseline first · clusters of 3+ · context'.",
+      "note": "People drills are guesses to check, never lie detection.",
+      "image": {
+        "src": "./media/ppl-01.webp",
+        "alt": "Two panels of the same woman at a café table."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "left",
+          "x": 0,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        },
+        {
+          "id": "right",
+          "x": 50,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        }
+      ],
+      "answer_mode": "one"
+    },
+    {
+      "id": "PPL-02",
+      "area": "people",
+      "level": 1,
+      "drill_type": "P3 Cluster or single cue?",
+      "format": "pick_option",
+      "prompt": "Tap the card that shows how many judgements out of 100 untrained people got right, on average, in a 2006 review of 206 studies.",
+      "pattern": "Lie judgements are barely better than chance",
+      "answer": "t54",
+      "answer_text": "About 54 out of 100.",
+      "explanation": "Bond & DePaulo (2006) found average accuracy of about 54%, only a little better than a coin flip. That is why a read of someone is a guess to check with a kind question, not a verdict.",
+      "spot_in_life": "When you feel sure someone is lying, remember the average is close to chance and look for facts instead.",
+      "source": "Bond & DePaulo (2006), Accuracy of deception judgments, Personality and Social Psychology Review 10, 214–234. https://pubmed.ncbi.nlm.nih.gov/16859438/",
+      "note": "People drills are guesses to check, never lie detection.",
+      "options": [
+        {
+          "id": "t75",
+          "label": "About 75"
+        },
+        {
+          "id": "t54",
+          "label": "About 54"
+        },
+        {
+          "id": "t90",
+          "label": "About 90"
+        },
+        {
+          "id": "t35",
+          "label": "About 35"
+        }
+      ],
+      "answer_mode": "one",
+      "chart": "option_cards_then_dot_grid"
+    },
+    {
+      "id": "PPL-03",
+      "area": "people",
+      "level": 2,
+      "drill_type": "P3 Cluster or single cue?",
+      "format": "sort_groups",
+      "prompt": "Sort each check into the group where it belongs.",
+      "pattern": "Content beats body cues",
+      "answer": {
+        "weak": [
+          "gaze",
+          "fidget",
+          "arms"
+        ],
+        "more": [
+          "detail"
+        ]
+      },
+      "answer_text": "Asking for detail and checking it against known facts gives more to go on. Looking away, fidgeting and crossed arms are weak on their own.",
+      "explanation": "Research finds no single behaviour reliably reveals lying, and popular cues like gaze aversion are weak. Checking the content against known facts gives more to go on, though it still isn't certain.",
+      "spot_in_life": "When a story matters, ask for one more detail and see whether it fits what you already know.",
+      "source": "Bond & DePaulo (2006) https://pubmed.ncbi.nlm.nih.gov/16859438/ ; DePaulo et al. (2003), Cues to deception, Psychological Bulletin 129, 74–118, https://doi.org/10.1037/0033-2909.129.1.74 ; Hartwig & Bond (2011), Why do lie-catchers fail?, Psychological Bulletin, https://doi.org/10.1037/a0023589",
+      "note": "People drills are guesses to check, never lie detection.",
+      "items": [
+        {
+          "id": "gaze",
+          "label": "Watching whether they look away"
+        },
+        {
+          "id": "fidget",
+          "label": "Watching for fidgeting or face-touching"
+        },
+        {
+          "id": "detail",
+          "label": "Asking for detail and checking it against known facts"
+        },
+        {
+          "id": "arms",
+          "label": "Watching for crossed arms"
+        }
+      ],
+      "groups": [
+        {
+          "id": "weak",
+          "label": "Weak on its own"
+        },
+        {
+          "id": "more",
+          "label": "Gives more to go on"
+        }
+      ],
+      "chart": "sort_cards",
+      "answer_mode": "exact"
+    },
+    {
+      "id": "PPL-04",
+      "area": "people",
+      "level": 1,
+      "drill_type": "P3 Cluster or single cue?",
+      "format": "tap_region",
+      "prompt": "You're the man in the blue shirt. Tap the person showing the strongest cluster of engagement.",
+      "pattern": "Clusters beat single cues",
+      "answer": "green_coat",
+      "answer_text": "The woman in the green coat: she faces him, leans in and gestures while she talks.",
+      "explanation": "Engagement is best read from a cluster of cues that point the same way, not one cue. Facing someone, leaning in and joining in all suggest interest, but any single cue could have another cause.",
+      "spot_in_life": "At an event, notice who turns their body and feet towards you and builds on what you said.",
+      "source": "Read the Room / Soma guidance: clusters of 3+ cues, context (coach's guidance, not a tested law).",
+      "note": "People drills are guesses to check, never lie detection.",
+      "image": {
+        "src": "./media/ppl-04.webp",
+        "alt": "People talking in a pub during a small evening gathering."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "green_coat",
+          "x": 62,
+          "y": 30,
+          "w": 20,
+          "h": 62
+        },
+        {
+          "id": "blue_shirt",
+          "x": 47,
+          "y": 28,
+          "w": 16,
+          "h": 64
+        },
+        {
+          "id": "phone_guest",
+          "x": 33,
+          "y": 30,
+          "w": 14,
+          "h": 50
+        },
+        {
+          "id": "barman",
+          "x": 8,
+          "y": 30,
+          "w": 16,
+          "h": 40
+        }
+      ],
+      "answer_mode": "one"
+    },
+    {
+      "id": "PPL-05",
+      "area": "people",
+      "level": 2,
+      "drill_type": "P2 Spot the shift",
+      "format": "pick_panel",
+      "prompt": "Same colleague, same day. Tap the panel where his behaviour has shifted from how he was earlier.",
+      "pattern": "Spot the shift from baseline",
+      "answer": "right",
+      "answer_text": "The right panel. Best next step: notice the shift, hold a few possible reasons, and later ask a kind, open question.",
+      "explanation": "A change from someone's own baseline is worth noticing, but it shows something shifted, not why: worry, thinking or tiredness could all fit. A gentle check-in lets them tell you.",
+      "spot_in_life": "When someone who is usually chatty goes quiet, note it and ask later rather than deciding why.",
+      "source": "",
+      "note": "People drills are guesses to check, never lie detection.",
+      "image": {
+        "src": "./media/ppl-05.webp",
+        "alt": "Two panels of colleagues in an office kitchen."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "left",
+          "x": 0,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        },
+        {
+          "id": "right",
+          "x": 50,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Now tap the best next step.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Decide he is hiding something"
+            },
+            {
+              "id": "b",
+              "label": "Notice the shift, keep a few possible reasons in mind, and later ask kindly how he's doing"
+            },
+            {
+              "id": "c",
+              "label": "Ignore it, because body language means nothing"
+            },
+            {
+              "id": "d",
+              "label": "Tell others he seems guilty"
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "PPL-06",
+      "area": "people",
+      "level": 2,
+      "drill_type": "P3 Cluster or single cue?",
+      "format": "tap_region",
+      "prompt": "She has her arms crossed. Tap something in the room that gives an ordinary reason why.",
+      "pattern": "One cue, many causes",
+      "answer": [
+        "window_snow",
+        "radiator"
+      ],
+      "answer_text": "The frosty window, snow outside and the radiator: the room may simply be cold.",
+      "explanation": "Crossed arms can mean cold, comfort, habit or close listening. One cue has many possible causes, so check the setting, her baseline and whether other cues agree.",
+      "spot_in_life": "Before reading a gesture, glance at the room: temperature, space, what they're holding.",
+      "source": "Read the Room caveat: 'Baseline first · clusters of 3+ · context' (Soma notes).",
+      "note": "People drills are guesses to check, never lie detection.",
+      "image": {
+        "src": "./media/ppl-06.webp",
+        "alt": "A woman standing in a stone room beside a window."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "window_snow",
+          "x": 60,
+          "y": 0,
+          "w": 38,
+          "h": 70
+        },
+        {
+          "id": "radiator",
+          "x": 58,
+          "y": 72,
+          "w": 40,
+          "h": 28
+        },
+        {
+          "id": "arms",
+          "x": 30,
+          "y": 50,
+          "w": 30,
+          "h": 25
+        },
+        {
+          "id": "side_table",
+          "x": 0,
+          "y": 70,
+          "w": 25,
+          "h": 30
+        }
+      ],
+      "answer_mode": "any"
+    },
+    {
+      "id": "PPL-07",
+      "area": "people",
+      "level": 3,
+      "drill_type": "P2 Spot the shift",
+      "format": "tap_region",
+      "prompt": "On this video call, he looks away after you ask about budget. Tap something that gives another possible reason.",
+      "pattern": "Setting adds explanations",
+      "answer": "notepad",
+      "answer_text": "The notepad: he may be looking at or writing notes. Most careful reading: ask a simple clarifying question.",
+      "explanation": "On video, looking away can simply mean reading notes or a second screen, and short answers can mean thinking. The change is worth noticing, but the careful move is to ask, not conclude.",
+      "spot_in_life": "On calls, look for notes, second screens or lag before reading anything into a glance away.",
+      "source": "",
+      "note": "People drills are guesses to check, never lie detection.",
+      "image": {
+        "src": "./media/ppl-07.webp",
+        "alt": "A laptop on a desk showing a video call."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "notepad",
+          "x": 40,
+          "y": 56,
+          "w": 18,
+          "h": 20
+        },
+        {
+          "id": "face",
+          "x": 40,
+          "y": 30,
+          "w": 16,
+          "h": 25
+        },
+        {
+          "id": "desk_left",
+          "x": 0,
+          "y": 70,
+          "w": 30,
+          "h": 30
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap the most careful reading.",
+          "options": [
+            {
+              "id": "a",
+              "label": "He's lying about the budget"
+            },
+            {
+              "id": "b",
+              "label": "He's bored of you"
+            },
+            {
+              "id": "c",
+              "label": "He's definitely uncomfortable, so drop the topic"
+            },
+            {
+              "id": "d",
+              "label": "Something may have changed, but notes, thinking or lag could explain it; ask a simple clarifying question"
+            }
+          ],
+          "answer": "d"
+        }
+      ]
+    },
+    {
+      "id": "PPL-08",
+      "area": "people",
+      "level": 3,
+      "drill_type": "P5 Networking debrief",
+      "format": "tap_region",
+      "prompt": "Tap the person standing apart from the groups.",
+      "pattern": "Separate what you saw from what you assumed",
+      "answer": "alone_right",
+      "answer_text": "The person on the far right. Seen: alone at the edge, holding a phone. Assumed: left out, or waiting. Opener: 'Hi, how are you finding the event so far?'",
+      "explanation": "Keeping what you saw apart from what you assumed keeps the read a guess. A light, open question gives the other person an easy way in or out.",
+      "spot_in_life": "At events, notice who is at the edge and offer an easy opener without assuming why.",
+      "source": "Who I'm Becoming principles (warmth, curiosity, calm single asks).",
+      "note": "People drills are guesses to check, never lie detection.",
+      "image": {
+        "src": "./media/ppl-08.webp",
+        "alt": "People at a village hall networking evening."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "alone_right",
+          "x": 86,
+          "y": 38,
+          "w": 13,
+          "h": 58
+        },
+        {
+          "id": "group_middle",
+          "x": 30,
+          "y": 35,
+          "w": 50,
+          "h": 60
+        },
+        {
+          "id": "group_left",
+          "x": 5,
+          "y": 35,
+          "w": 25,
+          "h": 60
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "sort_groups",
+          "prompt": "Sort each card into what you saw or what you assumed.",
+          "items": [
+            {
+              "id": "s1",
+              "label": "Standing alone at the edge"
+            },
+            {
+              "id": "s2",
+              "label": "Holding a phone"
+            },
+            {
+              "id": "a1",
+              "label": "They feel left out"
+            },
+            {
+              "id": "a2",
+              "label": "They are waiting for someone"
+            }
+          ],
+          "groups": [
+            {
+              "id": "saw",
+              "label": "What I saw"
+            },
+            {
+              "id": "assumed",
+              "label": "What I assumed"
+            }
+          ],
+          "answer": {
+            "saw": [
+              "s1",
+              "s2"
+            ],
+            "assumed": [
+              "a1",
+              "a2"
+            ]
+          }
+        },
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap the warm opener.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hi, how are you finding the event so far?"
+            },
+            {
+              "id": "b",
+              "label": "Why are you standing here on your own?"
+            },
+            {
+              "id": "c",
+              "label": "You look like you don't know anyone."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "NUM-01",
+      "area": "numbers",
+      "level": 1,
+      "drill_type": "N1 What comes next?",
+      "format": "pick_option",
+      "prompt": "What comes next?",
+      "pattern": "Look at the differences",
+      "answer": "o33",
+      "answer_text": "33. Rule: double and subtract 1 (17 × 2 − 1 = 33). The gaps also double: +1, +2, +4, +8, so next +16.",
+      "explanation": "Looking at the differences between terms often reveals the rule faster than looking at the terms. More than one rule can fit a short sequence, so always say the rule as well as the number.",
+      "spot_in_life": "When a series of figures grows, check how the jumps change, not just the figures.",
+      "source": "",
+      "options": [
+        {
+          "id": "o25",
+          "label": "25"
+        },
+        {
+          "id": "o33",
+          "label": "33"
+        },
+        {
+          "id": "o34",
+          "label": "34"
+        },
+        {
+          "id": "o26",
+          "label": "26"
+        }
+      ],
+      "chart": "sequence_tiles",
+      "sequence": [
+        2,
+        3,
+        5,
+        9,
+        17
+      ],
+      "answer_mode": "one"
+    },
+    {
+      "id": "NUM-02",
+      "area": "numbers",
+      "level": 1,
+      "drill_type": "N2 Odd one out",
+      "format": "tap_chart_element",
+      "prompt": "Tap the odd one out.",
+      "pattern": "Test a shared property",
+      "answer": "30",
+      "answer_text": "30. The others are perfect squares: 2², 3², 4², 5².",
+      "explanation": "When items look like a sequence, test a shared property such as squares, primes or multiples rather than the size of the steps. Other answers can be defended if well explained, for example that 30 is the only multiple of 3.",
+      "spot_in_life": "In a list of figures, ask what most of them have in common before deciding which one is odd.",
+      "source": "",
+      "hotspots": [
+        {
+          "id": "4",
+          "x": 6.11,
+          "y": 30.91,
+          "w": 14.44,
+          "h": 32.73
+        },
+        {
+          "id": "9",
+          "x": 24.44,
+          "y": 30.91,
+          "w": 14.44,
+          "h": 32.73
+        },
+        {
+          "id": "16",
+          "x": 42.78,
+          "y": 30.91,
+          "w": 14.44,
+          "h": 32.73
+        },
+        {
+          "id": "25",
+          "x": 61.11,
+          "y": 30.91,
+          "w": 14.44,
+          "h": 32.73
+        },
+        {
+          "id": "30",
+          "x": 79.44,
+          "y": 30.91,
+          "w": 14.44,
+          "h": 32.73
+        }
+      ],
+      "chart": "number_tiles",
+      "values": [
+        4,
+        9,
+        16,
+        25,
+        30
+      ],
+      "answer_mode": "one"
+    },
+    {
+      "id": "NUM-03",
+      "area": "numbers",
+      "level": 2,
+      "drill_type": "N1 What comes next?",
+      "format": "order_steps",
+      "prompt": "A £100 price rises 50%, then falls 50%. Put the three price tags in the order they happen, earliest first.",
+      "pattern": "Percentages depend on the starting number",
+      "answer": [
+        "p100",
+        "p150",
+        "p75"
+      ],
+      "answer_text": "£100, then £150, then £75.",
+      "explanation": "A 50% rise and a 50% fall don't cancel, because the fall is taken from the bigger number. 50% of £150 is £75, so the price ends lower than where it started.",
+      "spot_in_life": "After a sale discount followed by a price rise, check the actual pounds, not just the percentages.",
+      "source": "",
+      "items": [
+        {
+          "id": "p150",
+          "label": "£150"
+        },
+        {
+          "id": "p75",
+          "label": "£75"
+        },
+        {
+          "id": "p100",
+          "label": "£100"
+        }
+      ],
+      "chart": "price_tag_cards",
+      "answer_mode": "exact"
+    },
+    {
+      "id": "NUM-04",
+      "area": "numbers",
+      "level": 2,
+      "drill_type": "N5 Chart lie-detector",
+      "format": "pick_option",
+      "prompt": "UK inflation was 2.0% one year and 3.0% the next. Tap the best description of the rise.",
+      "pattern": "Percentage points vs percent",
+      "answer": "b",
+      "answer_text": "1 percentage point, which is a 50% relative increase.",
+      "explanation": "The difference between two percentages is measured in percentage points: 3.0 − 2.0 = 1.0. As a relative change, 3.0% is 50% higher than 2.0%, so both can be said, but they mean different things.",
+      "spot_in_life": "In news reports, check whether a rise is in percentage points or in percent.",
+      "source": "ONS CPI annual rate series: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23 (e.g. 2024 annual average 2.5%, 2025 3.4%).",
+      "options": [
+        {
+          "id": "a",
+          "label": "1%, and that's the same as 1 percentage point"
+        },
+        {
+          "id": "b",
+          "label": "1 percentage point (a 50% relative increase)"
+        },
+        {
+          "id": "c",
+          "label": "50 percentage points"
+        },
+        {
+          "id": "d",
+          "label": "3 percentage points"
+        }
+      ],
+      "chart": "two_stat_cards",
+      "answer_mode": "one"
+    },
+    {
+      "id": "NUM-05",
+      "area": "numbers",
+      "level": 2,
+      "drill_type": "N3 Trend or noise?",
+      "format": "tap_chart_element",
+      "prompt": "This shows UK CPI inflation by year. After the 2022 peak, tap the first year when inflation fell but prices still rose.",
+      "pattern": "Level, rate and change in the rate",
+      "answer": "2023",
+      "answer_text": "2023: inflation fell from 9.1% to 7.3%, but prices still rose by 7.3%.",
+      "explanation": "Falling inflation means prices are rising more slowly, not that prices are going down. Spotting the difference between a level, a rate and a change in the rate is a core numbers pattern.",
+      "spot_in_life": "When headlines say inflation is falling, remember prices are usually still going up.",
+      "source": "ONS CPI annual rate, series D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+      "chart": "bar_chart",
+      "chart_data": [
+        {
+          "year": 2019,
+          "value": 1.8
+        },
+        {
+          "year": 2020,
+          "value": 0.9
+        },
+        {
+          "year": 2021,
+          "value": 2.6
+        },
+        {
+          "year": 2022,
+          "value": 9.1
+        },
+        {
+          "year": 2023,
+          "value": 7.3
+        },
+        {
+          "year": 2024,
+          "value": 2.5
+        },
+        {
+          "year": 2025,
+          "value": 3.4
+        }
+      ],
+      "answer_mode": "one",
+      "hotspots": [
+        {
+          "id": "2019",
+          "x": 8.33,
+          "y": 16.36,
+          "w": 11.11,
+          "h": 70.91
+        },
+        {
+          "id": "2020",
+          "x": 21.11,
+          "y": 16.36,
+          "w": 11.11,
+          "h": 70.91
+        },
+        {
+          "id": "2021",
+          "x": 33.89,
+          "y": 16.36,
+          "w": 11.11,
+          "h": 70.91
+        },
+        {
+          "id": "2022",
+          "x": 46.67,
+          "y": 16.36,
+          "w": 11.11,
+          "h": 70.91
+        },
+        {
+          "id": "2023",
+          "x": 59.44,
+          "y": 16.36,
+          "w": 11.11,
+          "h": 70.91
+        },
+        {
+          "id": "2024",
+          "x": 72.22,
+          "y": 16.36,
+          "w": 11.11,
+          "h": 70.91
+        },
+        {
+          "id": "2025",
+          "x": 85,
+          "y": 16.36,
+          "w": 11.11,
+          "h": 70.91
+        }
+      ]
+    },
+    {
+      "id": "NUM-06",
+      "area": "numbers",
+      "level": 2,
+      "drill_type": "N5 Chart lie-detector",
+      "format": "tap_chart_element",
+      "prompt": "Two scores, 81% and 84%. Tap the part of this chart that makes the gap look bigger than it is.",
+      "pattern": "Check where the axis starts",
+      "answer": "axis",
+      "answer_text": "The axis: it starts at 80, not zero, which exaggerates the difference.",
+      "explanation": "Starting the axis above zero magnifies small differences, so the picture looks dramatic while the real gap is only 3 percentage points. Always check where the axis starts before trusting the visual impression.",
+      "spot_in_life": "On any bar chart, look at the bottom of the axis before trusting how big a gap looks.",
+      "source": "",
+      "chart": "bar_chart_truncated_axis",
+      "answer_mode": "one",
+      "hotspots": [
+        {
+          "id": "axis",
+          "x": 2,
+          "y": 8,
+          "w": 20,
+          "h": 78
+        },
+        {
+          "id": "bar81",
+          "x": 28,
+          "y": 58,
+          "w": 22,
+          "h": 28
+        },
+        {
+          "id": "bar84",
+          "x": 56,
+          "y": 16,
+          "w": 24,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "id": "NUM-07",
+      "area": "numbers",
+      "level": 3,
+      "drill_type": "N3 Trend or noise?",
+      "format": "tap_chart_element",
+      "prompt": "Tap the hospital that does better in both kinds of case.",
+      "pattern": "Simpson's paradox",
+      "answer": "Hospital B",
+      "answer_text": "Hospital B does better in both routine cases (95% vs 90%) and serious cases (75% vs 70%), but Hospital A has the better overall rate (84% vs 79%).",
+      "explanation": "The combined result reverses because the two hospitals treat very different mixes of cases, and A handles mostly easier routine cases. Always check whether groups being compared are alike before trusting a total.",
+      "spot_in_life": "When one total beats another, split it into groups and check the mix.",
+      "source": "Simpson's paradox overview: https://en.wikipedia.org/wiki/Simpson%27s_paradox (figures here are illustrative, not real hospital data).",
+      "chart": "grouped_table",
+      "rows": [
+        {
+          "label": "Routine cases recovered",
+          "A": "90% (900 of 1,000)",
+          "B": "95% (190 of 200)"
+        },
+        {
+          "label": "Serious cases recovered",
+          "A": "70% (280 of 400)",
+          "B": "75% (600 of 800)"
+        },
+        {
+          "label": "Overall recovered",
+          "A": "84% (1,180 of 1,400)",
+          "B": "79% (790 of 1,000)"
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Now tap the hospital with the better overall rate.",
+          "options": [
+            {
+              "id": "Hospital A",
+              "label": "Hospital A"
+            },
+            {
+              "id": "Hospital B",
+              "label": "Hospital B"
+            }
+          ],
+          "answer": "Hospital A"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "Hospital A",
+          "x": 36,
+          "y": 12,
+          "w": 28,
+          "h": 78
+        },
+        {
+          "id": "Hospital B",
+          "x": 66,
+          "y": 12,
+          "w": 30,
+          "h": 78
+        }
+      ]
+    },
+    {
+      "id": "NUM-08",
+      "area": "numbers",
+      "level": 3,
+      "drill_type": "N3 Trend or noise?",
+      "format": "pick_option",
+      "prompt": "Ice cream sales and sunburn cases rise and fall together. Tap the best explanation.",
+      "pattern": "Correlation is not causation",
+      "answer": "c",
+      "answer_text": "A third factor, like sunny weather, may drive both.",
+      "explanation": "Two series moving together can share a common cause, here sunny weather, without one causing the other. Correlation alone never proves causation; look for confounders and test the idea.",
+      "spot_in_life": "When two things rise together, ask what third thing could be driving both.",
+      "source": "Spurious correlations examples: https://www.tylervigen.com/spurious-correlations",
+      "options": [
+        {
+          "id": "a",
+          "label": "Ice cream causes sunburn"
+        },
+        {
+          "id": "b",
+          "label": "Sunburn causes ice cream sales"
+        },
+        {
+          "id": "c",
+          "label": "A third factor, like sunny weather, may drive both"
+        },
+        {
+          "id": "d",
+          "label": "The data must be wrong"
+        }
+      ],
+      "chart": "two_line_chart_plus_cards",
+      "answer_mode": "one"
+    },
+    {
+      "id": "NUM-09",
+      "area": "numbers",
+      "level": 3,
+      "drill_type": "N4 Spot the outlier",
+      "format": "tap_chart_element",
+      "prompt": "Daily coffees over eight days. Tap the outlier.",
+      "pattern": "Spot the outlier",
+      "answer": "95",
+      "answer_text": "95. Possible explanations: a real event (a nearby festival or office order) or a data error (a double entry or typo).",
+      "explanation": "An outlier is a value far from the usual spread; here the others cluster between 47 and 53. Before explaining it, check whether it's real, because the cause decides whether to act on it or correct it.",
+      "spot_in_life": "When one day's figure jumps, check whether it really happened before explaining it.",
+      "source": "",
+      "hotspots": [
+        {
+          "id": "48",
+          "x": 5.56,
+          "y": 52.91,
+          "w": 8.89,
+          "h": 23.64
+        },
+        {
+          "id": "52",
+          "x": 16.67,
+          "y": 49.82,
+          "w": 8.89,
+          "h": 23.64
+        },
+        {
+          "id": "50",
+          "x": 27.78,
+          "y": 51.36,
+          "w": 8.89,
+          "h": 23.64
+        },
+        {
+          "id": "47",
+          "x": 38.89,
+          "y": 53.68,
+          "w": 8.89,
+          "h": 23.64
+        },
+        {
+          "id": "51",
+          "x": 50,
+          "y": 50.59,
+          "w": 8.89,
+          "h": 23.64
+        },
+        {
+          "id": "95",
+          "x": 61.11,
+          "y": 16.59,
+          "w": 8.89,
+          "h": 23.64
+        },
+        {
+          "id": "49",
+          "x": 72.22,
+          "y": 52.14,
+          "w": 8.89,
+          "h": 23.64
+        },
+        {
+          "id": "53",
+          "x": 83.33,
+          "y": 49.05,
+          "w": 8.89,
+          "h": 23.64
+        }
+      ],
+      "chart": "dot_plot",
+      "values": [
+        48,
+        52,
+        50,
+        47,
+        51,
+        95,
+        49,
+        53
+      ],
+      "answer_mode": "one"
+    },
+    {
+      "id": "SYS-01",
+      "area": "systems",
+      "level": 1,
+      "drill_type": "S1 Find the loop",
+      "format": "pick_option",
+      "prompt": "Follow the arrows. Does this loop push the change further, or push back against it?",
+      "pattern": "Balancing loop",
+      "answer": "back",
+      "answer_text": "It pushes back: more popularity leads to queues, which reduces popularity. A balancing loop.",
+      "explanation": "A balancing loop pushes back against change and keeps things in check. A reinforcing loop would amplify the change instead, like word of mouth bringing even more customers.",
+      "spot_in_life": "When something popular gets crowded, look for the queue or hassle that quietly limits it.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
+      "options": [
+        {
+          "id": "further",
+          "label": "Pushes the change further"
+        },
+        {
+          "id": "back",
+          "label": "Pushes back against it"
+        }
+      ],
+      "chart": "loop_diagram",
+      "answer_mode": "one"
+    },
+    {
+      "id": "SYS-02",
+      "area": "systems",
+      "level": 1,
+      "drill_type": "S1 Find the loop",
+      "format": "pick_option",
+      "prompt": "Follow the arrows. Does this loop push the change further, or push back against it?",
+      "pattern": "Reinforcing loop",
+      "answer": "further",
+      "answer_text": "It pushes the change further: more savings bring more interest, which grows savings. A reinforcing loop.",
+      "explanation": "A reinforcing loop amplifies change in the same direction, which can drive growth (compound interest) or collapse (a bank run). Spotting which way a loop pushes tells you whether a system will settle or run away.",
+      "spot_in_life": "When success seems to bring more success, look for the loop feeding itself.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/ ; Bedrock framework, Layer A question 5.",
+      "options": [
+        {
+          "id": "further",
+          "label": "Pushes the change further"
+        },
+        {
+          "id": "back",
+          "label": "Pushes back against it"
+        }
+      ],
+      "chart": "loop_diagram",
+      "answer_mode": "one"
+    },
+    {
+      "id": "SYS-03",
+      "area": "systems",
+      "level": 2,
+      "drill_type": "S1 Find the loop",
+      "format": "order_steps",
+      "prompt": "Put the shower story in order.",
+      "pattern": "Delays cause overshoot",
+      "answer": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "answer_text": "Cold, turn it hotter, too hot, turn it cooler again. The cause of the overshoot is a delay in the feedback.",
+      "explanation": "A delay between an action and its effect means you keep adjusting before the earlier change has arrived, so you overshoot. Delays are common in heating, stock ordering and economies, and they cause swings.",
+      "spot_in_life": "When a fix keeps swinging too far, look for a delay between the action and the result.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
+      "items": [
+        {
+          "id": "s3",
+          "label": "Moments later it is too hot"
+        },
+        {
+          "id": "s1",
+          "label": "The shower feels cold"
+        },
+        {
+          "id": "s4",
+          "label": "You turn it cooler again"
+        },
+        {
+          "id": "s2",
+          "label": "You turn it hotter"
+        }
+      ],
+      "chart": "order_cards",
+      "answer_mode": "exact"
+    },
+    {
+      "id": "SYS-04",
+      "area": "systems",
+      "level": 2,
+      "drill_type": "S2 Same pattern, different field",
+      "format": "sort_groups",
+      "prompt": "Sort each loop into its group.",
+      "pattern": "Same pattern, different field",
+      "answer": {
+        "balancing": [
+          "thermostat"
+        ],
+        "reinforcing": [
+          "interest",
+          "applause"
+        ]
+      },
+      "answer_text": "Thermostat: balancing. Interest and applause: reinforcing.",
+      "explanation": "Balancing loops counteract change to hold a target, like a thermostat. Reinforcing loops feed on themselves, making growth or decline speed up. The same two loop types appear across money, biology and crowds.",
+      "spot_in_life": "For any repeating pattern, ask whether it settles back or builds on itself.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/",
+      "items": [
+        {
+          "id": "thermostat",
+          "label": "A thermostat"
+        },
+        {
+          "id": "interest",
+          "label": "Bank interest on savings"
+        },
+        {
+          "id": "applause",
+          "label": "Applause that draws more applause"
+        }
+      ],
+      "groups": [
+        {
+          "id": "balancing",
+          "label": "Balancing: holds steady"
+        },
+        {
+          "id": "reinforcing",
+          "label": "Reinforcing: builds on itself"
+        }
+      ],
+      "chart": "sort_cards",
+      "answer_mode": "exact"
+    },
+    {
+      "id": "SYS-05",
+      "area": "systems",
+      "level": 2,
+      "drill_type": "S3 Competing explanations",
+      "format": "tap_chart_element",
+      "prompt": "Tap the year when UK inflation peaked.",
+      "pattern": "Competing explanations",
+      "answer": "2022",
+      "answer_text": "2022, at 9.1%. Then it fell back towards, but stayed above, the 2% target by 2024–2025. Worth checking: energy and commodity shocks, supply chains, demand and currency moves.",
+      "explanation": "Economic cycles often show a build-up, a peak and a slow return. Listing competing explanations before choosing one protects against picking the story you already believe.",
+      "spot_in_life": "When a figure spikes and falls back, list several possible causes before settling on one.",
+      "source": "ONS CPI annual rate D7G7: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23 ; Bank of England 2% target: https://www.bankofengland.co.uk/monetary-policy/inflation",
+      "chart": "line_chart_with_target",
+      "chart_data": [
+        {
+          "year": 2019,
+          "value": 1.8
+        },
+        {
+          "year": 2020,
+          "value": 0.9
+        },
+        {
+          "year": 2021,
+          "value": 2.6
+        },
+        {
+          "year": 2022,
+          "value": 9.1
+        },
+        {
+          "year": 2023,
+          "value": 7.3
+        },
+        {
+          "year": 2024,
+          "value": 2.5
+        },
+        {
+          "year": 2025,
+          "value": 3.4
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap every explanation worth checking.",
+          "options": [
+            {
+              "id": "energy",
+              "label": "Energy and commodity price shocks"
+            },
+            {
+              "id": "supply",
+              "label": "Supply-chain disruption after the pandemic"
+            },
+            {
+              "id": "demand",
+              "label": "Strong demand"
+            },
+            {
+              "id": "currency",
+              "label": "Currency moves"
+            },
+            {
+              "id": "one",
+              "label": "Only one cause is ever possible"
+            }
+          ],
+          "multi": true,
+          "answer": [
+            "energy",
+            "supply",
+            "demand",
+            "currency"
+          ]
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "2019",
+          "x": 5,
+          "y": 12.73,
+          "w": 10,
+          "h": 72.73
+        },
+        {
+          "id": "2020",
+          "x": 17.78,
+          "y": 12.73,
+          "w": 10,
+          "h": 72.73
+        },
+        {
+          "id": "2021",
+          "x": 30.56,
+          "y": 12.73,
+          "w": 10,
+          "h": 72.73
+        },
+        {
+          "id": "2022",
+          "x": 43.33,
+          "y": 12.73,
+          "w": 10,
+          "h": 72.73
+        },
+        {
+          "id": "2023",
+          "x": 56.11,
+          "y": 12.73,
+          "w": 10,
+          "h": 72.73
+        },
+        {
+          "id": "2024",
+          "x": 68.89,
+          "y": 12.73,
+          "w": 10,
+          "h": 72.73
+        },
+        {
+          "id": "2025",
+          "x": 81.67,
+          "y": 12.73,
+          "w": 10,
+          "h": 72.73
+        }
+      ]
+    },
+    {
+      "id": "SYS-06",
+      "area": "systems",
+      "level": 3,
+      "drill_type": "S3 Competing explanations",
+      "format": "sort_groups",
+      "prompt": "A shop's sales fell. Sort each check by the explanation it would test.",
+      "pattern": "Analysis of competing hypotheses",
+      "answer": {
+        "season": [
+          "lastyear"
+        ],
+        "rival": [
+          "footfall",
+          "rivals"
+        ],
+        "price": [
+          "ownprice"
+        ]
+      },
+      "answer_text": "Same month last year checks season. A new nearby shop and competitors' prices check a rival. Your own price change checks the price rise.",
+      "explanation": "Testing competing explanations means looking for evidence that would differ between them, and for evidence against your favourite. Comparing with the same month last year checks seasonality; competitor and price data check the others.",
+      "spot_in_life": "When sales dip, ask what you would see if each explanation were true.",
+      "source": "CIA, A Tradecraft Primer: Structured Analytic Techniques (analysis of competing hypotheses): https://www.cia.gov/resources/csi/books-monographs/a-tradecraft-primer/",
+      "items": [
+        {
+          "id": "lastyear",
+          "label": "Did sales fall in the same month last year?"
+        },
+        {
+          "id": "footfall",
+          "label": "Did a new shop nearby take customers?"
+        },
+        {
+          "id": "rivals",
+          "label": "What happened to competitors' prices?"
+        },
+        {
+          "id": "ownprice",
+          "label": "Did our own price change just before the fall?"
+        }
+      ],
+      "groups": [
+        {
+          "id": "season",
+          "label": "Season"
+        },
+        {
+          "id": "rival",
+          "label": "New rival"
+        },
+        {
+          "id": "price",
+          "label": "Price rise"
+        }
+      ],
+      "chart": "sort_cards_three_groups",
+      "answer_mode": "exact"
+    },
+    {
+      "id": "SYS-07",
+      "area": "systems",
+      "level": 3,
+      "drill_type": "S6 Before and after",
+      "format": "pick_panel",
+      "prompt": "Left: a road just after it was widened. Right: the same road later. Tap the panel that shows the problem coming back.",
+      "pattern": "Fixes that fail (induced demand)",
+      "answer": "right",
+      "answer_text": "The right panel. Order: road widened, trip easier for a while, more driving and building, congestion returns.",
+      "explanation": "The fix eases the problem briefly, then a response (more driving, more development) fills the new capacity. In systems, fixes can be absorbed by feedback loops, so the original problem returns.",
+      "spot_in_life": "When a fix works at first and then fades, look for who changed their behaviour because of it.",
+      "source": "Donella Meadows, systems thinking resources: https://donellameadows.org/systems-thinking-resources/ (example described generically).",
+      "image": {
+        "src": "./media/sys-07.webp",
+        "alt": "Two panels showing the same stretch of road."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "left",
+          "x": 0,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        },
+        {
+          "id": "right",
+          "x": 50,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "order_steps",
+          "prompt": "Put what happened in order.",
+          "items": [
+            {
+              "id": "o3",
+              "label": "More people drive and new buildings go up"
+            },
+            {
+              "id": "o1",
+              "label": "The road is widened"
+            },
+            {
+              "id": "o4",
+              "label": "Congestion returns"
+            },
+            {
+              "id": "o2",
+              "label": "The trip gets easier for a while"
+            }
+          ],
+          "answer": [
+            "o1",
+            "o2",
+            "o3",
+            "o4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SYS-08",
+      "area": "systems",
+      "level": 3,
+      "drill_type": "S2 Same pattern, different field",
+      "format": "sort_groups",
+      "prompt": "Two patterns look alike: a price pokes past a level then reverses, and a rumour spreads fast then fades when facts arrive. Sort each statement.",
+      "pattern": "Analogy has limits",
+      "answer": {
+        "fair": [
+          "shape",
+          "ask"
+        ],
+        "stretched": [
+          "speed",
+          "cause"
+        ]
+      },
+      "answer_text": "Fair: both rise then reverse, and you should ask what drives each. Stretched: assuming the same reason or the same speed.",
+      "explanation": "Transferring patterns across fields is powerful, but analogies can mislead when the underlying causes differ. Always name the limit of the comparison.",
+      "spot_in_life": "When two situations look alike, ask what is different underneath before acting on the likeness.",
+      "source": "Signal drills.md S2 · Same pattern, different field.",
+      "items": [
+        {
+          "id": "shape",
+          "label": "Both rise quickly, then reverse"
+        },
+        {
+          "id": "speed",
+          "label": "Both must reverse at the same speed"
+        },
+        {
+          "id": "cause",
+          "label": "Both must reverse for the same reason"
+        },
+        {
+          "id": "ask",
+          "label": "Ask what drives each one before comparing"
+        }
+      ],
+      "groups": [
+        {
+          "id": "fair",
+          "label": "Fair comparison"
+        },
+        {
+          "id": "stretched",
+          "label": "Stretched comparison"
+        }
+      ],
+      "chart": "two_shape_cards_plus_sort",
+      "answer_mode": "exact"
+    },
+    {
+      "id": "EVD-01",
+      "area": "everyday",
+      "level": 1,
+      "drill_type": "E1 Hidden incentives",
+      "format": "tap_region",
+      "prompt": "The mechanic says you need this repair. Tap the thing on the wall that shows what he might gain if you say yes.",
+      "pattern": "Hidden incentives",
+      "answer": "noticeboard",
+      "answer_text": "The staff board with stars and rosettes suggests rewards for sales. Check who gains if you say yes, and whether a second opinion agrees.",
+      "explanation": "What someone gains from your choice (their incentive) often shapes the advice they give. Charlie Munger put it as \"Show me the incentive and I will show you the outcome.\" An incentive doesn't prove he's wrong; it tells you to check.",
+      "spot_in_life": "When someone recommends a purchase, ask how they are rewarded.",
+      "source": "Charlie Munger, \"Show me the incentive and I will show you the outcome,\" quoted in Poor Charlie's Almanack (via Munger Archive: https://mungerarchive.com/quotes/). Scenario is illustrative.",
+      "image": {
+        "src": "./media/evd-01.webp",
+        "alt": "A mechanic showing a car part to a customer in a garage."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "noticeboard",
+          "x": 3,
+          "y": 8,
+          "w": 20,
+          "h": 42
+        },
+        {
+          "id": "brake",
+          "x": 36,
+          "y": 40,
+          "w": 12,
+          "h": 14
+        },
+        {
+          "id": "car",
+          "x": 45,
+          "y": 8,
+          "w": 40,
+          "h": 40
+        },
+        {
+          "id": "customer",
+          "x": 0,
+          "y": 40,
+          "w": 22,
+          "h": 58
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap what you should check.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Whether he seems friendly and confident"
+            },
+            {
+              "id": "b",
+              "label": "Who gains if you say yes, and whether a second opinion agrees"
+            },
+            {
+              "id": "c",
+              "label": "Whether the garage has good online reviews"
+            },
+            {
+              "id": "d",
+              "label": "Nothing. A professional wouldn't overstate a problem"
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "EVD-02",
+      "area": "everyday",
+      "level": 1,
+      "drill_type": "E5 Sunk-cost traps",
+      "format": "pick_option",
+      "prompt": "You paid £60 for this course and now find it dull. Tap the clearest way to decide whether to carry on.",
+      "pattern": "Sunk-cost trap",
+      "answer": "b",
+      "answer_text": "Ask whether the remaining hours are worth it from today, ignoring the £60.",
+      "explanation": "The £60 is gone whether you finish or not. Money or time already spent and unrecoverable (a sunk cost) shouldn't decide the next step. Arkes and Blumer (1985) found sunk costs pull people into continuing.",
+      "spot_in_life": "When you hear 'but I've already paid', ask what makes sense from today.",
+      "source": "Arkes, H. R. & Blumer, C. (1985). The psychology of sunk cost. Organizational Behavior and Human Decision Processes. https://doi.org/10.1016/0749-5978(85)90049-4 . Scenario is illustrative.",
+      "image": {
+        "src": "./media/evd-02.webp",
+        "alt": "A young man at a kitchen table with a laptop, a receipt beside it."
+      },
+      "visual": "created",
+      "options": [
+        {
+          "id": "a",
+          "label": "Finish it, because you've already paid"
+        },
+        {
+          "id": "b",
+          "label": "Ask whether the remaining hours are worth it from today, ignoring the £60"
+        },
+        {
+          "id": "c",
+          "label": "Finish it, because quitting looks bad"
+        },
+        {
+          "id": "d",
+          "label": "Buy the advanced course too, to get more from what you spent"
+        }
+      ],
+      "answer_mode": "one"
+    },
+    {
+      "id": "EVD-03",
+      "area": "everyday",
+      "level": 1,
+      "drill_type": "E3 Anchoring and framing",
+      "format": "pick_panel",
+      "prompt": "Tap the pot whose label is likely to appeal more.",
+      "pattern": "Framing",
+      "answer": "left",
+      "answer_text": "The left pot, labelled '90% fat free'. It says the same thing as 'contains 10% fat', but frames it as a gain.",
+      "explanation": "How a choice is worded (framing) can shift decisions even when the facts don't change. Tversky and Kahneman (1981) showed people chose differently when outcomes were worded as lives saved versus deaths.",
+      "spot_in_life": "Restate any offer in the opposite frame before you decide.",
+      "source": "Tversky, A. & Kahneman, D. (1981). The framing of decisions and the psychology of choice. Science 211(4481), 453–458. https://doi.org/10.1126/science.7455683 . Anchoring: Tversky & Kahneman (1974), Science 185(4157), 1124–1131. Scenario is illustrative.",
+      "image": {
+        "src": "./media/evd-03.webp",
+        "alt": "Two yoghurt pots side by side, each with a label."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "left",
+          "x": 0,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        },
+        {
+          "id": "right",
+          "x": 50,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap why.",
+          "options": [
+            {
+              "id": "a",
+              "label": "The left pot has less fat than the right"
+            },
+            {
+              "id": "b",
+              "label": "The left label frames the same fact as a gain, and wording changes how a choice feels"
+            },
+            {
+              "id": "c",
+              "label": "The right label is a misprint"
+            }
+          ],
+          "answer": "b"
+        }
+      ]
+    },
+    {
+      "id": "EVD-04",
+      "area": "everyday",
+      "level": 2,
+      "drill_type": "E4 Base rates and everyday stats",
+      "format": "tap_chart_element",
+      "prompt": "1,000 businesses, 10 truly exceptional. Tap the bar that, together with the 8 marked exceptional ones, makes up all the 'top picks'.",
+      "pattern": "Base-rate neglect",
+      "answer": "om",
+      "answer_text": "The 99 ordinary businesses wrongly marked. With the 8 exceptional ones, there are 107 top picks, so about 8 in 107, roughly 7%, are exceptional.",
+      "explanation": "Start from how common the thing is (the base rate). A label can be right most of the time on exceptional cases and still be wrong most of the time when it appears. Kahneman and Tversky (1973) showed people often underweight base rates.",
+      "spot_in_life": "When something is rare, a 'top pick' label is wrong more often than it feels.",
+      "source": "Kahneman, D. & Tversky, A. (1973). On the psychology of prediction. Psychological Review 80(4), 237–251. https://doi.org/10.1037/h0034747 . All figures are made up for practice.",
+      "chart": "horizontal_count_bars",
+      "bars": [
+        {
+          "id": "em",
+          "label": "Exceptional and marked",
+          "value": 8
+        },
+        {
+          "id": "om",
+          "label": "Ordinary but marked",
+          "value": 99
+        },
+        {
+          "id": "en",
+          "label": "Exceptional, not marked",
+          "value": 2
+        },
+        {
+          "id": "on",
+          "label": "Ordinary, not marked",
+          "value": 891
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "So roughly what chance is a top pick exceptional?",
+          "options": [
+            {
+              "id": "p7",
+              "label": "About 7%"
+            },
+            {
+              "id": "p50",
+              "label": "About 50%"
+            },
+            {
+              "id": "p80",
+              "label": "About 80%"
+            },
+            {
+              "id": "p99",
+              "label": "About 99%"
+            }
+          ],
+          "answer": "p7"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "em",
+          "x": 2,
+          "y": 12,
+          "w": 96,
+          "h": 18
+        },
+        {
+          "id": "om",
+          "x": 2,
+          "y": 32,
+          "w": 96,
+          "h": 18
+        },
+        {
+          "id": "en",
+          "x": 2,
+          "y": 52,
+          "w": 96,
+          "h": 18
+        },
+        {
+          "id": "on",
+          "x": 2,
+          "y": 72,
+          "w": 96,
+          "h": 18
+        }
+      ]
+    },
+    {
+      "id": "EVD-05",
+      "area": "everyday",
+      "level": 2,
+      "drill_type": "E2 Subtext and avoided questions",
+      "format": "tap_phrase",
+      "prompt": "Tap the part of her reply that doesn't answer your question.",
+      "pattern": "Avoided questions",
+      "answer": "r2",
+      "answer_text": "'Have you seen the new bakery?' She changed the subject instead of answering.",
+      "explanation": "The meaning under what someone says or skips (subtext) often sits in the question they avoid. An avoided question is a cue to note, not a verdict: it could mean discomfort, privacy or simply distraction.",
+      "spot_in_life": "When an answer changes the subject, notice it, don't push, and offer an easy way back.",
+      "source": "Illustrative scenario. Reads are hypotheses to check, in line with the baseline, cluster and context approach used by Read the Room.",
+      "chart": "dialogue_card",
+      "lines": [
+        {
+          "speaker": "You",
+          "parts": [
+            {
+              "id": "q",
+              "text": "Are you thinking of selling the shop?"
+            }
+          ]
+        },
+        {
+          "speaker": "Shop owner",
+          "parts": [
+            {
+              "id": "r1",
+              "text": "Oh, "
+            },
+            {
+              "id": "r2",
+              "text": "have you seen the new bakery?"
+            },
+            {
+              "id": "r3",
+              "text": " They opened last month."
+            }
+          ]
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap a fair follow-up.",
+          "options": [
+            {
+              "id": "a",
+              "label": "No pressure at all. I was only curious how long you've been here."
+            },
+            {
+              "id": "b",
+              "label": "You didn't answer me. Are you selling or not?"
+            },
+            {
+              "id": "c",
+              "label": "So you must be selling."
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "EVD-06",
+      "area": "everyday",
+      "level": 2,
+      "drill_type": "E6 Friction points and unmet needs",
+      "format": "tap_regions_multi",
+      "prompt": "Ten minutes in this café. Tap each sign of a small hassle for customers.",
+      "pattern": "Friction points",
+      "answer": [
+        "lunch_deal",
+        "no_oat",
+        "cash_only"
+      ],
+      "answer_text": "The crossed-out lunch deal, the 'no oat milk' sign and the 'cash only' note.",
+      "explanation": "Where people struggle or give up, there's often a need nobody is serving. One complaint is noise; the same hassle repeating is a pattern. Ask the owner or customers whether it really bothers them before treating it as an opportunity.",
+      "spot_in_life": "Notice repeated small hassles: refused requests, payment problems, missing deals.",
+      "source": "Illustrative scenario. No external figures used.",
+      "image": {
+        "src": "./media/evd-06.webp",
+        "alt": "Customers at the counter of a busy café."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "lunch_deal",
+          "x": 20,
+          "y": 6,
+          "w": 24,
+          "h": 12
+        },
+        {
+          "id": "no_oat",
+          "x": 33,
+          "y": 54,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "id": "card",
+          "x": 66,
+          "y": 62,
+          "w": 10,
+          "h": 12
+        },
+        {
+          "id": "cash_only",
+          "x": 27,
+          "y": 66,
+          "w": 16,
+          "h": 16
+        },
+        {
+          "id": "menu_prices",
+          "x": 10,
+          "y": 14,
+          "w": 34,
+          "h": 30
+        },
+        {
+          "id": "lamp",
+          "x": 60,
+          "y": 8,
+          "w": 14,
+          "h": 22
+        }
+      ],
+      "answer_mode": "all",
+      "multi": true
+    },
+    {
+      "id": "EVD-07",
+      "area": "everyday",
+      "level": 3,
+      "drill_type": "E7 Timing and pressure tells",
+      "format": "tap_phrase",
+      "prompt": "You're selling your bike. Tap the part of the buyer's message that pushes you to decide fast.",
+      "pattern": "Time pressure",
+      "answer": [
+        "m3",
+        "m4"
+      ],
+      "answer_text": "'I have another bike to see at 6' and 'It's 4pm now': a deadline plus a rival buyer.",
+      "explanation": "Urgency can be real, but it can also be used to stop you thinking. A deadline plus a rival option pushes you to decide before comparing. Treat the pressure as a cue to slow down, not proof of a trick.",
+      "spot_in_life": "When a deal comes with a deadline, ask for it in writing and see if the deadline moves.",
+      "source": "Illustrative scenario. No external figures used.",
+      "image": {
+        "src": "./media/evd-07.webp",
+        "alt": "A cyclist beside a bike outside a house, talking to someone in the doorway."
+      },
+      "visual": "created",
+      "chart": "message_card_below_image",
+      "message": {
+        "speaker": "Buyer",
+        "parts": [
+          {
+            "id": "m1",
+            "text": "I'll give you £40 less than you're asking, "
+          },
+          {
+            "id": "m2",
+            "text": "cash today, "
+          },
+          {
+            "id": "m3",
+            "text": "but I have another bike to see at 6."
+          },
+          {
+            "id": "m4",
+            "text": " It's 4pm now."
+          }
+        ]
+      },
+      "answer_mode": "all",
+      "multi": true
+    },
+    {
+      "id": "EVD-08",
+      "area": "everyday",
+      "level": 3,
+      "drill_type": "E8 Regression to the mean",
+      "format": "tap_chart_element",
+      "prompt": "Weekly café sales. One new photo was posted just before the marked week. Tap the week that shows what happened next.",
+      "pattern": "Regression to the mean",
+      "answer": "7",
+      "answer_text": "Week 7, back near the usual level of about 120.",
+      "explanation": "After an unusually high or low result, the next one tends to be closer to average, whatever you do next. One great week after a change doesn't prove the change worked.",
+      "spot_in_life": "After a record week or a terrible one, wait for several more weeks before judging a change.",
+      "source": "Kahneman, D. (2011). Thinking, Fast and Slow. Regression to the mean and the flight-instructor story (see https://en.wikipedia.org/wiki/Regression_toward_the_mean). Scenario and figures are illustrative.",
+      "chart": "bar_chart",
+      "chart_data": [
+        {
+          "week": 1,
+          "value": 120
+        },
+        {
+          "week": 2,
+          "value": 112
+        },
+        {
+          "week": 3,
+          "value": 125
+        },
+        {
+          "week": 4,
+          "value": 118
+        },
+        {
+          "week": 5,
+          "value": 122
+        },
+        {
+          "week": 6,
+          "value": 170,
+          "marker": "small camera icon above this bar, labelled 'photo posted'"
+        },
+        {
+          "week": 7,
+          "value": 124
+        },
+        {
+          "week": 8,
+          "value": 117
+        },
+        {
+          "week": 9,
+          "value": 121
+        }
+      ],
+      "answer_mode": "one",
+      "hotspots": [
+        {
+          "id": "1",
+          "x": 5,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        },
+        {
+          "id": "2",
+          "x": 15.28,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        },
+        {
+          "id": "3",
+          "x": 25.56,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        },
+        {
+          "id": "4",
+          "x": 35.83,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        },
+        {
+          "id": "5",
+          "x": 46.11,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        },
+        {
+          "id": "6",
+          "x": 56.39,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        },
+        {
+          "id": "7",
+          "x": 66.67,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        },
+        {
+          "id": "8",
+          "x": 76.94,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        },
+        {
+          "id": "9",
+          "x": 87.22,
+          "y": 18.18,
+          "w": 9.44,
+          "h": 68.18
+        }
+      ]
+    },
+    {
+      "id": "SIG-01",
+      "area": "signals",
+      "level": 1,
+      "drill_type": "G1 The dog that didn't bark",
+      "format": "tap_region",
+      "prompt": "The horse was taken from this stable at night. Tap the clue that suggests the taker was someone the dog knew.",
+      "pattern": "Negative evidence",
+      "answer": "dog",
+      "answer_text": "The dog, lying calmly and not barking.",
+      "explanation": "In Silver Blaze, the guard dog did not bark, and Holmes took the silence to suggest the horse was taken by someone the dog knew. Sometimes what's missing is the clue. Ask what you would expect to see here, and whether it is missing.",
+      "spot_in_life": "Ask 'what would I expect to see here?' and notice when it isn't there.",
+      "source": "Arthur Conan Doyle, \"The Adventure of Silver Blaze\" (1892): \"The dog did nothing in the night-time.\" \"That was the curious incident.\" https://en.wikipedia.org/wiki/The_Adventure_of_Silver_Blaze",
+      "image": {
+        "src": "./media/sig-01.webp",
+        "alt": "A stable yard at night with an open stable door."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "dog",
+          "x": 70,
+          "y": 62,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "id": "rope",
+          "x": 18,
+          "y": 38,
+          "w": 14,
+          "h": 30
+        },
+        {
+          "id": "door",
+          "x": 30,
+          "y": 10,
+          "w": 24,
+          "h": 70
+        },
+        {
+          "id": "window",
+          "x": 66,
+          "y": 30,
+          "w": 12,
+          "h": 22
+        }
+      ],
+      "answer_mode": "one"
+    },
+    {
+      "id": "SIG-02",
+      "area": "signals",
+      "level": 1,
+      "drill_type": "G2 Survivorship bias",
+      "format": "tap_chart_element",
+      "prompt": "The dots show bullet holes on bombers that came back. Tap the part of the picture that tells you about the planes that never came back.",
+      "pattern": "Survivorship bias",
+      "answer": [
+        "engines",
+        "cockpit"
+      ],
+      "answer_text": "The areas with few or no holes, such as the engines: planes hit there may be the ones that never returned.",
+      "explanation": "Judging only by those that made it through hides the failures you can't see. Wald worked on estimating how vulnerable parts of a plane were from damage on planes that returned; damage missing from returning planes may be where lost planes were hit.",
+      "spot_in_life": "When you study success stories, ask who isn't in the data.",
+      "source": "Wald, A. (1943). A Method of Estimating Plane Vulnerability Based on Damage of Survivors. Statistical Research Group, Columbia University. CNA reprint CRC 432 (1980): https://www.cna.org/analyses/1980/a-method-of-estimating-plane-vulnerability ; https://en.wikipedia.org/wiki/Survivorship_bias",
+      "chart": "bomber_survivorship_map",
+      "answer_mode": "all",
+      "multi": true,
+      "hotspots": [
+        {
+          "id": "cockpit",
+          "x": 42,
+          "y": 8,
+          "w": 16,
+          "h": 22
+        },
+        {
+          "id": "engines",
+          "x": 26,
+          "y": 38,
+          "w": 48,
+          "h": 18
+        },
+        {
+          "id": "wings_dotted",
+          "x": 18,
+          "y": 40,
+          "w": 64,
+          "h": 16
+        },
+        {
+          "id": "tail_dotted",
+          "x": 40,
+          "y": 62,
+          "w": 20,
+          "h": 22
+        }
+      ]
+    },
+    {
+      "id": "SIG-03",
+      "area": "signals",
+      "level": 2,
+      "drill_type": "G3 Detail mismatches",
+      "format": "tap_regions_multi",
+      "prompt": "He says he has had this car for years. Tap two details that don't line up with that.",
+      "pattern": "Detail mismatch",
+      "answer": [
+        "dealer_tag",
+        "ash"
+      ],
+      "answer_text": "The dealer tag hanging from the mirror, and ash dropped on the spotless seat.",
+      "explanation": "Two ordinary facts that clash are worth a second look. Gary Klein describes a young police officer who saw ash flicked onto the seat of a brand new car and realised it was stolen. There can be innocent explanations, like a recent valet, so a mismatch is a prompt to ask, not proof.",
+      "spot_in_life": "When what someone says and what you see don't fit, notice both before deciding.",
+      "source": "Klein, G. (2015). Seeing What Others Don't: The Remarkable Ways We Gain Insights. PublicAffairs. Scenario is illustrative.",
+      "image": {
+        "src": "./media/sig-03.webp",
+        "alt": "The inside of a car, seen from the open driver's door."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "dealer_tag",
+          "x": 34,
+          "y": 6,
+          "w": 12,
+          "h": 18
+        },
+        {
+          "id": "ash",
+          "x": 50,
+          "y": 56,
+          "w": 24,
+          "h": 18
+        },
+        {
+          "id": "plastic",
+          "x": 0,
+          "y": 78,
+          "w": 18,
+          "h": 22
+        },
+        {
+          "id": "driver",
+          "x": 20,
+          "y": 10,
+          "w": 42,
+          "h": 70
+        },
+        {
+          "id": "wheel",
+          "x": 8,
+          "y": 36,
+          "w": 16,
+          "h": 22
+        }
+      ],
+      "answer_mode": "all",
+      "multi": true
+    },
+    {
+      "id": "SIG-04",
+      "area": "signals",
+      "level": 2,
+      "drill_type": "G4 Weak early signals",
+      "format": "tap_regions_multi",
+      "prompt": "Look over this corner. Tap each sign that a business here is changing or has stopped trading.",
+      "pattern": "Weak early signals",
+      "answer": [
+        "for_sale_left",
+        "closing_sale",
+        "boarded",
+        "for_sale_right"
+      ],
+      "answer_text": "The 'Shop for sale' boards, the 'Closing down sale' poster and the boarded windows.",
+      "explanation": "Small, early hints of change (weak signals) show up before the change is obvious. Igor Ansoff (1975) wrote about responding to weak signals to manage strategic surprise. Several hints pointing the same way are more interesting than one, but check before you conclude.",
+      "spot_in_life": "On a street you know, notice sale boards, covered windows and closing signs together.",
+      "source": "Ansoff, H. I. (1975). Managing strategic surprise by response to weak signals. California Management Review 18(2). https://doi.org/10.2307/41164635 . The photo is a real street; the reading is practice, not a claim about these businesses.",
+      "image": {
+        "src": "./media/sig-04-junk-shop-closed.webp",
+        "alt": "A street corner with brick buildings and shopfronts."
+      },
+      "visual": "photo",
+      "photo": {
+        "src": "./media/sig-04-junk-shop-closed.webp",
+        "alt": "A street corner with brick buildings and shopfronts.",
+        "author": "David Lally",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Junk_shop_closed_-_geograph.org.uk_-_5447750.jpg"
+      },
+      "hotspots": [
+        {
+          "id": "for_sale_left",
+          "x": 14,
+          "y": 46,
+          "w": 12,
+          "h": 14
+        },
+        {
+          "id": "closing_sale",
+          "x": 0,
+          "y": 52,
+          "w": 10,
+          "h": 12
+        },
+        {
+          "id": "boarded",
+          "x": 42,
+          "y": 48,
+          "w": 22,
+          "h": 22
+        },
+        {
+          "id": "for_sale_right",
+          "x": 68,
+          "y": 44,
+          "w": 8,
+          "h": 12
+        },
+        {
+          "id": "bags",
+          "x": 56,
+          "y": 72,
+          "w": 22,
+          "h": 12
+        },
+        {
+          "id": "controlled_zone",
+          "x": 82,
+          "y": 38,
+          "w": 12,
+          "h": 22
+        }
+      ],
+      "answer_mode": "all",
+      "multi": true
+    },
+    {
+      "id": "SIG-05",
+      "area": "signals",
+      "level": 2,
+      "drill_type": "G5 Connector and bridge patterns",
+      "format": "sort_groups",
+      "prompt": "Sort each card under the person it describes.",
+      "pattern": "Bridge patterns (structural holes)",
+      "answer": {
+        "older": [
+          "loyal",
+          "workshop",
+          "no_successor"
+        ],
+        "younger": [
+          "skilled",
+          "no_clients",
+          "no_workshop"
+        ]
+      },
+      "answer_text": "Older framer: loyal customers, a workshop, no successor. Younger framer: skilled, but no clients or workshop. A connector could ask each if they'd like an introduction.",
+      "explanation": "Two separate people hold opposite halves of the same problem. Ronald Burt describes a structural hole as a gap between people with complementary information or resources. Offer the introduction; don't assume either side wants it.",
+      "spot_in_life": "When one person has what another lacks, notice the gap between them.",
+      "source": "Burt, R. S. Structural holes: a gap between two individuals who have complementary sources of information (see https://en.wikipedia.org/wiki/Structural_holes). Scenario is illustrative and reflects a retiring-founder connector idea.",
+      "image": {
+        "src": "./media/extra-sig-05-framing.webp",
+        "alt": "A picture-framing workshop with frames, mouldings and a press."
+      },
+      "visual": "created",
+      "items": [
+        {
+          "id": "loyal",
+          "label": "Has loyal customers"
+        },
+        {
+          "id": "workshop",
+          "label": "Has a workshop"
+        },
+        {
+          "id": "no_successor",
+          "label": "Has no successor"
+        },
+        {
+          "id": "skilled",
+          "label": "Is skilled at framing"
+        },
+        {
+          "id": "no_clients",
+          "label": "Can't find clients"
+        },
+        {
+          "id": "no_workshop",
+          "label": "Has no workshop"
+        }
+      ],
+      "groups": [
+        {
+          "id": "older",
+          "label": "Older framer"
+        },
+        {
+          "id": "younger",
+          "label": "Younger framer"
+        }
+      ],
+      "answer_mode": "exact",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap what a connector could offer.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ask each if they'd like an introduction"
+            },
+            {
+              "id": "b",
+              "label": "Tell the younger framer to buy the workshop"
+            },
+            {
+              "id": "c",
+              "label": "Keep the two apart"
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "SIG-06",
+      "area": "signals",
+      "level": 3,
+      "drill_type": "G6 Asymmetric risk and upside",
+      "format": "sort_groups",
+      "prompt": "A bookshop offers you a free Saturday table to sell old maps. Sort each card.",
+      "pattern": "Asymmetric risk and upside",
+      "answer": {
+        "lose": [
+          "time"
+        ],
+        "gain": [
+          "sales",
+          "contacts",
+          "learning",
+          "nofee"
+        ]
+      },
+      "answer_text": "Most you could lose: one day of your time. Possible gains: sales, contacts, learning what sells, and no fee for the table.",
+      "explanation": "Compare the most you can lose with the most you could gain. Here the downside is capped at a day of your time, while the upside is larger. That doesn't make it a sure win: check who handles payment and whether there's a hidden fee.",
+      "spot_in_life": "Before saying yes, weigh the most you could lose against the most you could gain.",
+      "source": "Illustrative scenario. No external figures used.",
+      "image": {
+        "src": "./media/extra-sig-06-bookshop.webp",
+        "alt": "The inside of a small bookshop, with shelves, a table and an armchair."
+      },
+      "visual": "created",
+      "items": [
+        {
+          "id": "time",
+          "label": "One day of your time"
+        },
+        {
+          "id": "sales",
+          "label": "Sales of maps"
+        },
+        {
+          "id": "contacts",
+          "label": "New contacts"
+        },
+        {
+          "id": "learning",
+          "label": "Learning what sells"
+        },
+        {
+          "id": "nofee",
+          "label": "No fee for the table"
+        }
+      ],
+      "groups": [
+        {
+          "id": "lose",
+          "label": "Most you could lose"
+        },
+        {
+          "id": "gain",
+          "label": "What you could gain"
+        }
+      ],
+      "answer_mode": "exact"
+    },
+    {
+      "id": "SIG-07",
+      "area": "signals",
+      "level": 3,
+      "drill_type": "G2 Survivorship bias",
+      "format": "tap_phrase",
+      "prompt": "Tap the part of this claim that counts only the successful stalls.",
+      "pattern": "Survivorship bias",
+      "answer": "p4",
+      "answer_text": "The profitable stalls: the claim leaves out people who followed the same routine and failed or quit.",
+      "explanation": "Success stories only show the survivors, which can make a routine look like the cause of success. Wald's work on bombers that returned is the classic case of the missing data mattering.",
+      "spot_in_life": "When a claim counts only winners, ask where the ones who didn't make it are.",
+      "source": "Wald, A. (1943), Statistical Research Group, Columbia University; CNA reprint: https://www.cna.org/analyses/1980/a-method-of-estimating-plane-vulnerability ; https://en.wikipedia.org/wiki/Survivorship_bias . The claim quoted is made up for practice.",
+      "chart": "quote_card_plus_market_icons",
+      "quote": {
+        "parts": [
+          {
+            "id": "p1",
+            "text": "90% of "
+          },
+          {
+            "id": "p2",
+            "text": "people who followed this trader's morning routine"
+          },
+          {
+            "id": "p3",
+            "text": " now run "
+          },
+          {
+            "id": "p4",
+            "text": "profitable stalls"
+          },
+          {
+            "id": "p5",
+            "text": "."
+          }
+        ]
+      },
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap what you would want to know.",
+          "options": [
+            {
+              "id": "a",
+              "label": "How many started, how many quit, and whether stalls without that routine did as well"
+            },
+            {
+              "id": "b",
+              "label": "What the trader eats for breakfast"
+            },
+            {
+              "id": "c",
+              "label": "Nothing, 90% is convincing"
+            }
+          ],
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "SIG-08",
+      "area": "signals",
+      "level": 3,
+      "drill_type": "G1 The dog that didn't bark",
+      "format": "pick_panel",
+      "prompt": "Left: this bakery's window last December. Right: the same window on 3 December this year. Tap the panel where something you'd expect is missing.",
+      "pattern": "Absence of evidence",
+      "answer": "right",
+      "answer_text": "The right panel: the Christmas orders notice is missing. Best first response: note it as a question and look for other changes.",
+      "explanation": "A missing expected sign is worth noticing, but it isn't an answer. Richards Heuer wrote that analysts should ask what relevant evidence is lacking. The list could be online now, delayed, or a sign of change.",
+      "spot_in_life": "If something that appears every year doesn't appear, note it and look for other changes.",
+      "source": "Heuer, R. J. Psychology of Intelligence Analysis, Chapter 10, \"Biases in Evaluation of Evidence\", section \"Absence of Evidence\": https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/ . Scenario is illustrative.",
+      "image": {
+        "src": "./media/sig-08.webp",
+        "alt": "Two panels showing the same bakery shopfront."
+      },
+      "visual": "created",
+      "hotspots": [
+        {
+          "id": "left",
+          "x": 0,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        },
+        {
+          "id": "right",
+          "x": 50,
+          "y": 0,
+          "w": 50,
+          "h": 100
+        }
+      ],
+      "answer_mode": "one",
+      "steps": [
+        {
+          "interaction": "pick_option",
+          "prompt": "Tap the best first response.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Conclude the bakery is closing down"
+            },
+            {
+              "id": "b",
+              "label": "Note the missing list as a question, then look for other changes before deciding what it means"
+            },
+            {
+              "id": "c",
+              "label": "Ignore it, because missing things never mean anything"
+            },
+            {
+              "id": "d",
+              "label": "Conclude the owner is unwell"
+            }
+          ],
+          "answer": "b"
+        }
+      ]
     }
   ]
 }
