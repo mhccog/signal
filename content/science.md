@@ -1,6 +1,6 @@
 # Signal · The science of spotting patterns
 
-*Signal is Cyrus's pattern-spotting coach. First draft 16 Dec 2026. Built on the shared box in `/workspace/signal/`, in the same style as `/workspace/soma/`.*
+*Signal is your pattern-spotting coach. First draft 16 Dec 2026.*
 
 **Goal:** understand how the brain learns to see patterns, how to train that skill on purpose, and when a "pattern" you see is really noise.
 **Time:** about 15 minutes to read.
@@ -13,7 +13,7 @@
 
 ## The 60-second version
 
-- **Experts don't think harder, they see differently.** A chess master glances at a position and "sees" the right move, because years of exposure have turned recurring arrangements into ready-made units ("chunks"). [3][4]
+- **Experts don't think harder, they see differently.** In classic memory studies, a chess master glanced at a real position and rebuilt it almost perfectly, because years of exposure had turned recurring arrangements into ready-made units ("chunks"). The same chunking idea applies to any practised field. [3][4]
 - **This is called perceptual learning:** practice changes *what you pick up* from what you look at. You notice what's relevant and ignore what isn't, and you do it faster and with less effort. [1][2]
 - **It can be trained on purpose.** Philip Kellman's perceptual-learning modules give many short "what is this?" trials with instant feedback, and they have been used in aviation, maths and medicine. [2][5]
 - **Intuition is earned, not magic.** It can be trusted when the world has real, repeatable cues *and* you have had lots of practice with quick, clear feedback. [7]
@@ -49,16 +49,16 @@
 
 > **What this means for you:** the recipe is *many short trials + classify or judge + instant feedback + adaptive repeats*. Signal's drills copy this recipe. It works on a phone in five minutes.
 
-## 3. Chunking: how chess experts see the board
+## 3. Chunking: how experts see familiar structure
 
-**The point:** experts don't see more pieces. They see bigger groups of pieces at once (**chunks**).
+**The point:** experts don't take in more raw detail. They see bigger familiar groups at once (**chunks**). The classic evidence comes from chess-master memory studies.
 
 - **de Groot (first published 1946).** Comparing masters with weaker players, he found no big difference in how many moves they searched. Masters were "very good at coming up with the 'right' moves", while weaker players spent time on bad ones. In short-memory tests, masters rebuilt a position almost perfectly after seeing it for only 5 seconds, with a sharp drop for players below master level. [3][4]
 - **The crucial control.** When the same pieces were placed *randomly*, masters "could then do no better" than weaker players. So it isn't a better memory. It's the ability to see structure in real positions. [3]
 - **Chase & Simon (1973).** They proposed that masters group pieces into **chunks**, meaningful arrangements such as a pawn chain or a king shelter. A master may hold about five chunks in short-term memory, with each chunk made of several pieces. [3]
 - **The estimate.** Kahneman and Klein note the common estimate that chess masters acquire a repertoire of tens of thousands of chunks, built over years. [7]
 
-> **What this means for you:** a "chunk" is a familiar bundle you recognise as one thing. On a chart, "higher high, higher low, shallow pullback" becomes one chunk. With a person, "shoulders drop + voice slows + eye contact breaks" becomes one chunk: a shift from their baseline. Build chunks by seeing many real examples and naming them.
+> **What this means for you:** a "chunk" is a familiar bundle you recognise as one thing. With a person, "shoulders drop + voice slows + eye contact breaks" becomes one chunk: a shift from their baseline. With numbers, "six weeks higher than the one before" becomes one chunk: a real trend rather than noise. Build chunks by seeing many real examples and naming them.
 
 > **Say it better**
 > **Quick version:** chess players just have good memory
@@ -89,14 +89,14 @@ Two researchers from rival camps (Kahneman studies biases, Klein studies expert 
 - **The warning line:** "Subjective experience is not a reliable indicator of judgment accuracy." Feeling sure is not evidence. [7]
 
 > **What this means for your areas (our judgement, applying the paper):**
-> - **Chess and puzzles:** high validity, instant feedback. Intuition is very trainable.
+> - **Numbers and data:** clearer right answers and quicker feedback than a noisy real-world call. Intuition is more trainable where the cues repeat.
 > - **Reading people:** mixed. Baselines, clusters and context help, but single cues are weak, and you rarely get told afterwards what someone really felt. Treat reads as hypotheses and check by asking.
-> - **Trading:** markets are noisy, and feedback is often delayed or misleading (a bad trade can win, a good trade can lose). Judge your reads by process and by many reps, not by one outcome. Your Trading bot owns the trading method itself.
+> - **Markets, as the paper discusses them:** Kahneman and Klein say it is unlikely there is publicly available information that predicts how a particular stock will do, because if there were, the price would already reflect it. Markets are noisy, and feedback is often delayed or misleading.
 > - **Networking and events:** mixed. Patterns in how people and groups behave are real but loose.
 
 > **Say it better**
 > **Quick version:** trust your gut
-> **Clearer version:** I'd trust my gut on chess puzzles, where feedback is instant, but not on a market call, where feedback is slow and noisy.
+> **Clearer version:** I'd trust a firefighter's gut on a building more than a trader's gut on a stock, because the paper says markets are noisy and feedback is slow.
 > **Why:** Honest hedging. Saying *where* your instinct is reliable is more convincing than a blanket rule.
 
 ## 6. Deliberate practice: practice with a target and feedback
@@ -116,7 +116,7 @@ Two researchers from rival camps (Kahneman studies biases, Klein studies expert 
 - **Mixing categories.** Research on learning categories (such as telling painters' styles apart) found that interleaving examples helped people tell them apart better than studying one category at a time. [14]
 - **Tools that use this.** Spaced-repetition software such as Anki schedules each item for review just before you're likely to forget it. [17]
 
-> **What this means for you:** don't drill "head and shoulders" twenty times in a row. Mix pattern types, and bring back yesterday's misses in a few days. Signal's weekly review does this.
+> **What this means for you:** don't drill one pattern type twenty times in a row. Mix pattern types, and bring back yesterday's misses in a few days. Signal's weekly review does this.
 
 > **Say it better**
 > **Quick version:** i'll just do loads in one go
@@ -138,7 +138,7 @@ Two researchers from rival camps (Kahneman studies biases, Klein studies expert 
 
 ### 8c. Overconfidence and misleading feedback
 - Feeling sure doesn't mean being right [7]. In low-validity or "wicked" settings, experience can make you more confident without making you more accurate [7].
-- **People-reading caution (from Soma's research):** people are only a little better than chance at spotting lies (about 54% on average), and micro-expression training has not reliably improved lie detection. See `/workspace/soma/backbone.md`, module 11. 🚩 MYTH: "micro-expressions reveal lies."
+- **People-reading caution (from Soma's research):** people are only a little better than chance at spotting lies (about 54% on average), and micro-expression training has not reliably improved lie detection. See `Somabackbone.md`, module 11. 🚩 MYTH: "micro-expressions reveal lies."
 
 ### 8d. The anti-illusion checklist (for every drill)
 1. **Write the call before the reveal.** Commit first, so hindsight can't rewrite what you "knew".
@@ -221,10 +221,10 @@ Two researchers from rival camps (Kahneman studies biases, Klein studies expert 
 ## Words to own
 
 - **Perceptual learning:** practice that changes what you notice. *Say it:* "It's perceptual learning: I literally see the setup faster now."
-- **Chunking:** grouping details into one familiar unit. *Say it:* "I'm not tracking every candle; I see the whole pattern as one chunk."
+- **Chunking:** grouping details into one familiar unit. *Say it:* "I'm not tracking every cue; I see the whole pattern as one chunk."
 - **Recognition-primed decision:** acting on the first good match from experience. *Say it:* "That was a recognition-primed call; I'd seen that exact situation before."
-- **Validity (of an environment):** how regular and predictable a setting is. *Say it:* "Markets are low-validity, so I don't trust a hunch there."
+- **Validity (of an environment):** how regular and predictable a setting is. *Say it:* "A noisy setting is low-validity, so I don't trust a hunch there."
 - **Deliberate practice:** focused reps with a target and feedback. *Say it:* "That's not deliberate practice unless I score myself."
-- **Interleaving:** mixing different problem types in one session. *Say it:* "I'm interleaving: people, charts, then numbers."
+- **Interleaving:** mixing different problem types in one session. *Say it:* "I'm interleaving: people, then numbers."
 - **Apophenia:** seeing patterns in random noise. *Say it:* "Careful, that might be apophenia; is it in the data or just in my head?"
 - **Confirmation bias:** noticing what fits your view and skipping what doesn't. *Say it:* "Let me look for the evidence against it, to check my confirmation bias."

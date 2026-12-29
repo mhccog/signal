@@ -94,7 +94,138 @@ def render_markdown(text: str) -> str:
     )
     rendered = rendered.replace("<table>", '<div class="table-scroll"><table>')
     rendered = rendered.replace("</table>", "</table></div>")
+    rendered = lead_with_visual(rendered)
+    rendered = fold_long_sections(rendered)
     return rendered
+
+
+PAGE_ART = {
+    "Signal": {
+        "src": "./media/spt-01.webp",
+        "alt": "A hardware shop doorway with a worn stone step.",
+    },
+    "Signal · 30-day starter plan": {
+        "src": "./media/extra-plan-shoe-repairs.webp",
+        "alt": "A shoe repairs stall inside Cardiff Market.",
+        "credit": ("Sionk", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Shoe_Repairs_Cardiff_Market.jpg"),
+    },
+    "Signal · The science of spotting patterns": {
+        "src": "./media/spt-10.webp",
+        "alt": "A bright high street with a bakery, chemist and post office.",
+    },
+    "Signal · Courses and resources for learning to spot patterns": {
+        "src": "./media/extra-courses-bookshop.webp",
+        "alt": "Wenlock Books, an old timber-framed bookshop.",
+        "credit": ("MichaelMaggs", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Bookshop_in_Much_Wenlock.jpg"),
+    },
+    "Signal · Open-source GitHub repos": {
+        "src": "./media/spt-02.webp",
+        "alt": "A cobbler bench with shoe lasts on the wall.",
+    },
+    "Signal · Social media and community sources": {
+        "src": "./media/extra-social-yard.webp",
+        "alt": "A quiet yard beside an open barn.",
+    },
+    "Signal · Drill library": {
+        "src": "./media/extra-drills-ironmonger.webp",
+        "alt": "The crowded interior of a traditional ironmonger.",
+        "credit": ("Peter Facey", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Interior_detail_of_Streets_Ironmongers,_Brockenhurst_-_geograph.org.uk_-_170725.jpg"),
+    },
+}
+
+PAGE_TILES = {
+    "Signal": [("Look", "The picture comes first."), ("Call", "Say what you see."), ("Check", "A clue is a guess.")],
+    "Signal · 30-day starter plan": [("5 min", "One short drill a day."), ("12", "Baseline calls."), ("30", "Days, then choose.")],
+    "Signal · The science of spotting patterns": [("See", "Practice trains the eye."), ("Chunk", "Experts store patterns."), ("Check", "Intuition needs feedback.")],
+    "Signal · Courses and resources for learning to spot patterns": [("Start", "Short reps first."), ("Price", "Checked on the page."), ("Ask", "Nothing bought without your OK.")],
+    "Signal · Open-source GitHub repos": [("Tools", "Building blocks."), ("Stars", "As GitHub showed them."), ("Fit", "None is a ready trainer.")],
+    "Signal · Social media and community sources": [("Colour", "Not proof."), ("Low", "Most items stay low."), ("Named", "Experts rated Medium.")],
+    "Signal · Drill library": [("Look", "The picture is the question."), ("Tap", "Or choose a short call."), ("Reveal", "Then one next step.")],
+}
+
+
+def credit_html(credit: tuple[str, str, str, str] | None) -> str:
+    if not credit:
+        return ""
+    author, licence, licence_url, source = credit
+    return (
+        f'<p class="credit">{html.escape(author)} · '
+        f'<a href="{html.escape(licence_url)}" target="_blank" rel="noopener noreferrer">{html.escape(licence)}</a>'
+        f' · <a href="{html.escape(source)}" target="_blank" rel="noopener noreferrer">source</a></p>'
+    )
+
+
+def lead_with_visual(rendered: str) -> str:
+    title = ""
+    match = re.search(r"<h1[^>]*>(.*?)</h1>", rendered)
+    if match:
+        title = re.sub(r"<[^>]+>", "", match.group(1))
+    art = PAGE_ART.get(title, PAGE_ART["Signal"])
+    tiles = PAGE_TILES.get(title, PAGE_TILES["Signal"])
+    tile_html = "".join(
+        f'<div class="idea-tile"><strong>{html.escape(name)}</strong><span>{html.escape(detail)}</span></div>'
+        for name, detail in tiles
+    )
+    banner = (
+        '<div class="page-visual">'
+        f'<img src="{html.escape(art["src"])}" alt="{html.escape(art["alt"])}">'
+        f'{credit_html(art.get("credit"))}'
+        "</div>"
+        f'<div class="idea-tiles">{tile_html}</div>'
+    )
+    if match:
+        rendered = rendered[: match.end()] + "\n" + banner + rendered[match.end() :]
+    else:
+        rendered = banner + rendered
+    return fold_lead(rendered)
+
+
+def fold_lead(rendered: str) -> str:
+    marker = '<div class="idea-tiles">'
+    start = rendered.find(marker)
+    if start < 0:
+        return rendered
+    end = rendered.find("</div>", start)
+    # idea-tiles contains nested divs; find the closing of the tiles block
+    depth = 0
+    index = start
+    while index < len(rendered):
+        if rendered.startswith("<div", index):
+            depth += 1
+            index = rendered.find(">", index) + 1
+            continue
+        if rendered.startswith("</div>", index):
+            depth -= 1
+            index += 6
+            if depth == 0:
+                break
+            continue
+        index += 1
+    lead = rendered[index:].lstrip()
+    cuts = [lead.find("<h2"), lead.find("<details>")]
+    cuts = [cut for cut in cuts if cut >= 0]
+    cut = min(cuts) if cuts else -1
+    if cut <= 0:
+        return rendered
+    open_html = lead[:cut].strip()
+    if not open_html:
+        return rendered
+    folded = f'<details class="lead-notes"><summary>Read the notes</summary>\n{open_html}\n</details>\n'
+    return rendered[:index] + "\n" + folded + lead[cut:]
+
+
+def fold_long_sections(rendered: str) -> str:
+    parts = re.split(r"(<h2\b[^>]*>.*?</h2>)", rendered)
+    if len(parts) < 3:
+        return rendered
+    out = [parts[0]]
+    index = 1
+    while index < len(parts):
+        heading = parts[index]
+        body = parts[index + 1] if index + 1 < len(parts) else ""
+        out.append(f"<details><summary>{heading}</summary>\n{body}\n</details>")
+        index += 2
+    return "".join(out)
 
 
 def textify(fragment: str) -> str:
